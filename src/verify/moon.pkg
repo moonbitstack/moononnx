@@ -1,0 +1,9 @@
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
+// Opset version verification, topological SSA validation, and static tensor
+// shape/dtype inference for ONNX graphs.
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moononnx/proto",
+}

@@ -1,0 +1,12 @@
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
+// ONNX protobuf AST and bidirectional wire codec built on `moonproto/wire` and
+// `moonvar/fixed` + `moonvar/slice`.
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonproto/wire",
+  "moonbitstack/moonvar/fixed",
+  "moonbitstack/moonvar/slice",
+}

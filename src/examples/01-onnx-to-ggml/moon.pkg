@@ -1,0 +1,11 @@
+import {
+  "moonbitstack/moononnx/proto",
+  "moonbitstack/moononnx/verify",
+  "moonbitstack/moononnx/lower",
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/moonggml/sched",
+  "moonbitstack/moonggml/cpu",
+  "moonbitstack/moonggml/backend",
+}
+
+pkgtype(kind: "executable")

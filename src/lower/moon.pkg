@@ -1,0 +1,17 @@
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
+// Lossless bidirectional lowering between verified ONNX graphs and `moonggml`
+// computation graphs, with an open `OpLowerer` custom seam.
+import {
+  "moonbitstack/moononnx/proto",
+  "moonbitstack/moononnx/verify",
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/moonggml/graph",
+}
+
+import {
+  "moonbitstack/moonggml/sched",
+  "moonbitstack/moonggml/cpu",
+  "moonbitstack/moonggml/backend",
+} for "test"

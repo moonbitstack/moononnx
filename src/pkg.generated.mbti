@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moononnx"
+
+import {
+  "moonbitstack/moononnx/lower",
+  "moonbitstack/moononnx/proto",
+  "moonbitstack/moononnx/verify",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @proto {type AttrType}
+
+pub using @proto {type AttributeProto}
+
+pub using @proto {type Broken}
+
+pub using @proto {type DataType}
+
+pub using @proto {type Dim}
+
+pub using @proto {type Exceeded}
+
+pub using @proto {type GraphProto}
+
+pub using @lower {type LoweredGraph}
+
+pub using @proto {type ModelProto}
+
+pub using @proto {type NodeProto}
+
+pub using @proto {type OpsetId}
+
+pub using @proto {type Refused}
+
+pub using @verify {type ShapeInfo}
+
+pub using @proto {type StringPair}
+
+pub using @proto {type TensorProto}
+
+pub using @proto {type TensorShapeProto}
+
+pub using @proto {type TensorTypeProto}
+
+pub using @proto {type TypeProto}
+
+pub using @proto {type ValueInfoProto}
+
+pub using @verify {type VerifyReport}
+
+pub using @lower {trait OpLowerer}
+
+// Traits

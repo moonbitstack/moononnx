@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moononnx/laws"
+
+// Values
+pub fn matmul_inner_dim_agree(Int32, Int32) -> Bool
+
+pub fn opset_range_valid(Int32, Int32, Int32) -> Bool
+
+pub fn reverse_axis_involution(Int32, Int32) -> Int32
+
+pub fn tensor_byte_len_exact(Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

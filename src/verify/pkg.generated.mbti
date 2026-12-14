@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moononnx/verify"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moononnx/proto",
+}
+
+// Values
+pub fn verify_model(@proto.ModelProto, min_opset? : Int64, max_opset? : Int64) -> VerifyReport raise @proto.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ShapeInfo {
+  dtype : @proto.DataType
+  dims : Array[Int64]
+}
+
+pub struct VerifyReport {
+  opset : Int64
+  shapes : Map[String, ShapeInfo]
+  node_count : Int32
+}
+
+// Type aliases
+
+// Traits

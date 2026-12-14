@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moononnx/lower"
+
+import {
+  "moonbitstack/moonggml/graph",
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/moononnx/proto",
+}
+
+// Values
+pub fn from_ggml(@graph.Graph, name? : String, opset? : Int64) -> @proto.ModelProto raise @proto.Refused
+
+pub fn to_ggml(@proto.ModelProto, runtime_inputs? : Map[String, @tensor.Tensor], custom? : Array[&OpLowerer]) -> LoweredGraph raise @proto.Refused
+
+// Errors
+
+// Types and methods
+pub struct LoweredGraph {
+  graph : @graph.Graph
+  inputs : Map[String, @tensor.Tensor]
+  outputs : Map[String, @tensor.Tensor]
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait OpLowerer {
+  fn supports(Self, String, String) -> Bool
+  fn lower(Self, @proto.NodeProto, Array[@tensor.Tensor], @graph.Ctx) -> Array[@tensor.Tensor] raise @proto.Refused
+}
