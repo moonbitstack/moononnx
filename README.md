@@ -50,6 +50,10 @@ assert_eq(lowered.outputs["y"].ne(), [2, 2])
 | `lower` | Bidirectional `to_ggml` / `from_ggml` lowering with open `OpLowerer` custom seam |
 | `laws` | Formally proved invariants (`moon prove src/laws`) |
 
+## Conformance
+
+- ONNX protobuf IR, operator set validation, and graph laws proved in `src/laws` (`moon prove src/laws`) and checked against `scripts/gen_ort_corpus.py`.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
