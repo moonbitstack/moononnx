@@ -90,4 +90,3 @@ jobs:
           moon update
           moon test --target native
           moon prove src/laws
-          python3 scripts/gen_ort_corpus.py
