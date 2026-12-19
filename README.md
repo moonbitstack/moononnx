@@ -132,11 +132,15 @@ assert_eq(roundtrip.graph.unwrap().node.length(), 4)
 | Targets | `wasm`, `wasm-gc`, `js`, `native` |
 | Licence | Apache-2.0 |
 
-## Companion
+## Companions
 
 moononnx is the calibre; [moonggml](https://moonbitstack.github.io/moonggml/) is the
-silicon wafer it winds to. The watch on the [home page](https://moonbitstack.github.io/moononnx/)
-shows the dial and the movement as two faces of one mechanism.
+silicon wafer it winds to, and [moongguf](https://moonbitstack.github.io/moongguf/) is
+the specimen sheet that stores GGUF files. The three share one page grammar — eyebrow,
+plate, ribbon, numbered sections — each in its own material: ivory lacquer and brass
+on the [home page](https://moonbitstack.github.io/moononnx/), silicon and oxide on the
+wafer, paper and ink on the specimen sheet. The watch shows the dial and the movement
+as two faces of one mechanism.
 
 ## Licence
 

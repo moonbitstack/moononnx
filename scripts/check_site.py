@@ -133,6 +133,20 @@ def check_page(page, errors):
     for href in ('href="./"', 'href="./guide.html"', 'href="./api.html"', 'href="./calibre.html"', "https://github.com/moonbitstack/moononnx"):
         if href not in text:
             errors.append(f"{page}: navigation is missing {href}")
+    if page == "index.html":
+        # The home page carries the CP set: the wire ribbon, the live probe,
+        # the specimen tabs and links to both companion pages.
+        for needle, label in (
+            ('id="wire-ribbon"', "wire ribbon"),
+            ('id="probe-read"', "live probe read pane"),
+            ('id="probe-wind"', "live probe wound pane"),
+            ("data-home-sample=", "specimen tabs"),
+        ):
+            if needle not in text:
+                errors.append(f"{page}: missing {label}")
+        for url in ("https://moonbitstack.github.io/moonggml/", "https://moonbitstack.github.io/moongguf/"):
+            if url not in text:
+                errors.append(f"{page}: missing companion link {url}")
     # local links resolve and fragments exist
     ids = set(re.findall(r'\bid="([^"]+)"', text))
     for attr, value in re.findall(r'\b(href|src)="([^"]+)"', text):
