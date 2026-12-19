@@ -7,19 +7,19 @@
 <h1 align="center">moononnx</h1>
 
 <p align="center">
-  <strong>Calibre for ONNX models.</strong><br>
+  <strong>Standard gauge for ONNX models.</strong><br>
   Read and write ONNX <code>ModelProto</code> protobuf, verify opsets and tensor shapes,
-  and wind the graph across to <code>moonggml</code> — and back — without loss.
+  and switch the graph across to <code>moonggml</code> — and back — without loss.
 </p>
 
 <p align="center">
-  <a href="https://moonbitstack.github.io/moononnx/"><strong>Dial</strong> · home</a>
+  <a href="https://moonbitstack.github.io/moononnx/"><strong>Gauge</strong> · home</a>
   &nbsp;|&nbsp;
   <a href="https://moonbitstack.github.io/moononnx/guide.html"><strong>Manual</strong> · guide</a>
   &nbsp;|&nbsp;
   <a href="https://moonbitstack.github.io/moononnx/api.html"><strong>Spec</strong> · API reference</a>
   &nbsp;|&nbsp;
-  <a href="https://moonbitstack.github.io/moononnx/calibre.html"><strong>Calibre</strong> · live bench</a>
+  <a href="https://moonbitstack.github.io/moononnx/calibre.html"><strong>Bench</strong> · live bench</a>
   &nbsp;|&nbsp;
   <a href="https://mooncakes.io/docs/moonbitstack/moononnx"><strong>mooncakes</strong> · package</a>
 </p>
@@ -49,7 +49,7 @@ import {
 ## Quick start
 
 Build a graph, encode it to ONNX protobuf, decode it, verify it, lower it to
-`moonggml`, run it, and wind the lowered graph back to ONNX:
+`moonggml`, run it, and switch the lowered graph back to ONNX:
 
 ```moonbit
 let w = @proto.TensorProto::from_f32(
@@ -105,14 +105,15 @@ assert_eq(roundtrip.graph.unwrap().node.length(), 4)
 | `lower` | `to_ggml` and `from_ggml` lowering with the open `OpLowerer` seam |
 | `laws` | Formally proved invariants checked with `moon prove src/laws` |
 
-## Two faces
+## Gauge and interlock
 
-- **Dial — read and check.** `decode_model` parses standard ONNX protobuf under a
+- **Gauge — read and check.** `decode_model` parses standard ONNX protobuf under a
   configurable depth limit; `verify_model` audits IR version, opset bounds (7–24 by
   default), unique SSA outputs, and infers shapes and dtypes for every value.
-- **Caseback — wind both ways.** `to_ggml` lowers a verified model into a `moonggml`
-  graph for CPU, WebGPU or WebNN execution; `from_ggml` exports a `moonggml` graph as an
-  ONNX `ModelProto`. Custom ONNX domains extend lowering through `OpLowerer`.
+- **Transfer and return — switch both ways.** `to_ggml` lowers a verified model into a
+  `moonggml` graph for CPU, WebGPU or WebNN execution; `from_ggml` exports a `moonggml`
+  graph as an ONNX `ModelProto`. Custom ONNX domains extend lowering through
+  `OpLowerer`.
 
 ## Operators
 
@@ -134,13 +135,14 @@ assert_eq(roundtrip.graph.unwrap().node.length(), 4)
 
 ## Companions
 
-moononnx is the calibre; [moonggml](https://moonbitstack.github.io/moonggml/) is the
-silicon wafer it winds to, and [moongguf](https://moonbitstack.github.io/moongguf/) is
-the specimen sheet that stores GGUF files. The three share one page grammar — eyebrow,
-plate, ribbon, numbered sections — each in its own material: ivory lacquer and brass
-on the [home page](https://moonbitstack.github.io/moononnx/), silicon and oxide on the
-wafer, paper and ink on the specimen sheet. The watch shows the dial and the movement
-as two faces of one mechanism.
+moononnx is the standard gauge; [moonggml](https://moonbitstack.github.io/moonggml/) is
+the silicon wafer it switches to, and [moongguf](https://moonbitstack.github.io/moongguf/)
+is the specimen sheet that stores GGUF files. The three share one page grammar — eyebrow,
+plate, ribbon, numbered sections — each in its own material: ivory enamel, blackened
+steel, brass and ruby signal lamps on the
+[home page](https://moonbitstack.github.io/moononnx/), silicon and oxide on the wafer,
+paper and ink on the specimen sheet. The home page works one interlocking signal box:
+pull a lever, and the route either clears or locks with the library's own verdict.
 
 ## Licence
 

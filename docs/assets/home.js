@@ -1,153 +1,51 @@
-/* Home: the two-faced watch, the wire ribbon and the live probe. The library
-   compiled into docs/engine/moononnx.js does every decode, verify, lowering and
-   round trip; this file only slices the bytes it returns and lays out the JSON. */
-const SVG_NS = "http://www.w3.org/2000/svg";
+/* Home: the standard gauge × interlocking signal box. Every number on the
+   board, the order strip, the ribbon and the register is returned by the
+   compiled moononnx library in docs/engine/moononnx.js (probe on four
+   specimens); this file only renders that JSON and handles selection. */
 const $ = (id) => document.getElementById(id);
-const t = (en, zh) => MoonSite.t(en, zh);
+const T = (en, zh) => MoonSite.t(en, zh);
+const SVG_NS = "http://www.w3.org/2000/svg";
 const esc = (value) =>
   String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[ch]);
 
-/* ————— dial chapter ring: all 18 opset marks 7..24 ————— */
-const ticks = $("dial-ticks");
-if (ticks) {
-  for (let i = 0; i < 18; i++) {
-    const angle = (i / 18) * Math.PI * 2 - Math.PI / 2;
-    const line = document.createElementNS(SVG_NS, "line");
-    line.setAttribute("x1", 200 + Math.cos(angle) * 133);
-    line.setAttribute("y1", 200 + Math.sin(angle) * 133);
-    line.setAttribute("x2", 200 + Math.cos(angle) * 144);
-    line.setAttribute("y2", 200 + Math.sin(angle) * 144);
-    line.setAttribute("stroke", "currentColor");
-    line.setAttribute("stroke-width", i === 14 ? "2.2" : "1");
-    ticks.appendChild(line);
-    const text = document.createElementNS(SVG_NS, "text");
-    text.setAttribute("x", 200 + Math.cos(angle) * 119);
-    text.setAttribute("y", 200 + Math.sin(angle) * 119 + 3);
-    text.setAttribute("text-anchor", "middle");
-    text.setAttribute("class", "dial-num");
-    text.style.fontSize = "8.2px";
-    text.textContent = String(7 + i);
-    ticks.appendChild(text);
-  }
-}
-
-/* ————— teeth for the four gear wheels ————— */
-function addTeeth(id, count, radius, width) {
-  const group = $(id);
-  if (!group) return;
-  for (let i = 0; i < count; i++) {
-    const rect = document.createElementNS(SVG_NS, "rect");
-    rect.setAttribute("x", -width / 2);
-    rect.setAttribute("y", -(radius + 4));
-    rect.setAttribute("width", width);
-    rect.setAttribute("height", 8);
-    rect.setAttribute("rx", "1");
-    rect.setAttribute("fill", "#d9b36a");
-    rect.setAttribute("transform", `rotate(${(i / count) * 360})`);
-    group.appendChild(rect);
-  }
-}
-addTeeth("teeth1", 28, 50, 5);
-addTeeth("teeth2", 20, 36, 4.4);
-addTeeth("teeth3", 14, 26, 3.8);
-addTeeth("teeth4", 10, 18, 3.2);
-
-/* ————— turning the watch ————— */
-const watch = $("watch");
-const flipNote = $("flip-note");
-let showingBack = false;
-function setSide(back) {
-  showingBack = back;
-  if (watch) watch.classList.toggle("flipped", back);
-  if (flipNote) {
-    flipNote.textContent = back
-      ? t("Caseback · moonggml movement · to_ggml / from_ggml", "底盖侧 · moonggml 机芯 · to_ggml / from_ggml")
-      : t("Dial side · ONNX ModelProto · decoded and verified", "表盘侧 · ONNX ModelProto · 已解码并校验");
-  }
-}
-if (watch) {
-  watch.addEventListener("click", () => setSide(!showingBack));
-  watch.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      setSide(!showingBack);
-    }
-  });
-}
-const flipBtn = $("flip-btn");
-if (flipBtn) flipBtn.addEventListener("click", () => setSide(!showingBack));
-
-/* ————— specimens through the compiled library ————— */
-const SPECIMENS = [
-  { key: "linear_relu", ops: "MatMul → Add → Relu" },
-  { key: "gemm_softmax", ops: "Gemm → Softmax" },
-  { key: "matmul_tanh_transpose", ops: "MatMul → Tanh → Transpose" },
-  { key: "bad_matmul", ops: "refused: inner dimension" },
+const SAMPLES = [
+  { key: "linear_relu" },
+  { key: "gemm_softmax" },
+  { key: "matmul_tanh_transpose" },
+  { key: "bad_matmul" },
 ];
-let specimenIndex = 0;
-let lastResult = null;
-let lastError = null;
-let engineLoaded = false;
-let engineDown = false;
-
-const readout = $("watch-readout");
-const hourHand = $("hour-hand");
-const minuteHand = $("minute-hand");
-const dialNodes = $("dial-nodes");
-const dialDate = $("dial-date");
-
 const DTYPES = { FLOAT: "f32", DOUBLE: "f64", FLOAT16: "f16", BFLOAT16: "bf16", INT32: "i32", INT64: "i64", INT8: "i8", UINT8: "u8", BOOL: "bool" };
 const shortDtype = (name) => DTYPES[name] || String(name || "?").toLowerCase();
+const nodeWord = (n) => T(`${n} node${n === 1 ? "" : "s"}`, `${n} 个节点`);
 
-/* ————— dial readout ————— */
-function paintReadout() {
-  if (!readout) return;
-  const specimen = SPECIMENS[specimenIndex];
-  if (lastError) {
-    readout.classList.add("bad");
-    readout.textContent = t("Specimen ", "样品 ") + specimen.key + " · " + lastError;
-    return;
-  }
-  if (!lastResult) return;
-  const { graph, verify, lower } = lastResult;
-  if (verify && verify.ok) {
-    readout.classList.remove("bad");
-    const backOk = lower && lower.ok && lower.back && lower.back.verify && lower.back.verify.ok;
-    readout.textContent = t(
-      `${specimen.key} · verified opset ${verify.opset} · ${verify.node_count} nodes · lowered to ${lower.ggml.node_count} ggml nodes${backOk ? " · round-trip verified" : ""}`,
-      `${specimen.key} · 校验通过 opset ${verify.opset} · ${verify.node_count} 个节点 · 下降为 ${lower.ggml.node_count} 个 ggml 节点${backOk ? " · 回环校验通过" : ""}`
-    );
-  } else {
-    readout.classList.add("bad");
-    readout.textContent = t(
-      `${specimen.key} · refused: ${(verify && verify.error) || "unknown error"}`,
-      `${specimen.key} · 已拒绝：${(verify && verify.error) || "未知错误"}`
-    );
-  }
+let index = 0;
+let loaded = false;
+let engineError = null;
+let probeFn = null;
+const cache = new Map();
+
+/* ————— loading the compiled library ————— */
+import("../engine/moononnx.js")
+  .then((mod) => {
+    probeFn = mod.probe;
+    loaded = true;
+    render();
+  })
+  .catch((error) => {
+    engineError = error && error.message ? error.message : String(error);
+    loaded = true;
+    render();
+  });
+
+function resultFor(sample) {
+  if (!probeFn) return null;
+  if (!cache.has(sample)) cache.set(sample, JSON.parse(probeFn(sample, 7, 24)));
+  return cache.get(sample);
 }
 
-function paintDial() {
-  if (!lastResult) {
-    if (readout && lastError) paintReadout();
-    return;
-  }
-  const { graph, verify } = lastResult;
-  const opset = graph.opset && graph.opset[0] ? graph.opset[0].version : 21;
-  const tickIndex = Math.max(0, Math.min(17, opset - 7));
-  if (hourHand) hourHand.style.transform = `rotate(${tickIndex * 20}deg)`;
-  const nodes = verify && verify.ok ? verify.node_count : graph.node_count;
-  if (dialNodes) dialNodes.textContent = String(nodes).padStart(2, "0");
-  if (minuteHand) minuteHand.style.transform = `rotate(${210 + nodes * 15}deg)`;
-  const out = graph.outputs && graph.outputs[0];
-  if (dialDate) {
-    dialDate.textContent = verify && verify.ok ? (DTYPES[out && out.dtype] || "f32") : "err";
-  }
-  paintReadout();
-}
-
-/* ————— the wire ribbon: actual protobuf bytes, sliced to scale ————— */
+/* ————— protobuf wire slicing: the real encoded bytes, measured to scale ————— */
 const SEG_TEXT = {
   header: ["header", "模型头"],
   nodes: ["nodes", "节点"],
@@ -160,7 +58,7 @@ const SEG_TEXT = {
   other: ["other", "其他"],
   model: ["model", "模型"],
 };
-const segLabel = (key) => t(...(SEG_TEXT[key] || SEG_TEXT.other));
+const segLabel = (key) => T(...(SEG_TEXT[key] || SEG_TEXT.other));
 
 function readVarint(bytes, i) {
   let shift = 0;
@@ -243,6 +141,7 @@ function wireSegments(result) {
   return sum === total ? segments : [{ key: "model", bytes: total }];
 }
 
+/* ————— the consist ribbon ————— */
 const wireRibbon = $("wire-ribbon");
 const wireRule = $("wire-rule");
 const wireReadout = $("wire-readout");
@@ -251,9 +150,29 @@ const wireSize = $("wire-size");
 const wireLegend = $("wire-legend");
 let wireState = { sample: "", total: 0, segments: [], preview: -1, selected: -1 };
 
-function toggleWireSegment(index) {
+function paintWireReadout() {
+  if (!wireReadout || !wireState.segments.length) return;
+  const { sample, total, segments, preview, selected } = wireState;
+  const at = preview >= 0 ? preview : selected;
+  if (at >= 0 && segments[at]) {
+    const seg = segments[at];
+    const label = segLabel(seg.key);
+    const pct = total ? Math.round((seg.bytes / total) * 100) : 0;
+    wireReadout.innerHTML = T(
+      `<b>${esc(label)}</b> · ${seg.bytes} bytes · ${pct}% of the ${esc(sample)}.onnx consist`,
+      `<b>${esc(label)}</b> · ${seg.bytes} 字节 · 占 ${esc(sample)}.onnx 编组的 ${pct}%`
+    );
+    return;
+  }
+  wireReadout.innerHTML = T(
+    `<b>${esc(sample)}.onnx</b> · ${total} bytes in ${segments.length} parts — hover or tap a part to measure it`,
+    `<b>${esc(sample)}.onnx</b> · ${total} 字节，共 ${segments.length} 段——悬停或点按任意一段查看占比`
+  );
+}
+
+function toggleWireSegment(i) {
   wireState.preview = -1;
-  wireState.selected = wireState.selected === index ? -1 : index;
+  wireState.selected = wireState.selected === i ? -1 : i;
   applyWireSelection();
   paintWireReadout();
 }
@@ -261,20 +180,22 @@ function toggleWireSegment(index) {
 function applyWireSelection() {
   if (wireRibbon) {
     wireRibbon.querySelectorAll(".wseg").forEach((el, i) => {
-      el.classList.toggle("is-on", i === wireState.selected);
-      el.setAttribute("aria-pressed", i === wireState.selected ? "true" : "false");
+      const on = i === wireState.selected;
+      el.classList.toggle("is-on", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
   if (wireLegend) {
     wireLegend.querySelectorAll(".wlegend-item").forEach((el, i) => {
-      el.classList.toggle("is-on", i === wireState.selected);
-      el.setAttribute("aria-pressed", i === wireState.selected ? "true" : "false");
+      const on = i === wireState.selected;
+      el.classList.toggle("is-on", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 }
 
-/* Labels adapt to the measured segment width: full tag, vertical label, or
-   only the bar (the legend below the ribbon carries the names on phones). */
+/* Labels adapt to measured pixel width: full tag, vertical label or — on
+   phones, where the inline labels are hidden — the legend chips below. */
 function fitWireLabels() {
   if (!wireRibbon) return;
   wireRibbon.querySelectorAll(".wseg").forEach((el) => {
@@ -282,7 +203,7 @@ function fitWireLabels() {
     const label = (el.querySelector(".wseg-tag b")?.textContent || "").trim();
     const bytes = (el.querySelector(".wseg-tag span")?.textContent || "").trim();
     const need = Math.max(label.length * 5.7, bytes.length * 5.4) + 6;
-    const tiny = px < 13;
+    const tiny = px < 22;
     el.classList.toggle("tiny", tiny);
     el.classList.toggle("narrow", !tiny && px < need);
   });
@@ -291,273 +212,304 @@ addEventListener("resize", () => {
   if (typeof requestAnimationFrame === "function") requestAnimationFrame(fitWireLabels);
 });
 
-function paintWireReadout() {
-  if (!wireReadout) return;
-  const { sample, total, segments, preview, selected } = wireState;
-  const index = preview >= 0 ? preview : selected;
-  if (segments.length === 0) return;
-  if (index >= 0 && segments[index]) {
-    const seg = segments[index];
-    const label = segLabel(seg.key);
-    const pct = total ? Math.round((seg.bytes / total) * 100) : 0;
-    wireReadout.innerHTML = t(
-      `<b>${esc(label)}</b> · ${seg.bytes} bytes · ${pct}% of the ${esc(sample)}.onnx wire`,
-      `<b>${esc(label)}</b> · ${seg.bytes} 字节 · 占 ${esc(sample)}.onnx 线格式的 ${pct}%`
-    );
-    return;
+function clearWire(message) {
+  wireState = { sample: SAMPLES[index].key, total: 0, segments: [], preview: -1, selected: -1 };
+  if (wireFile) wireFile.textContent = SAMPLES[index].key + ".onnx";
+  if (wireSize) wireSize.textContent = "";
+  if (wireRule) wireRule.innerHTML = "";
+  if (wireLegend) wireLegend.innerHTML = "";
+  if (wireRibbon) {
+    wireRibbon.classList.add("is-empty");
+    wireRibbon.textContent = message;
   }
-  wireReadout.innerHTML = t(
-    `<b>${esc(sample)}.onnx</b> · ${total} bytes in ${segments.length} parts — hover or tap a part to measure it`,
-    `<b>${esc(sample)}.onnx</b> · ${total} 字节，共 ${segments.length} 段——悬停或点按某一段查看占比`
-  );
+  if (wireReadout) wireReadout.textContent = message;
 }
 
-function paintWire() {
+function paintWire(result) {
   if (!wireRibbon || !wireRule || !wireFile || !wireSize) return;
-  const specimen = SPECIMENS[specimenIndex];
-  wireFile.textContent = specimen.key + ".onnx";
-  wireState = { sample: specimen.key, total: 0, segments: [], preview: -1, selected: -1 };
-  wireRule.innerHTML = "";
-  if (wireLegend) wireLegend.innerHTML = "";
-  if (!lastResult || !lastResult.wire_hex) {
-    wireRibbon.classList.add("is-empty");
-    wireRibbon.innerHTML = "";
-    wireSize.textContent = "";
-    wireFile.textContent = specimen.key + ".onnx";
-    wireRibbon.textContent = lastError
-      ? lastError
-      : t("reading the wire through the compiled library…", "正在由编译库读取线格式…");
-    if (wireReadout) wireReadout.textContent = lastError || t("reading the wire…", "正在读取线格式…");
-    return;
-  }
-  wireRibbon.classList.remove("is-empty");
-  const result = lastResult;
+  const specimen = SAMPLES[index];
   const total = result.wire_len;
   const segments = wireSegments(result);
-  wireState = { sample: specimen.key, total, segments, preview: -1, selected: -1 };
-  wireSize.textContent = t(
+  wireFile.textContent = specimen.key + ".onnx";
+  wireSize.textContent = T(
     `${total} bytes · ${result.graph.node_count} nodes · ${result.graph.initializers.length} weights`,
     `${total} 字节 · ${result.graph.node_count} 个节点 · ${result.graph.initializers.length} 个权重`
   );
+  wireState = { sample: specimen.key, total, segments, preview: -1, selected: -1 };
+  wireRibbon.classList.remove("is-empty");
   wireRibbon.innerHTML = "";
+  if (wireRule) wireRule.innerHTML = "";
   if (wireLegend) wireLegend.innerHTML = "";
-  segments.forEach((seg, index) => {
+  segments.forEach((seg, i) => {
     const share = total ? seg.bytes / total : 0;
     const label = segLabel(seg.key);
+    const aria = T(
+      `${label} · ${seg.bytes} bytes · ${Math.round(share * 100)}% of the consist`,
+      `${label} · ${seg.bytes} 字节 · 占编组 ${Math.round(share * 100)}%`
+    );
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "wseg";
     btn.dataset.key = seg.key;
-    btn.setAttribute("aria-pressed", "false");
     btn.style.setProperty("--grow", String(seg.bytes));
-    btn.setAttribute("aria-label", t(
-      `${label} · ${seg.bytes} bytes · ${Math.round(share * 100)}% of the model`,
-      `${label} · ${seg.bytes} 字节 · 占模型 ${Math.round(share * 100)}%`
-    ));
+    btn.setAttribute("aria-label", aria);
+    btn.setAttribute("aria-pressed", "false");
     btn.innerHTML = `<span class="bar"><span class="bar-label">${esc(label)}</span></span><span class="wseg-tag"><b>${esc(label)}</b><span>${seg.bytes} B</span></span>`;
-    btn.addEventListener("mouseenter", () => { wireState.preview = index; paintWireReadout(); });
-    btn.addEventListener("focus", () => { wireState.preview = index; paintWireReadout(); });
-    btn.addEventListener("click", () => toggleWireSegment(index));
+    btn.addEventListener("mouseenter", () => { wireState.preview = i; paintWireReadout(); });
+    btn.addEventListener("focus", () => { wireState.preview = i; paintWireReadout(); });
+    btn.addEventListener("click", () => toggleWireSegment(i));
     wireRibbon.appendChild(btn);
     if (wireLegend) {
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "wlegend-item";
       chip.dataset.key = seg.key;
+      chip.setAttribute("aria-label", aria);
       chip.setAttribute("aria-pressed", "false");
-      chip.setAttribute("aria-label", t(
-        `${label} · ${seg.bytes} bytes · ${Math.round(share * 100)}% of the model`,
-        `${label} · ${seg.bytes} 字节 · 占模型 ${Math.round(share * 100)}%`
-      ));
       chip.innerHTML = `<i aria-hidden="true"></i><b>${esc(label)}</b><small>${seg.bytes} B</small>`;
-      chip.addEventListener("mouseenter", () => { wireState.preview = index; paintWireReadout(); });
-      chip.addEventListener("focus", () => { wireState.preview = index; paintWireReadout(); });
-      chip.addEventListener("click", () => toggleWireSegment(index));
+      chip.addEventListener("mouseenter", () => { wireState.preview = i; paintWireReadout(); });
+      chip.addEventListener("focus", () => { wireState.preview = i; paintWireReadout(); });
+      chip.addEventListener("click", () => toggleWireSegment(i));
       wireLegend.appendChild(chip);
     }
   });
   fitWireLabels();
   wireRibbon.onmouseleave = () => { wireState.preview = -1; paintWireReadout(); };
   wireRibbon.onfocusout = (event) => {
-    if (!wireRibbon.contains(event.relatedTarget)) { wireState.preview = -1; paintWireReadout(); }
+    if (!wireRibbon.contains(event.relatedTarget)) {
+      wireState.preview = -1;
+      paintWireReadout();
+    }
   };
-  [0, 0.25, 0.5, 0.75, 1].forEach((pos, index) => {
+  [0, 0.25, 0.5, 0.75, 1].forEach((pos, i) => {
     const tick = document.createElement("span");
     tick.className = "wtick";
     tick.style.left = (pos * 100).toFixed(2) + "%";
-    tick.textContent = index === 4 ? `${total} B` : String(Math.round(total * pos));
+    tick.textContent = i === 4 ? `${total} B` : String(Math.round(total * pos));
     wireRule.appendChild(tick);
   });
   paintWireReadout();
 }
 
-/* ————— the live probe: what was read, what was wound ————— */
+/* ————— the register: what arrived, what was switched and returned ————— */
 const probeRead = $("probe-read");
 const probeWind = $("probe-wind");
 const probeLive = $("probe-live");
 
 function prow(label, value, tone) {
-  const cls = tone ? ` class="${tone}"` : "";
-  return `<div class="prow"><span>${esc(label)}</span><b${cls}>${esc(value)}</b></div>`;
+  return `<div class="prow"><span>${esc(label)}</span><b${tone ? ` class="${tone}"` : ""}>${esc(value)}</b></div>`;
 }
 function krow(name, middle, tail) {
   return `<div class="krow"><b>${esc(name)}</b><span>${esc(middle)}</span><i>${esc(tail)}</i></div>`;
+}
+function psec(text) {
+  return `<div class="psec">${esc(text)}</div>`;
 }
 function verdict(kind, badge, text) {
   return `<div class="probe-verdict ${kind}"><b>${esc(badge)}</b>${esc(text)}</div>`;
 }
 
-function paintProbe() {
+function paintProbe(result) {
   if (!probeRead || !probeWind) return;
-  const specimen = SPECIMENS[specimenIndex];
-  if (!lastResult) {
-    if (probeLive) probeLive.classList.toggle("bad", Boolean(lastError));
-    const msg = lastError || t("waiting for the compiled engine…", "等待编译引擎…");
-    probeRead.innerHTML = verdict(lastError ? "bad" : "idle", lastError ? t("engine unavailable", "引擎不可用") : t("reading", "读取中"), msg);
-    probeWind.innerHTML = verdict("idle", t("waiting", "等待"), t("for verify_model to clear the graph…", "verify_model 正在审图…"));
-    return;
-  }
-  const result = lastResult;
-  const graph = result.graph || {};
-  const verify = result.verify || {};
-  const lower = result.lower || {};
+  const g = result.graph;
+  const v = result.verify;
+  const l = result.lower;
   if (probeLive) probeLive.classList.remove("bad");
 
   let read = "";
-  read += prow("model", graph.name || specimen.key);
-  read += prow("wire", t(`${result.wire_len} bytes · protobuf`, `${result.wire_len} 字节 · protobuf`));
-  read += prow("ir_version", String(graph.ir_version));
-  read += prow("opset", (graph.opset || []).map((o) => `${o.domain} ${o.version}`).join(" · "));
-  read += prow("nodes", `${graph.node_count} · ${(graph.nodes || []).map((n) => n.op).join(" → ")}`);
-  read += prow("inputs", (graph.inputs || []).map((v) => `${v.name} ${v.dims}`).join(" · "));
-  read += prow("outputs", (graph.outputs || []).map((v) => `${v.name} ${v.dims}`).join(" · "));
-  if (verify.ok) {
-    read += verdict("", t("verified", "通过"), t(
-      `ir ${graph.ir_version} · opset ${verify.opset} · ${verify.node_count} nodes · ${verify.shapes.length} shapes inferred`,
-      `ir ${graph.ir_version} · opset ${verify.opset} · ${verify.node_count} 个节点 · 推断出 ${verify.shapes.length} 个形状`
-    ));
-    read += `<div class="psec">${esc(t(`inferred shapes · ${verify.shapes.length}`, `推断出的形状 · ${verify.shapes.length}`))}</div>`;
-    for (const s of verify.shapes || []) {
-      read += krow(s.name, shortDtype(s.dtype), s.dims);
-    }
+  read += prow("model", g.name);
+  read += prow("wire", T(`${result.wire_len} bytes · protobuf`, `${result.wire_len} 字节 · protobuf`));
+  read += prow("ir_version", String(g.ir_version));
+  read += prow("opset", (g.opset || []).map((o) => `${o.domain} ${o.version}`).join(" · "));
+  read += prow("nodes", `${g.node_count} · ${(g.nodes || []).map((n) => n.op).join(" → ")}`);
+  read += prow("inputs", (g.inputs || []).map((x) => `${x.name} ${x.dims}`).join(" · "));
+  read += prow("outputs", (g.outputs || []).map((x) => `${x.name} ${x.dims}`).join(" · "));
+  if (v.ok) {
+    read += verdict(
+      "ok",
+      T("CLEARED", "已放行"),
+      T(
+        `ir ${g.ir_version} · opset ${v.opset} · ${v.node_count} nodes · ${v.shapes.length} shapes inferred`,
+        `ir ${g.ir_version} · opset ${v.opset} · ${v.node_count} 个节点 · 推断 ${v.shapes.length} 个形状`
+      )
+    );
+    read += psec(T(`inferred shapes · ${v.shapes.length}`, `推断出的形状 · ${v.shapes.length}`));
+    for (const sh of v.shapes || []) read += krow(sh.name, shortDtype(sh.dtype), sh.dims);
   } else {
-    read += verdict("bad", t("refused", "已拒绝"), verify.error || t("unknown error", "未知错误"));
-    read += `<div class="psec">${esc(t(`graph nodes · ${graph.node_count}`, `计算图节点 · ${graph.node_count}`))}</div>`;
-    for (const n of graph.nodes || []) {
-      read += krow(n.op, `${(n.inputs || []).join(" + ")} → ${(n.outputs || []).join(", ")}`, "");
+    read += verdict("bad", T("LOCKED", "已锁闭"), v.error || T("unknown error", "未知错误"));
+    read += psec(T(`consist under lock · ${nodeWord(g.node_count)}`, `锁闭中的编组 · ${nodeWord(g.node_count)}`));
+    for (const n of g.nodes || []) {
+      read += krow(n.op, `${(n.inputs || []).join(" + ")} → ${(n.outputs || []).join(", ")}`, "—");
     }
   }
   probeRead.innerHTML = read;
 
   let wind = "";
-  if (lower.ok && lower.ggml) {
-    const gg = lower.ggml;
-    const back = lower.back || {};
+  if (l.ok && l.ggml) {
+    const gg = l.ggml;
+    const back = l.back || {};
     const model = back.model || {};
     const again = back.verify || {};
     const re = back.relowered || {};
-    wind += prow("to_ggml", t(`${gg.node_count} ggml nodes`, `${gg.node_count} 个 ggml 节点`));
-    wind += `<div class="psec">${esc(t("lowered graph · ggml", "下降后的图 · ggml"))}</div>`;
+    wind += prow("to_ggml", T(`${gg.node_count} ggml nodes`, `${gg.node_count} 个 ggml 节点`));
+    wind += psec(T("lowered graph · ggml", "下降后的图 · ggml"));
     for (const n of gg.nodes || []) {
-      wind += krow(n.op, `${(n.src || []).join(" + ")} → ${n.dst ? n.dst.name : "?"}`, n.dst ? n.dst.shape : "");
+      wind += krow(
+        n.op,
+        `${(n.src || []).join(" + ")} → ${n.dst ? n.dst.name : "?"}`,
+        n.dst ? `${n.dst.shape} ${n.dst.dtype}` : ""
+      );
     }
-    wind += `<div class="psec">${esc(t("wound back · from_ggml", "绕回 · from_ggml"))}</div>`;
-    wind += prow("verify again", again.ok ? t("verified", "通过") : t("not verified", "未通过"), again.ok ? "ok" : "bad");
+    wind += psec(T("returned · from_ggml", "绕回 · from_ggml"));
+    wind += prow(
+      T("verify again", "再次校验"),
+      again.ok ? T(`verified · ${nodeWord(again.node_count)}`, `通过 · ${nodeWord(again.node_count)}`) : T("not verified", "未通过"),
+      again.ok ? "ok" : "bad"
+    );
     wind += prow("onnx nodes", `${model.node_count ?? "—"} · ${(model.ops || []).join(" → ")}`);
-    wind += prow("wire", t(`${back.wire_len ?? "—"} bytes`, `${back.wire_len ?? "—"} 字节`));
-    wind += prow("re-lower", re.ok ? `${re.node_count} · ${(re.ops || []).join(" → ")}` : (re.error || "—"), re.ok ? "ok" : "bad");
+    wind += prow(
+      "re-lowered",
+      re.ok ? `${re.node_count} · ${(re.ops || []).join(" → ")}` : re.error || "—",
+      re.ok ? "ok" : "bad"
+    );
   } else {
-    wind += verdict("idle", t("lowering skipped", "未下降"), t(
-      "a refused model never reaches the lathe. Fix the graph and wind it again.",
-      "被拒绝的模型不会上机床。先修好计算图，再上链。"
-    ));
-    wind += prow("to_ggml", t("not called", "未调用"));
-    wind += prow("from_ggml", t("not called", "未调用"));
+    wind += verdict(
+      "idle",
+      T("ROUTE LOCKED", "进路锁闭"),
+      T(
+        "A refused consist never reaches the transfer siding: verify_model must clear the route before to_ggml is called.",
+        "被拒绝的编组不会进入换装线：必须先由 verify_model 放行进路，才会调用 to_ggml。"
+      )
+    );
+    wind += prow("to_ggml", T("not called", "未调用"), "bad");
+    wind += prow("from_ggml", T("not called", "未调用"), "bad");
   }
   probeWind.innerHTML = wind;
 }
 
-function syncTabs() {
-  const key = SPECIMENS[specimenIndex].key;
-  document.querySelectorAll("[data-home-sample]").forEach((btn) => {
-    btn.setAttribute("aria-pressed", btn.getAttribute("data-home-sample") === key ? "true" : "false");
-  });
-}
+/* ————— the signal box: plates, lamps, order strip ————— */
+function paintBoard(result) {
+  const s = SAMPLES[index];
+  const g = result.graph;
+  const v = result.verify;
+  const l = result.lower;
+  const clear = Boolean(v.ok);
+  const backOk = clear && l.ok && l.back && l.back.verify && l.back.verify.ok;
+  const nodes = clear ? v.node_count : g.node_count;
 
-function paintAll() {
-  paintDial();
-  paintWire();
-  paintProbe();
-  syncTabs();
-}
+  $("g-opset").textContent = String(g.opset && g.opset[0] ? g.opset[0].version : "—");
+  $("g-nodes").textContent = String(nodes).padStart(2, "0");
+  $("g-out").textContent = clear ? shortDtype(g.outputs && g.outputs[0] && g.outputs[0].dtype) : "err";
+  $("p-out").classList.toggle("bad", !clear);
 
-/* ————— loading the compiled engine ————— */
-let probeFn = null;
-const engineReady = import("../engine/moononnx.js")
-  .then((mod) => {
-    probeFn = mod.probe;
-    engineLoaded = true;
-    return probe();
-  })
-  .catch(() => {
-    engineDown = true;
-    lastError = t(
-      "compiled engine is not built yet (docs/engine/moononnx.js)",
-      "编译引擎尚未生成（docs/engine/moononnx.js）"
-    );
-    paintAll();
-    return null;
-  });
-
-function probe() {
-  if (!probeFn) return null;
-  const specimen = SPECIMENS[specimenIndex];
-  try {
-    lastResult = JSON.parse(probeFn(specimen.key, 7, 24));
-    lastError = null;
-  } catch (error) {
-    lastResult = null;
-    lastError = String(error && error.message ? error.message : error);
-  }
-  paintAll();
-  return lastResult;
-}
-
-function selectSpecimen(key) {
-  const index = SPECIMENS.findIndex((s) => s.key === key);
-  if (index < 0 || index === specimenIndex) return;
-  specimenIndex = index;
-  lastResult = null;
-  lastError = null;
-  if (!engineLoaded) {
-    if (readout) {
-      readout.classList.remove("bad");
-      readout.textContent = t("Loading specimen " + SPECIMENS[specimenIndex].key + "…", "正在装填样品 " + SPECIMENS[specimenIndex].key + "…");
+  const tower = $("tower");
+  if (tower) tower.classList.toggle("danger", !clear);
+  const board = $("board-svg");
+  if (board) board.classList.toggle("is-danger", !clear);
+  const signal = $("signal");
+  if (signal) signal.setAttribute("class", "signal " + (clear ? "clear" : "danger"));
+  $("t-bytes").textContent = `${result.wire_len} B`;
+  const loweredOk = clear && l.ok && l.ggml;
+  $("t-ggml").textContent = loweredOk
+    ? T(`${l.ggml.node_count} nodes`, `${l.ggml.node_count} 节点`)
+    : clear
+      ? T("refused", "拒绝")
+      : T("route", "进路");
+  $("t-ggml-note").textContent = loweredOk ? T(" · cleared", " · 已放行") : T(" · locked", " · 锁闭");
+  const service = $("service");
+  if (service) service.style.display = clear ? "" : "none";
+  if (clear) {
+    const motion = $("service-motion");
+    if (motion && motion.beginElement) {
+      try { motion.beginElement(); } catch (err) { /* ignore */ }
     }
-    paintWire();
-    paintProbe();
-    syncTabs();
   }
-  if (probeFn) probe();
-  else if (!engineDown) engineReady.then(() => { if (probeFn) probe(); });
+
+  const order = $("order");
+  if (order) order.classList.toggle("danger", !clear);
+  $("order-serial").textContent = "NO. 0" + (index + 1);
+  $("order-file").textContent = `${s.key}.onnx · ${result.wire_len} B · ${nodeWord(nodes)}`;
+  $("order-state").textContent = clear ? T("CLEAR", "已放行") : T("DANGER", "已锁闭");
+  const ggmlCount = l.ggml ? l.ggml.node_count : 0;
+  $("order-text").textContent = clear
+    ? (backOk
+        ? T(
+            `verified opset ${v.opset} · ${v.node_count} nodes · lowered to ${ggmlCount} ggml nodes · round-trip verified`,
+            `校验通过 opset ${v.opset} · ${v.node_count} 个节点 · 下降为 ${ggmlCount} 个 ggml 节点 · 回环校验通过`
+          )
+        : T(
+            `verified opset ${v.opset} · ${v.node_count} nodes · lowered to ${ggmlCount} ggml nodes`,
+            `校验通过 opset ${v.opset} · ${v.node_count} 个节点 · 下降为 ${ggmlCount} 个 ggml 节点`
+          ))
+    : T(`refused — ${v.error}`, `已拒绝 — ${v.error}`);
+
+  document.querySelectorAll("button[data-home-sample]").forEach((btn) => {
+    const on = btn.dataset.homeSample === s.key;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (btn.classList.contains("lever")) btn.parentElement.classList.toggle("active", on);
+  });
 }
 
-function cycleSpecimen(event) {
-  if (event) event.stopPropagation();
-  selectSpecimen(SPECIMENS[(specimenIndex + 1) % SPECIMENS.length].key);
+/* ————— empty / loading / error states ————— */
+function paintState() {
+  const specimen = SAMPLES[index];
+  const msg = engineError
+    ? T(`the compiled engine is not available (${engineError})`, `编译引擎不可用（${engineError}）`)
+    : T("reading the compiled library…", "正在读取编译库…");
+  if (probeLive) probeLive.classList.toggle("bad", Boolean(engineError));
+  if (!$("order-serial")) return;
+  $("order-serial").textContent = "NO. 0" + (index + 1);
+  $("order-file").textContent = `${specimen.key}.onnx`;
+  $("order-state").textContent = engineError ? T("OFFLINE", "离线") : T("READING", "读取中");
+  $("order-text").textContent = msg;
+  const order = $("order");
+  if (order) order.classList.toggle("danger", Boolean(engineError));
+  if (probeRead) probeRead.innerHTML = verdict(engineError ? "bad" : "idle", T("reading", "读取中"), msg);
+  if (probeWind) probeWind.innerHTML = verdict("idle", T("waiting", "等待"), T("for verify_model to clear the route…", "等待 verify_model 放行进路…"));
+  clearWire(msg);
+  document.querySelectorAll("button[data-home-sample]").forEach((btn) => {
+    const on = btn.dataset.homeSample === specimen.key;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (btn.classList.contains("lever")) btn.parentElement.classList.toggle("active", on);
+  });
 }
-const crown = $("crown");
-if (crown) crown.addEventListener("click", cycleSpecimen);
-const cycleBtn = $("cycle-sample");
-if (cycleBtn) cycleBtn.addEventListener("click", cycleSpecimen);
-document.querySelectorAll("[data-home-sample]").forEach((btn) => {
-  btn.addEventListener("click", () => selectSpecimen(btn.getAttribute("data-home-sample")));
-});
 
-MoonSite.onLang(() => {
-  paintReadout();
-  setSide(showingBack);
-  paintWire();
-  paintProbe();
-  syncTabs();
+/* ————— master render ————— */
+function render() {
+  const specimen = SAMPLES[index];
+  let result = null;
+  if (loaded && !engineError) {
+    try {
+      result = resultFor(specimen.key);
+    } catch (error) {
+      engineError = error && error.message ? error.message : String(error);
+    }
+  }
+  if (!result) {
+    paintState();
+    return;
+  }
+  paintBoard(result);
+  paintWire(result);
+  paintProbe(result);
+}
+
+function select(key) {
+  const next = SAMPLES.findIndex((s) => s.key === key);
+  if (next < 0) return;
+  index = next;
+  render();
+}
+
+document.querySelectorAll("button[data-home-sample]").forEach((btn) => {
+  if (btn.classList.contains("lever")) {
+    btn.addEventListener("click", () => select(btn.dataset.homeSample));
+  } else {
+    btn.addEventListener("click", () => select(btn.dataset.homeSample));
+  }
 });
+const driveBtn = $("drive-btn");
+if (driveBtn) driveBtn.addEventListener("click", () => select(SAMPLES[(index + 1) % SAMPLES.length].key));
+
+MoonSite.onLang(() => render());
+render();

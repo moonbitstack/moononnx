@@ -286,7 +286,7 @@ function render() {
   const verify = data.verify;
   const lower = data.lower;
 
-  /* 01 dial side */
+  /* 01 arrival · gauge */
   $("graph-meta").textContent = T(`${graph.node_count} nodes · ${data.wire_len} bytes`, `${graph.node_count} 个节点 · ${data.wire_len} 字节`);
   const opset = graph.opset && graph.opset[0] ? graph.opset[0].version : "?";
   setStatus(
@@ -304,7 +304,7 @@ function render() {
   graphChips.push({ label: T("graph", "图"), value: graph.name });
   setChips("graph-chips", graphChips);
 
-  /* 02 escapement */
+  /* 02 interlock */
   if (verify.ok) {
     $("verify-meta").textContent = `ok · opset ${verify.opset}`;
     setStatus(
@@ -324,7 +324,7 @@ function render() {
     fillBody("shapes-body", [], T("No shapes were inferred for this specimen.", "该样品未推断出任何形状。"));
   }
 
-  /* 03 caseback */
+  /* 03 transfer */
   if (lower.skipped) {
     $("lower-meta").textContent = T("skipped", "跳过");
     setStatus("lower-status", "idle", T("Not lowered", "未下降"), T("to_ggml runs only on a model that passes verification.", "to_ggml 只对通过校验的模型执行。"));
@@ -357,7 +357,7 @@ function render() {
     setChips("ggml-chips", chips);
   }
 
-  /* 04 turn it over */
+  /* 04 return */
   if (lower.skipped) {
     $("back-meta").textContent = "—";
     setStatus("back-status", "idle", T("Waiting", "等待"), T("A verified lowering is needed before from_ggml can run.", "需要先通过校验并完成下降，from_ggml 才能运行。"));

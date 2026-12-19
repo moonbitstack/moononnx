@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>moononnx — the ONNX calibre</title>
-<meta name="description" content="Bidirectional ONNX ModelProto codec, Opset and tensor-shape verifier, and lossless lowering to and from moonggml graphs. One movement, two faces: decode, verify, turn it over.">
+<title>moononnx — the standard gauge</title>
+<meta name="description" content="The open ONNX ModelProto standard in MoonBit: protobuf wire gauge, opset and tensor-shape interlocking, and lossless switching to and from moonggml. One gauge in, every runtime out.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c08a45' stroke-width='5'/%3E%3Cpath d='M32 32c5 0 5-8 0-8-7 0-10 8-6 14 5 8 18 5 20-4 3-11-7-20-18-19-13 1-21 13-17 25' fill='none' stroke='%2374c8e0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%236b8fd6'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='3' y='3' width='58' height='58' rx='12' fill='%230d1416' stroke='%237d6236' stroke-width='2'/><path d='M11 42H29C36 42 37 17 45 17H54' fill='none' stroke='%23d5ad6e' stroke-width='4' stroke-linecap='round'/><path d='M11 51H31C39 51 41 26 47 26H54' fill='none' stroke='%239b6b2f' stroke-width='2.6' stroke-linecap='round'/><path d='M18 39V55M25 40V54' stroke='%23e7d9bb' stroke-width='2' opacity='.6' stroke-linecap='round'/><circle cx='50' cy='14' r='5' fill='%23a62538' stroke='%23f0d29a' stroke-width='1.2'/></svg>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -14,20 +14,20 @@
 <script type="module" src="assets/site.js"></script>
 <script type="module" src="assets/home.js"></script>
 </head>
-<body data-title-en="moononnx — the ONNX calibre" data-title-zh="moononnx — ONNX 机芯">
+<body class="home" data-title-en="moononnx — the standard gauge" data-title-zh="moononnx — 标准轨距">
 
 <header class="strap">
   <a class="brand" href="./">
     <img src="assets/logo.svg" width="34" height="34" alt="">
     <span class="brand-words">
       <span class="brand-name">MOONONNX</span>
-      <span class="brand-sub" data-en="Calibre ONNX · silicon escapement" data-zh="ONNX 机芯 · 硅游丝擒纵">Calibre ONNX · silicon escapement</span>
+      <span class="brand-sub" data-en="Standard gauge · interlocking" data-zh="标准轨距 · 联锁">Standard gauge · interlocking</span>
     </span>
   </a>
   <nav class="engraved" aria-label="Primary" data-en-aria="Primary" data-zh-aria="主导航">
-    <a class="on" href="./" aria-current="page"><i>I</i><span data-en="Dial" data-zh="表盘">Dial</span></a>
+    <a class="on" href="./" aria-current="page"><i>I</i><span data-en="Gauge" data-zh="轨距">Gauge</span></a>
     <a href="./guide.html"><i>II</i><span data-en="Manual" data-zh="手册">Manual</span></a>
-    <a href="./calibre.html"><i>III</i><span data-en="Calibre" data-zh="机芯台">Calibre</span></a>
+    <a href="./calibre.html"><i>III</i><span data-en="Bench" data-zh="试验台">Bench</span></a>
     <a href="./api.html"><i>IV</i><span data-en="API" data-zh="接口">API</span></a>
   </nav>
   <div class="strap-tools">
@@ -61,195 +61,222 @@
 
   <section class="hero">
     <div class="hero-copy">
-      <div class="overline" data-en="ONNX · IR v10 · Calibre moononnx-21" data-zh="ONNX · IR v10 · MOONONNX-21 机芯">ONNX · IR v10 · Calibre moononnx-21</div>
-      <h1 class="hero-title"><span data-en="Turn it" data-zh="把它">Turn it</span><em><span class="swipe" data-en="over." data-zh="翻过来。">over.</span></em></h1>
-      <p class="lede" data-en="On the dial: standard ONNX &lt;code&gt;ModelProto&lt;/code&gt;, read from protobuf wire and audited for opset, SSA order and tensor shape. Behind the caseback: the same graph ticking as a &lt;code&gt;moonggml&lt;/code&gt; movement — the tensors it runs, and that &lt;code&gt;moongguf&lt;/code&gt; writes into a GGUF file. &lt;code&gt;to_ggml&lt;/code&gt; winds it one way, &lt;code&gt;from_ggml&lt;/code&gt; winds it back." data-zh="表盘一侧：标准 ONNX &lt;code&gt;ModelProto&lt;/code&gt;，从 protobuf 线格式读入，并逐项审计 opset、SSA 顺序与张量形状。底盖之内：同一张计算图作为 &lt;code&gt;moonggml&lt;/code&gt; 机芯继续走动——它运行的张量，也正是 &lt;code&gt;moongguf&lt;/code&gt; 写进 GGUF 文件的那批。&lt;code&gt;to_ggml&lt;/code&gt; 朝一面上链，&lt;code&gt;from_ggml&lt;/code&gt; 再绕回来。">On the dial: standard ONNX <code>ModelProto</code>, read from protobuf wire and audited for opset, SSA order and tensor shape. Behind the caseback: the same graph ticking as a <code>moonggml</code> movement — the tensors it runs, and that <code>moongguf</code> writes into a GGUF file. <code>to_ggml</code> winds it one way, <code>from_ggml</code> winds it back.</p>
+      <div class="overline" data-en="ONNX · open standard · interoperability" data-zh="ONNX · 开放标准 · 互操作">ONNX · open standard · interoperability</div>
+      <h1 class="hero-title"><span data-en="One gauge." data-zh="一把轨距。">One gauge.</span><em><span class="rail-swipe" data-en="Every train." data-zh="每趟列车。">Every train.</span></em></h1>
+      <p class="lede" data-en="ONNX is the open standard for model interoperability: &lt;strong&gt;one gauge in, every runtime out&lt;/strong&gt;. moononnx is its standard-gauge interchange in MoonBit. It reads a model's protobuf wire, locks opset and shape at the interlocking, then switches the same graph onto &lt;code&gt;moonggml&lt;/code&gt; — and back." data-zh="ONNX 是模型互操作的开放标准：&lt;strong&gt;同一把轨距驶入，任意运行时驶出&lt;/strong&gt;。moononnx 是它在 MoonBit 里的标准轨距换装站：读取模型的 protobuf 线格式，在联锁机上锁定 opset 与形状，再把同一张计算图切换上 &lt;code&gt;moonggml&lt;/code&gt;，并原路驶回。">ONNX is the open standard for model interoperability: <strong>one gauge in, every runtime out</strong>. moononnx is its standard-gauge interchange in MoonBit. It reads a model's protobuf wire, locks opset and shape at the interlocking, then switches the same graph onto <code>moonggml</code> — and back.</p>
       <div class="hero-act">
-        <button class="btn solid" id="flip-btn" type="button" data-en="Turn the watch over ↻" data-zh="翻转腕表 ↻">Turn the watch over ↻</button>
+        <button class="btn solid" id="drive-btn" type="button"><span data-en="Dispatch next consist" data-zh="放行下一列车">Dispatch next consist</span> <span aria-hidden="true">↦</span></button>
         <a class="btn" href="guide.html" data-en="Read the manual" data-zh="阅读手册">Read the manual</a>
         <a class="link" href="api.html" data-en="API reference →" data-zh="API 参考 →">API reference →</a>
       </div>
-      <div class="hero-chips" aria-label="Facts">
+      <div class="hero-chips" aria-label="Facts" data-en-aria="Facts" data-zh-aria="要点">
         <span class="hero-chip"><b>17</b> <span data-en="tensor dtypes" data-zh="张量类型">tensor dtypes</span></span>
         <span class="hero-chip"><b>7–24</b> <span data-en="opset window" data-zh="opset 窗口">opset window</span></span>
         <span class="hero-chip"><b>5</b> <span data-en="packages" data-zh="功能包">packages</span></span>
         <span class="hero-chip"><b>4</b> <span data-en="compile targets" data-zh="编译目标">compile targets</span></span>
       </div>
     </div>
-    <div class="side-watch">
-      <div class="stage">
-        <div class="watch" id="watch" role="button" tabindex="0" aria-label="Turn the watch over" data-en-aria="Turn the watch over" data-zh-aria="翻转腕表">
-          <div class="case"><span class="crown" id="crown" title="Next specimen" data-en-title="Next specimen" data-zh-title="下一件样品"></span></div>
-          <div class="face dial-face">
-            <svg viewBox="0 0 400 400" role="img" aria-label="Watch dial showing Opset, node count and output dtype">
-              <defs>
-                <radialGradient id="dialShade" cx="50%" cy="42%" r="62%">
-                  <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
-                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <circle cx="200" cy="200" r="186" fill="url(#dialShade)"/>
-              <g opacity=".5">
-                <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".7"/>
-                <circle cx="200" cy="200" r="142" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width=".6" stroke-dasharray="1 3"/>
-                <circle cx="200" cy="200" r="112" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width=".6"/>
-                <circle cx="200" cy="200" r="78" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6" stroke-dasharray="1 4"/>
-              </g>
-              <g id="dial-ticks" class="dial-ticks"></g>
-              <text class="dial-brand" x="200" y="148" text-anchor="middle">moononnx</text>
-              <text class="dial-sub" x="200" y="163" text-anchor="middle">ONNX · IR v10</text>
-              <g class="hand" id="hour-hand"><path d="M200 200 L196 112 L200 94 L204 112 Z" fill="currentColor"/></g>
-              <g class="hand" id="minute-hand"><path d="M200 200 L197.6 82 L200 62 L202.4 82 Z" fill="currentColor"/></g>
-              <circle cx="200" cy="241" r="26" fill="var(--dial-b)" fill-opacity=".55" stroke="currentColor" stroke-opacity=".45" stroke-width=".9"/>
-              <circle cx="200" cy="241" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width=".6" stroke-dasharray="1 3"/>
-              <text id="dial-nodes" x="200" y="238" text-anchor="middle" class="dial-num" style="font-size:15px">03</text>
-              <text x="200" y="251" text-anchor="middle" class="dial-sub" style="font-size:6px" data-en="nodes" data-zh="节点">nodes</text>
-              <rect x="244" y="228" width="38" height="22" fill="var(--dial-b)"/>
-              <rect x="244" y="228" width="38" height="22" fill="none" stroke="currentColor" stroke-width="1"/>
-              <rect x="247" y="231" width="32" height="16" fill="var(--plate)" stroke="currentColor" stroke-opacity=".35" stroke-width=".6"/>
-              <text id="dial-date" x="263" y="243" text-anchor="middle" class="dial-num" style="font-size:11px">f32</text>
-              <circle cx="200" cy="200" r="7" fill="var(--gold)"/><circle cx="200" cy="200" r="2.4" fill="var(--ink)"/>
-              <text class="dial-sub" x="200" y="332" text-anchor="middle" style="font-size:5.8px">SILICON ESCAPEMENT · MOONGGML</text>
-            </svg>
+
+    <div class="hero-board">
+      <div class="tower" id="tower">
+        <div class="tower-head">
+          <span class="tower-name" data-en="Moononnx · Signal box 7–24" data-zh="MOONONNX · 联锁信号楼 7–24">Moononnx · Signal box 7–24</span>
+          <div class="plates" aria-live="polite">
+            <span class="plate"><small data-en="Opset" data-zh="算子集">Opset</small><b id="g-opset">21</b></span>
+            <span class="plate"><small data-en="Nodes" data-zh="节点">Nodes</small><b id="g-nodes">03</b></span>
+            <span class="plate" id="p-out"><small data-en="Out" data-zh="输出">Out</small><b id="g-out">f32</b></span>
           </div>
-          <div class="face movement-face">
-            <svg viewBox="0 0 400 400" role="img" aria-label="Watch movement with gear train and silicon balance spring">
-              <defs>
-                <pattern id="perlage" width="18" height="18" patternUnits="userSpaceOnUse">
-                  <circle cx="9" cy="9" r="8" fill="none" stroke="#3a4046" stroke-width=".7" opacity=".55"/>
-                  <circle cx="0" cy="0" r="8" fill="none" stroke="#3a4046" stroke-width=".7" opacity=".4"/>
-                </pattern>
-                <linearGradient id="siliconSpring" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#74c8e0"/><stop offset=".55" stop-color="#9a8ce0"/><stop offset="1" stop-color="#5ec6a8"/>
-                </linearGradient>
-              </defs>
-              <circle cx="200" cy="200" r="184" fill="none" stroke="#8a6a37" stroke-width="3"/>
-              <circle cx="200" cy="200" r="176" fill="url(#perlage)" opacity=".9"/>
-              <circle cx="200" cy="200" r="172" fill="none" stroke="#c9a15c" stroke-opacity=".55" stroke-width=".8"/>
-              <g>
-                <path d="M76 142 L 288 60 L 330 118 L 118 204 Z" fill="#2f343a" stroke="#9aa3ab" stroke-width="1.1"/>
-                <path d="M76 142 L 288 60 L 330 118 L 118 204 Z" fill="none" stroke="#ffffff22" stroke-width=".6" transform="translate(0 2)"/>
-                <path d="M96 252 L 322 164 L 338 204 L 112 296 Z" fill="#282c31" stroke="#818a92" stroke-width="1.1"/>
-                <path d="M150 338 L 318 268 L 332 302 L 182 352 Z" fill="#2c3137" stroke="#9099a1" stroke-width="1.1"/>
-              </g>
-              <g transform="translate(148 184)">
-                <g class="gear"><circle r="50" fill="#3b2f21" stroke="#d9b36a" stroke-width="2"/><g id="teeth1"></g>
-                  <circle r="36" fill="none" stroke="#d9b36a" stroke-opacity=".5" stroke-width="1.2"/>
-                  <circle r="22" fill="none" stroke="#d9b36a" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 3"/>
-                  <path d="M-34 0 H34 M0 -34 V34" stroke="#d9b36a" stroke-opacity=".35" stroke-width="1"/>
-                </g>
-                <circle r="7" fill="#b3263a" stroke="#d9b36a" stroke-width="1.4"/><circle r="2.4" fill="#f4e9d1"/>
-              </g>
-              <g transform="translate(242 214)">
-                <g class="gear rev"><circle r="36" fill="#33281d" stroke="#d9b36a" stroke-width="2"/><g id="teeth2"></g>
-                  <circle r="21" fill="none" stroke="#d9b36a" stroke-opacity=".5" stroke-width="1.1"/>
-                  <path d="M-21 0 H21 M0 -21 V21" stroke="#d9b36a" stroke-opacity=".35" stroke-width="1"/>
-                </g>
-                <circle r="6" fill="#b3263a" stroke="#d9b36a" stroke-width="1.3"/><circle r="2" fill="#f4e9d1"/>
-              </g>
-              <g transform="translate(166 292)">
-                <g class="gear"><circle r="26" fill="#3a2f22" stroke="#d9b36a" stroke-width="1.8"/><g id="teeth3"></g>
-                  <circle r="14" fill="none" stroke="#d9b36a" stroke-opacity=".45" stroke-width="1"/>
-                </g>
-                <circle r="5" fill="#b3263a" stroke="#d9b36a" stroke-width="1.2"/>
-              </g>
-              <g transform="translate(252 302)">
-                <g class="gear rev"><circle r="18" fill="#342a1f" stroke="#d9b36a" stroke-width="1.6"/><g id="teeth4"></g>
-                  <circle r="7" fill="none" stroke="#d9b36a" stroke-opacity=".5" stroke-width="1"/>
-                </g>
-                <circle r="3.4" fill="#b3263a"/>
-              </g>
-              <g transform="translate(286 122)">
-                <g class="balance">
-                  <circle r="42" fill="none" stroke="url(#siliconSpring)" stroke-width="3.4"/>
-                  <path d="M-42 0 H42 M0 -42 V42" stroke="url(#siliconSpring)" stroke-width="2.2"/>
-                  <circle r="17" fill="none" stroke="url(#siliconSpring)" stroke-width="1.5" stroke-dasharray="1.6 2.6"/>
-                  <circle r="11" fill="#1d2633" stroke="#74c8e0" stroke-width="1.6"/>
-                </g>
-                <circle r="3.4" fill="#b3263a" stroke="#74c8e0" stroke-width=".8"/>
-                <path d="M-42 0 H-52 M42 0 H52" stroke="url(#siliconSpring)" stroke-width="2"/>
-              </g>
-              <g fill="#7fa8d8">
-                <circle cx="118" cy="140" r="5"/><circle cx="300" cy="88" r="5"/><circle cx="116" cy="272" r="5"/><circle cx="308" cy="246" r="5"/><circle cx="202" cy="322" r="5"/><circle cx="268" cy="322" r="5"/>
-              </g>
-              <g stroke="#16283d" stroke-width="1.2">
-                <path d="M114 140 H122 M296 88 H304 M112 272 H120 M304 246 H312 M198 322 H206 M264 322 H272"/>
-              </g>
-              <g fill="none" stroke="#c9a15c" stroke-width="1.3" opacity=".85">
-                <circle cx="118" cy="140" r="7.5"/><circle cx="300" cy="88" r="7.5"/><circle cx="116" cy="272" r="7.5"/><circle cx="308" cy="246" r="7.5"/><circle cx="202" cy="322" r="7.5"/><circle cx="268" cy="322" r="7.5"/>
-              </g>
-              <text x="200" y="60" text-anchor="middle" class="dial-sub" style="fill:#c8bda8;font-size:6.6px;letter-spacing:.22em">CALIBRE MOONONNX-21 · SILICON BY MOONGGML</text>
-            </svg>
+        </div>
+
+        <div class="enamel">
+          <svg id="board-svg" class="track" viewBox="0 0 620 320" role="img" aria-label="Interlocking track diagram: framework origin, gauge, home signal, moononnx interlocking, moonggml transfer, and runtime destinations CPU, WebGPU and WebNN.">
+            <defs>
+              <filter id="glowRed" x="-220%" y="-220%" width="540%" height="540%"><feGaussianBlur stdDeviation="3.6"/></filter>
+              <filter id="glowGreen" x="-220%" y="-220%" width="540%" height="540%"><feGaussianBlur stdDeviation="3.6"/></filter>
+            </defs>
+
+            <text class="ann" x="22" y="29">STANDARD GAUGE · IR V10</text>
+            <text class="ann" x="598" y="29" text-anchor="end">MODELPROTO · AI.ONNX</text>
+
+            <!-- origin -->
+            <rect class="box" x="22" y="141" width="92" height="44"/>
+            <text class="lab-b" x="68" y="159" text-anchor="middle">FRAMEWORK</text>
+            <text class="lab" x="68" y="172" text-anchor="middle">training</text>
+            <text class="lab" x="68" y="181" text-anchor="middle">exporter</text>
+
+            <!-- base track: origin to transfer -->
+            <line class="ties" x1="114" y1="163" x2="338" y2="163"/>
+            <line class="sleeper" x1="114" y1="159.4" x2="338" y2="159.4"/>
+            <line class="sleeper" x1="114" y1="166.6" x2="338" y2="166.6"/>
+            <line id="live-in" x1="114" y1="163" x2="242" y2="163"/>
+            <line id="live-out" x1="270" y1="163" x2="338" y2="163"/>
+            <line class="blocked" x1="270" y1="163" x2="338" y2="163"/>
+
+            <!-- outbound fan: runtime-agnostic -->
+            <path class="fan" d="M434 163 H456 C 482 163 482 92 506 92 H527" fill="none" stroke="var(--e-ink)" stroke-width="1.35" opacity=".62"/>
+            <path class="fan" d="M434 163 H527" fill="none" stroke="var(--e-ink)" stroke-width="1.35" opacity=".62"/>
+            <path class="fan" d="M434 163 H456 C 482 163 482 234 506 234 H527" fill="none" stroke="var(--e-ink)" stroke-width="1.35" opacity=".62"/>
+            <circle cx="456" cy="163" r="2.1" fill="var(--e-ink)" opacity=".7"/>
+            <text class="ann" x="598" y="52" text-anchor="end">RUNTIMES · ANY BACKEND</text>
+            <g>
+              <circle cx="534" cy="92" r="6.2" fill="var(--enamel)" stroke="var(--e-ink)" stroke-width="1.35"/>
+              <circle cx="534" cy="163" r="6.2" fill="var(--enamel)" stroke="var(--e-ink)" stroke-width="1.35"/>
+              <circle cx="534" cy="234" r="6.2" fill="var(--enamel)" stroke="var(--e-ink)" stroke-width="1.35"/>
+              <circle cx="534" cy="92" r="2" fill="var(--e-brass)"/>
+              <circle cx="534" cy="163" r="2" fill="var(--e-brass)"/>
+              <circle cx="534" cy="234" r="2" fill="var(--e-brass)"/>
+              <text class="lab-b" x="548" y="95">CPU</text>
+              <text class="lab-b" x="548" y="166">WebGPU</text>
+              <text class="lab-b" x="548" y="237">WebNN</text>
+            </g>
+
+            <!-- a consist travelling the cleared route -->
+            <g class="service" id="service" aria-hidden="true">
+              <rect x="-10" y="-4.2" width="20" height="8.4" rx="2" fill="#c29044" stroke="#5e431e" stroke-width=".8"/>
+              <line x1="-3.4" y1="-4.2" x2="-3.4" y2="4.2" stroke="#5e431e" stroke-width=".8" opacity=".6"/>
+              <line x1="3.4" y1="-4.2" x2="3.4" y2="4.2" stroke="#5e431e" stroke-width=".8" opacity=".6"/>
+              <animateMotion id="service-motion" dur="5.6s" repeatCount="indefinite" path="M 110 163 H 438"/>
+            </g>
+
+            <!-- gauge arch -->
+            <path class="gauge-arch" d="M158 188 V148 Q158 137 169 137 Q180 137 180 148 V188"/>
+            <path class="gauge-arch" d="M153 188 H185" opacity=".7"/>
+            <text class="ann" x="169" y="115" text-anchor="middle">GAUGE · WIRE</text>
+            <text class="lab-b" x="169" y="127" text-anchor="middle">ModelProto · <tspan id="t-bytes">240 B</tspan></text>
+
+            <!-- home signal -->
+            <g id="signal" class="signal clear">
+              <line x1="256" y1="149" x2="256" y2="107" stroke="#2c3639" stroke-width="2.3"/>
+              <rect x="243.5" y="61" width="25" height="44" rx="5" fill="#131c1f" stroke="#3b484b" stroke-width="1.2"/>
+              <rect x="247" y="64" width="18" height="17" rx="4" fill="#0a1012"/>
+              <rect x="247" y="85" width="18" height="17" rx="4" fill="#0a1012"/>
+              <circle class="halo halo-red" cx="256" cy="72.5" r="8.4" fill="#ff5168" filter="url(#glowRed)"/>
+              <circle class="lens lens-red" cx="256" cy="72.5" r="5.3" fill="#3d151b"/>
+              <circle class="halo halo-green" cx="256" cy="93.5" r="8.4" fill="#5de0b0" filter="url(#glowGreen)"/>
+              <circle class="lens lens-green" cx="256" cy="93.5" r="5.3" fill="#123127"/>
+              <rect x="251.5" y="105" width="9" height="4" fill="#2c3639"/>
+              <text class="ann" x="276" y="69">HOME</text>
+              <text class="ann" x="276" y="78">SIGNAL</text>
+            </g>
+
+            <!-- interlocking diamond -->
+            <g class="landmark" id="landmark">
+              <polygon points="256,148 271,163 256,178 241,163" fill="var(--enamel)" stroke="var(--e-ink)" stroke-width="1.5"/>
+              <polygon points="256,154 265,163 256,172 247,163" fill="none" stroke="var(--e-brass)" stroke-width="1.1"/>
+              <circle cx="256" cy="163" r="2.2" fill="var(--e-ink)"/>
+              <path d="M256 178 V184" stroke="var(--e-ink)" stroke-width="1.2" opacity=".55"/>
+            </g>
+            <text class="lab-b" x="256" y="200" text-anchor="middle">INTERLOCK</text>
+            <text class="lab" x="256" y="211" text-anchor="middle">verify_model · opset 7–24</text>
+            <text class="lab" x="256" y="221" text-anchor="middle">SSA · shapes</text>
+
+            <!-- transfer box -->
+            <rect class="box-fill" x="338" y="142" width="96" height="42"/>
+            <rect x="343" y="147" width="86" height="32" fill="none" stroke="var(--e-brass)" stroke-width=".7" opacity=".65"/>
+            <text class="lab-b" x="386" y="159" text-anchor="middle">MOONGGML</text>
+            <text class="lab" x="386" y="171" text-anchor="middle"><tspan id="t-ggml">4 nodes</tspan><tspan id="t-ggml-note"> · cleared</tspan></text>
+            <text class="ann" x="386" y="132" text-anchor="middle">TRANSFER · TO_GGML</text>
+            <text class="lab" x="386" y="198" text-anchor="middle">from_ggml · return line</text>
+
+            <text class="ann" x="22" y="292">PULL A LEVER · ROUTE A CONSIST</text>
+            <text class="ann" x="598" y="292" text-anchor="end">OPSET 7–24 · SSA · SHAPES</text>
+          </svg>
+        </div>
+
+        <div class="levers" role="group" aria-label="Lever frame: choose a specimen" data-en-aria="Lever frame: choose a specimen" data-zh-aria="拉杆架：选择样品">
+          <div class="lever-cell active" data-cell="0" style="--knob:#d8a850">
+            <button class="lever" type="button" data-index="0" data-home-sample="linear_relu" aria-pressed="true" aria-label="Pull lever 1: linear_relu" data-en-aria="Pull lever 1: linear_relu" data-zh-aria="拉动 1 号杆：linear_relu"><span class="slot" aria-hidden="true"></span><span class="arm" aria-hidden="true"><span class="knob"></span></span><span class="lever-no">1</span></button>
+            <span class="lever-name">linear_relu<small>MM → ADD → RELU</small></span>
+          </div>
+          <div class="lever-cell" data-cell="1" style="--knob:#7da7d9">
+            <button class="lever" type="button" data-index="1" data-home-sample="gemm_softmax" aria-pressed="false" aria-label="Pull lever 2: gemm_softmax" data-en-aria="Pull lever 2: gemm_softmax" data-zh-aria="拉动 2 号杆：gemm_softmax"><span class="slot" aria-hidden="true"></span><span class="arm" aria-hidden="true"><span class="knob"></span></span><span class="lever-no">2</span></button>
+            <span class="lever-name">gemm_softmax<small>GEMM → SOFTMAX</small></span>
+          </div>
+          <div class="lever-cell" data-cell="2" style="--knob:#a08cdb">
+            <button class="lever" type="button" data-index="2" data-home-sample="matmul_tanh_transpose" aria-pressed="false" aria-label="Pull lever 3: matmul_tanh_transpose" data-en-aria="Pull lever 3: matmul_tanh_transpose" data-zh-aria="拉动 3 号杆：matmul_tanh_transpose"><span class="slot" aria-hidden="true"></span><span class="arm" aria-hidden="true"><span class="knob"></span></span><span class="lever-no">3</span></button>
+            <span class="lever-name">matmul_tanh<small data-en="MM → TANH → T" data-zh="MM → TANH → T">MM → TANH → T</small></span>
+          </div>
+          <div class="lever-cell" data-cell="3" style="--knob:#e05666">
+            <button class="lever" type="button" data-index="3" data-home-sample="bad_matmul" aria-pressed="false" aria-label="Pull lever 4: bad_matmul, refused specimen" data-en-aria="Pull lever 4: bad_matmul, refused specimen" data-zh-aria="拉动 4 号杆：bad_matmul，拒绝样品"><span class="slot" aria-hidden="true"></span><span class="arm" aria-hidden="true"><span class="knob"></span></span><span class="lever-no">4</span></button>
+            <span class="lever-name">bad_matmul<small data-en="LOCKED · SHAPE" data-zh="锁闭 · 形状">LOCKED · SHAPE</small></span>
+          </div>
+        </div>
+
+        <div class="order" id="order" aria-live="polite">
+          <div class="order-top">
+            <span data-en="TRAIN ORDER" data-zh="行车路单">TRAIN ORDER</span>
+            <span id="order-serial">NO. 01</span>
+            <span id="order-file">linear_relu.onnx · 240 B · 3 nodes</span>
+          </div>
+          <div class="order-main">
+            <span class="lamp" aria-hidden="true"></span>
+            <b id="order-state">CLEAR</b>
+            <span id="order-text" data-en="reading the compiled library…" data-zh="正在读取编译库…">reading the compiled library…</span>
           </div>
         </div>
       </div>
-      <div class="flip-row">
-        <span class="flip-note" id="flip-note" data-en="Dial side · ONNX ModelProto · decoded and verified" data-zh="表盘侧 · ONNX ModelProto · 已解码并校验">Dial side · ONNX ModelProto · decoded and verified</span>
-      </div>
-      <div class="flip-row cp-row">
-        <a class="cp-label" href="https://moonbitstack.github.io/moonggml/" data-en-title="Companion movement: moonggml" data-zh-title="对偶机芯：moonggml"><i aria-hidden="true"></i><span data-en="Companion · moonggml" data-zh="对偶机芯 · moonggml">Companion · moonggml</span></a>
-        <a class="cp-label" href="https://moonbitstack.github.io/moongguf/" data-en-title="Sibling sheet: moongguf stores GGUF files" data-zh-title="同门图纸：moongguf 存取 GGUF 文件"><i class="gguf" aria-hidden="true"></i><span data-en="Specimen · moongguf" data-zh="标本图纸 · moongguf">Specimen · moongguf</span></a>
-      </div>
-      <div class="readout" id="watch-readout" aria-live="polite" data-en="Verifying the linear_relu specimen with the compiled library…" data-zh="正在用编译好的库校验 linear_relu 样品…">Verifying the linear_relu specimen with the compiled library…</div>
-      <div class="flip-row">
-        <button class="link" id="cycle-sample" type="button" data-en="Next specimen ↻" data-zh="下一件样品 ↻">Next specimen ↻</button>
+
+      <div class="cp-row">
+        <a class="cp-label" href="https://moonbitstack.github.io/moonggml/" data-en-title="Destination depot: moonggml" data-zh-title="目的地：moonggml"><i class="wafer" aria-hidden="true"></i><span data-en="Destination · moonggml" data-zh="目的地 · moonggml">Destination · moonggml</span></a>
+        <a class="cp-label" href="https://moonbitstack.github.io/moongguf/" data-en-title="Sibling sheet: moongguf stores GGUF files" data-zh-title="同门图纸：moongguf 存取 GGUF 文件"><i class="gguf" aria-hidden="true"></i><span data-en="Sibling sheet · moongguf" data-zh="同门图纸 · moongguf">Sibling sheet · moongguf</span></a>
+        <span class="cp-hint" data-en="ONNX is the gauge · moononnx is one implementation" data-zh="ONNX 是轨距 · moononnx 是其中一种实现">ONNX is the gauge · moononnx is one implementation</span>
       </div>
     </div>
   </section>
 
   <div class="ribbon-wrap">
-    <figure class="ribbon-card" id="wire-card">
+    <figure class="ribbon-card">
       <figcaption class="ribbon-head">
-        <span class="eyebrow" data-en="a model, to scale" data-zh="模型，按字节比例">a model, to scale</span>
+        <span class="eyebrow" data-en="the consist, to scale" data-zh="编组，按字节比例">the consist, to scale</span>
         <span class="file" id="wire-file">linear_relu.onnx</span>
         <span class="size" id="wire-size" data-en="reading…" data-zh="读取中…">reading…</span>
       </figcaption>
-      <div class="wire-ribbon" id="wire-ribbon" role="group" aria-label="The wire of the sample ONNX model, split into its parts to scale" data-en-aria="The wire of the sample ONNX model, split into its parts to scale" data-zh-aria="样品 ONNX 模型的线格式，按字节比例拆分" data-en="reading the wire…" data-zh="正在读取线格式…">reading the wire…</div>
+      <div class="wire-ribbon" id="wire-ribbon" role="group" aria-label="The wire bytes of the selected model, split into parts to scale" data-en-aria="The wire bytes of the selected model, split into parts to scale" data-zh-aria="所选模型的线格式字节，按比例拆分" data-en="reading the wire…" data-zh="正在读取线格式…">reading the wire…</div>
       <div class="ribbon-rule" id="wire-rule" aria-hidden="true"></div>
       <div class="wire-legend" id="wire-legend" role="group" aria-label="Parts by size" data-en-aria="Parts by size" data-zh-aria="按字节比例分成的部件"></div>
-      <p class="ribbon-readout" id="wire-readout" aria-live="polite">reading the wire…</p>
+      <p class="ribbon-readout" id="wire-readout" aria-live="polite" data-en="reading the wire…" data-zh="正在读取线格式…">reading the wire…</p>
     </figure>
   </div>
 
   <section class="section" id="shape">
     <div class="sheet-head">
-      <div class="kicker"><span class="eyebrow" data-en="§ 01 — the shape of it" data-zh="§ 01 — 它的形状">§ 01 — the shape of it</span></div>
-      <h2 data-en="Four parts, one model." data-zh="四个部件，一只模型。">Four parts, one model.</h2>
-      <p data-en="An ONNX model is a small directory of protobuf followed by its weights. moononnx reads the wire, audits the graph, winds it into moonggml and lifts it back — each step is a package with a single job." data-zh="ONNX 模型是一小段 protobuf 目录，后面跟着权重。moononnx 读取线格式、审计计算图、把它绕进 moonggml，再原样提回——每一步都是一个只做一件事的功能包。">An ONNX model is a small directory of protobuf followed by its weights. moononnx reads the wire, audits the graph, winds it into moonggml and lifts it back — each step is a package with a single job.</p>
+      <div class="kicker"><span class="eyebrow" data-en="§ 01 — the rulebook" data-zh="§ 01 — 行车规程">§ 01 — the rulebook</span></div>
+      <h2 data-en="Four blocks, one gauge." data-zh="四道工序，一把轨距。">Four blocks, one gauge.</h2>
+      <p data-en="An ONNX model is a consist: nodes coupled by unique value names, initializers riding aboard, signatures at either end. Gauge, interlock, transfer, return — each step is a package with a single job." data-zh="一份 ONNX 模型就是一列编组：节点以唯一的取值名相连，初始化器随车装载，两端各有签名。检轨、联锁、换装、回库——每一步都是一个只做一件事的功能包。">An ONNX model is a consist: nodes coupled by unique value names, initializers riding aboard, signatures at either end. Gauge, interlock, transfer, return — each step is a package with a single job.</p>
     </div>
     <div class="parts">
-      <a class="part" data-part="wire" href="api.html#pkg-proto">
-        <span class="num">01 / WIRE</span>
-        <h3 data-en="Read the model" data-zh="读取模型">Read the model</h3>
-        <p data-en="Standard ONNX protobuf — &lt;code&gt;ModelProto&lt;/code&gt;, &lt;code&gt;GraphProto&lt;/code&gt;, &lt;code&gt;NodeProto&lt;/code&gt;, &lt;code&gt;TensorProto&lt;/code&gt; and attributes — decoded and encoded under a depth limit that refuses malformed input instead of guessing." data-zh="标准 ONNX protobuf：&lt;code&gt;ModelProto&lt;/code&gt;、&lt;code&gt;GraphProto&lt;/code&gt;、&lt;code&gt;NodeProto&lt;/code&gt;、&lt;code&gt;TensorProto&lt;/code&gt; 与属性；在递归深度上限内编解码，遇到畸形输入直接拒绝。">Standard ONNX protobuf — <code>ModelProto</code>, <code>GraphProto</code>, <code>NodeProto</code>, <code>TensorProto</code> and attributes — decoded and encoded under a depth limit that refuses malformed input instead of guessing.</p>
+      <a class="part" data-part="gauge" href="api.html#pkg-proto">
+        <span class="num" data-en="01 / GAUGE" data-zh="01 / 检轨">01 / GAUGE</span>
+        <h3 data-en="The open standard" data-zh="开放标准">The open standard</h3>
+        <p data-en="An extensible computation graph, standard data types and built-in operators, serialized as protobuf. &lt;code&gt;ModelProto&lt;/code&gt;, &lt;code&gt;GraphProto&lt;/code&gt;, &lt;code&gt;NodeProto&lt;/code&gt; and &lt;code&gt;TensorProto&lt;/code&gt; decoded and encoded under a depth limit — one gauge shared with every other implementation." data-zh="可扩展的计算图、标准数据类型与内建算子，序列化为 protobuf。&lt;code&gt;ModelProto&lt;/code&gt;、&lt;code&gt;GraphProto&lt;/code&gt;、&lt;code&gt;NodeProto&lt;/code&gt;、&lt;code&gt;TensorProto&lt;/code&gt; 在递归深度上限内编解码——与其他所有实现共用同一把轨距。">An extensible computation graph, standard data types and built-in operators, serialized as protobuf. <code>ModelProto</code>, <code>GraphProto</code>, <code>NodeProto</code> and <code>TensorProto</code> decoded and encoded under a depth limit — one gauge shared with every other implementation.</p>
         <span class="call">@proto.decode_model(<em>wire</em>)</span>
       </a>
-      <a class="part" data-part="audit" href="api.html#pkg-verify">
-        <span class="num">02 / ESCAPEMENT</span>
-        <h3 data-en="Audit the graph" data-zh="校准擒纵">Audit the graph</h3>
-        <p data-en="IR version, opset window 7–24, unique SSA outputs and an inferred dtype and shape for every value, returned as one &lt;code&gt;VerifyReport&lt;/code&gt;." data-zh="检查 IR 版本、7–24 的 opset 窗口、SSA 输出唯一性，并为每个值推断数据类型与形状，一并收进 &lt;code&gt;VerifyReport&lt;/code&gt;。">IR version, opset window 7–24, unique SSA outputs and an inferred dtype and shape for every value, returned as one <code>VerifyReport</code>.</p>
+      <a class="part" data-part="interlock" href="api.html#pkg-verify">
+        <span class="num" data-en="02 / INTERLOCK" data-zh="02 / 联锁">02 / INTERLOCK</span>
+        <h3 data-en="Lock the route" data-zh="锁闭进路">Lock the route</h3>
+        <p data-en="IR version, opset window 7–24, unique SSA outlets and an inferred dtype and shape for every value, returned as one &lt;code&gt;VerifyReport&lt;/code&gt;. A conflicting route is locked before any wheel turns; the reason is printed on the order." data-zh="检查 IR 版本、7–24 的 opset 窗口、SSA 输出唯一性，并为每个值推断数据类型与形状，一并收进 &lt;code&gt;VerifyReport&lt;/code&gt;。进路冲突会在任何车轮转动之前锁死，理由直接打在路单上。">IR version, opset window 7–24, unique SSA outlets and an inferred dtype and shape for every value, returned as one <code>VerifyReport</code>. A conflicting route is locked before any wheel turns; the reason is printed on the order.</p>
         <span class="call">@verify.verify_model(<em>model</em>)</span>
       </a>
-      <a class="part" data-part="wind" href="api.html#pkg-lower">
-        <span class="num">03 / WINDING</span>
-        <h3 data-en="Lower to moonggml" data-zh="下降至 moonggml">Lower to moonggml</h3>
-        <p data-en="&lt;code&gt;to_ggml&lt;/code&gt; seats a verified graph on a &lt;code&gt;moonggml&lt;/code&gt; movement with weights materialised as tensors; custom domains enter through the open &lt;code&gt;OpLowerer&lt;/code&gt; trait." data-zh="&lt;code&gt;to_ggml&lt;/code&gt; 把已校验的计算图装进 &lt;code&gt;moonggml&lt;/code&gt; 机芯，并把权重落成张量；自定义算子域通过开放的 &lt;code&gt;OpLowerer&lt;/code&gt; 接入。"><code>to_ggml</code> seats a verified graph on a <code>moonggml</code> movement with weights materialised as tensors; custom domains enter through the open <code>OpLowerer</code> trait.</p>
+      <a class="part" data-part="transfer" href="api.html#pkg-lower">
+        <span class="num" data-en="03 / TRANSFER" data-zh="03 / 换装">03 / TRANSFER</span>
+        <h3 data-en="Switch to moonggml" data-zh="切换至 moonggml">Switch to moonggml</h3>
+        <p data-en="&lt;code&gt;to_ggml&lt;/code&gt; seats a cleared consist on a &lt;code&gt;moonggml&lt;/code&gt; movement: weights become tensors, nodes become graph steps. Custom domains enter through the open &lt;code&gt;OpLowerer&lt;/code&gt; frame." data-zh="&lt;code&gt;to_ggml&lt;/code&gt; 把已放行的编组装上 &lt;code&gt;moonggml&lt;/code&gt; 机芯：权重落成张量，节点变成计算图步骤。自定义算子域通过开放的 &lt;code&gt;OpLowerer&lt;/code&gt; 框架接入。"><code>to_ggml</code> seats a cleared consist on a <code>moonggml</code> movement: weights become tensors, nodes become graph steps. Custom domains enter through the open <code>OpLowerer</code> frame.</p>
         <span class="call">@lower.to_ggml(<em>model</em>)</span>
       </a>
-      <a class="part" data-part="recoil" href="api.html#pkg-lower">
-        <span class="num">04 / RECOIL</span>
-        <h3 data-en="Wind it back" data-zh="绕回 ONNX">Wind it back</h3>
-        <p data-en="&lt;code&gt;from_ggml&lt;/code&gt; lifts the lowered graph into an ONNX &lt;code&gt;ModelProto&lt;/code&gt; with nodes, opset and signatures intact, ready to be verified and lowered again." data-zh="&lt;code&gt;from_ggml&lt;/code&gt; 把下降后的计算图提回 ONNX &lt;code&gt;ModelProto&lt;/code&gt;，节点、opset 与签名保持完整，可再次校验与下降。"><code>from_ggml</code> lifts the lowered graph into an ONNX <code>ModelProto</code> with nodes, opset and signatures intact, ready to be verified and lowered again.</p>
+      <a class="part" data-part="return" href="api.html#pkg-lower">
+        <span class="num" data-en="04 / RETURN" data-zh="04 / 回库">04 / RETURN</span>
+        <h3 data-en="Bring it back" data-zh="原路驶回">Bring it back</h3>
+        <p data-en="&lt;code&gt;from_ggml&lt;/code&gt; lifts the consist back onto the standard gauge as an ONNX &lt;code&gt;ModelProto&lt;/code&gt; — nodes, opset and signatures intact, ready for another interlocking and another verify." data-zh="&lt;code&gt;from_ggml&lt;/code&gt; 把编组提回标准轨距，还原成 ONNX &lt;code&gt;ModelProto&lt;/code&gt;——节点、opset 与签名完整保留，可再次联锁、再次校验。"><code>from_ggml</code> lifts the consist back onto the standard gauge as an ONNX <code>ModelProto</code> — nodes, opset and signatures intact, ready for another interlocking and another verify.</p>
         <span class="call">@lower.from_ggml(<em>graph</em>)</span>
       </a>
     </div>
   </section>
 
-  <section class="section" id="probe">
+  <section class="section" id="dispatch">
     <div class="sheet-head">
-      <div class="kicker"><span class="eyebrow" data-en="§ 02 — a model, read here" data-zh="§ 02 — 在这里读一只模型">§ 02 — a model, read here</span></div>
-      <h2 data-en="Ask a model what it holds." data-zh="问问模型里装了什么。">Ask a model what it holds.</h2>
-      <p data-en="Pick a specimen with the crown or the tabs below. The library on this page is this repository compiled to JavaScript: the same decoder, the same verifier, the same lowering and the same refusals." data-zh="用表冠或下面的标签挑一件样品。本页运行的库就是本仓库编译成的 JavaScript：同一个解码器、同一个校验器、同一次下降，连拒绝理由也相同。">Pick a specimen with the crown or the tabs below. The library on this page is this repository compiled to JavaScript: the same decoder, the same verifier, the same lowering and the same refusals.</p>
+      <div class="kicker"><span class="eyebrow" data-en="§ 02 — what the interlocker read" data-zh="§ 02 — 联锁机读到了什么">§ 02 — what the interlocker read</span></div>
+      <h2 data-en="Ask the interlocker." data-zh="问问联锁机。">Ask the interlocker.</h2>
+      <p data-en="Pull a lever above, or pick a specimen here. Everything below is what the compiled library returned for the selected consist: the wire it read, the audit it issued, the graph it switched to moonggml and the model it brought back." data-zh="拉一根上方的拉杆，或在下面挑一件样品。以下内容都是编译库针对所选编组的真实返回：它读入的线格式、签发的校验、换装到 moonggml 的计算图，以及带回的模型。">Pull a lever above, or pick a specimen here. Everything below is what the compiled library returned for the selected consist: the wire it read, the audit it issued, the graph it switched to moonggml and the model it brought back.</p>
     </div>
     <div class="probe-card">
       <div class="probe-bar">
@@ -264,88 +291,38 @@
       </div>
       <div class="probe-grid">
         <div class="probe-pane">
-          <div class="probe-pane-head" data-en="what the library read" data-zh="库读到了什么">what the library read</div>
-          <div class="probe-body" id="probe-read"><div class="probe-verdict idle"><b data-en="reading" data-zh="读取中">reading</b><span data-en="the wire through the compiled engine…" data-zh="正由编译引擎读取线格式…">the wire through the compiled engine…</span></div></div>
+          <div class="probe-pane-head" data-en="arrived · wire &amp; audit" data-zh="到达 · 线格式与审计">arrived · wire &amp; audit</div>
+          <div class="probe-body" id="probe-read"><div class="probe-verdict idle"><b data-en="reading" data-zh="读取中">reading</b><span data-en="the compiled engine is loading…" data-zh="编译引擎加载中…">the compiled engine is loading…</span></div></div>
         </div>
         <div class="probe-pane">
-          <div class="probe-pane-head" data-en="what it wound · to_ggml → from_ggml" data-zh="绕出了什么 · to_ggml → from_ggml">what it wound · to_ggml → from_ggml</div>
-          <div class="probe-body" id="probe-wind"><div class="probe-verdict idle"><b data-en="waiting" data-zh="等待">waiting</b><span data-en="for verify_model to clear the graph…" data-zh="verify_model 正在审图…">for verify_model to clear the graph…</span></div></div>
+          <div class="probe-pane-head" data-en="cleared &amp; returned · to_ggml → from_ggml" data-zh="放行并送回 · to_ggml → from_ggml">cleared &amp; returned · to_ggml → from_ggml</div>
+          <div class="probe-body" id="probe-wind"><div class="probe-verdict idle"><b data-en="waiting" data-zh="等待">waiting</b><span data-en="for verify_model to clear the route…" data-zh="等待 verify_model 放行进路…">for verify_model to clear the route…</span></div></div>
         </div>
       </div>
     </div>
-    <p class="probe-foot" data-en="Want topology, an opset window and the raw JSON? &lt;a href=&quot;calibre.html&quot;&gt;Open the calibre bench →&lt;/a&gt;" data-zh="想要完整拓扑、可调 opset 窗口和原始 JSON？&lt;a href=&quot;calibre.html&quot;&gt;打开机芯试验台 →&lt;/a&gt;">Want topology, an opset window and the raw JSON? <a href="calibre.html">Open the calibre bench →</a></p>
-  </section>
-
-  <section class="section" id="spec">
-    <div class="sheet-head">
-      <div class="kicker"><span class="eyebrow" data-en="§ 03 — the specification" data-zh="§ 03 — 技术规格">§ 03 — the specification</span></div>
-      <h2 data-en="What the calibre carries." data-zh="机芯档案。">What the calibre carries.</h2>
-      <p data-en="A movement is judged by its tolerances. These are the boundaries moononnx keeps, stated once and checked by the compiler on all four targets." data-zh="衡量一枚机芯靠的是公差。这里是 moononnx 守住的边界，一次写明，四个编译目标一致通过。">A movement is judged by its tolerances. These are the boundaries moononnx keeps, stated once and checked by the compiler on all four targets.</p>
-    </div>
-    <div class="specsheet">
-      <div class="left">
-        <h3 data-en="Specification plate" data-zh="规格铭牌">Specification plate</h3>
-        <div class="spec-rows">
-          <div><span data-en="Format" data-zh="格式">Format</span><b>ONNX ModelProto</b></div>
-          <div><span data-en="Wire" data-zh="线格式">Wire</span><b data-en="Protobuf, depth-limited" data-zh="Protobuf，限制递归深度">Protobuf, depth-limited</b></div>
-          <div><span data-en="IR version" data-zh="IR 版本">IR version</span><b>≥ 3</b></div>
-          <div><span data-en="Opset window" data-zh="Opset 窗口">Opset window</span><b>7 – 24</b></div>
-          <div><span data-en="Tensor dtypes" data-zh="张量类型">Tensor dtypes</span><b>17</b></div>
-          <div><span data-en="Packages" data-zh="功能包">Packages</span><b data-en="proto · verify · lower · laws · facade" data-zh="proto · verify · lower · laws · facade">proto · verify · lower · laws · facade</b></div>
-          <div><span data-en="Dial side" data-zh="表盘侧">Dial side</span><b>decode_model / verify_model</b></div>
-          <div><span data-en="Caseback" data-zh="底盖侧">Caseback</span><b>to_ggml / from_ggml</b></div>
-          <div><span data-en="Complications" data-zh="附加功能">Complications</span><b>OpLowerer</b></div>
-          <div><span data-en="Targets" data-zh="目标平台">Targets</span><b>wasm · wasm-gc · js · native</b></div>
-          <div><span data-en="Licence" data-zh="许可">Licence</span><b>Apache-2.0</b></div>
-          <div><span data-en="Dependencies" data-zh="依赖">Dependencies</span><b data-en="moonproto · moonggml · moonvar" data-zh="moonproto · moonggml · moonvar">moonproto · moonggml · moonvar</b></div>
-        </div>
-      </div>
-      <div class="right">
-        <p data-en="&quot;The dial promises a shape; the caseback keeps it.&quot; Every number the watch shows comes from the compiled library running on this page — decode, verify, lower, and back again." data-zh="“表盘许下一个形状，底盖把它兑现。”腕表上显示的每个数字都由本页中正在运行的编译库实时算出——解码、校验、下降、再还原。">"The dial promises a shape; the caseback keeps it." Every number the watch shows comes from the compiled library running on this page — decode, verify, lower, and back again.</p>
-        <span class="sig">— moonbitstack / moononnx</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="code">
-    <div class="sheet-head">
-      <div class="kicker"><span class="eyebrow" data-en="§ 04 — in MoonBit" data-zh="§ 04 — 用 MoonBit">§ 04 — in MoonBit</span></div>
-      <h2 data-en="Five lines, end to end." data-zh="五行代码，从空图到校验。">Five lines, end to end.</h2>
-      <p data-en="The library deals in values, never in files: whatever read the model — a disk, an HTTP body, a mapped buffer — hands the bytes over." data-zh="这个库只和值打交道，从不碰文件：无论是磁盘、HTTP 响应体还是映射缓冲区读到的模型，把字节交过来即可。">The library deals in values, never in files: whatever read the model — a disk, an HTTP body, a mapped buffer — hands the bytes over.</p>
-    </div>
-    <div class="code-card">
-      <div class="code-head"><span class="dot" aria-hidden="true"></span><span class="label">moonbit</span><span class="path">main.mbt</span></div>
-<pre data-lang="mbt"><code>let gp = @proto.GraphProto::empty(name="relu")
-let model = @proto.ModelProto::new(graph=gp)
-let wire = @proto.encode_model(model)
-let decoded = @proto.decode_model(wire[:])
-let report = @verify.verify_model(decoded)</code></pre>
-    </div>
-    <div class="chips code-chips">
-      <a class="chip" href="guide.html"><b>Manual</b> · <span data-en="install, read, verify and wind back" data-zh="安装、读取、校验与回写">install, read, verify and wind back</span></a>
-      <a class="chip" href="calibre.html"><b>Calibre</b> · <span data-en="the live bench with topology and sliders" data-zh="带拓扑与滑杆的实编试验台">the live bench with topology and sliders</span></a>
-      <a class="chip" href="api.html"><b>API</b> · <span data-en="every type, trait and function" data-zh="全部类型、trait 与函数">every type, trait and function</span></a>
-    </div>
+    <p class="probe-foot" data-en="A checker only clears the structure; it never runs inference, and passing it does not guarantee a runtime accepts every op. Want the topology, an opset window and the raw JSON? &lt;a href=&quot;calibre.html&quot;&gt;Open the bench →&lt;/a&gt;" data-zh="校验器只放行结构，不执行推理；通过校验也不保证每个运行时都接受全部算子。想要完整拓扑、可调 opset 窗口和原始 JSON？&lt;a href=&quot;calibre.html&quot;&gt;打开试验台 →&lt;/a&gt;">A checker only clears the structure; it never runs inference, and passing it does not guarantee a runtime accepts every op. Want the topology, an opset window and the raw JSON? <a href="calibre.html">Open the bench →</a></p>
   </section>
 
   <section class="section" id="cabinet">
     <div class="sheet-head">
-      <div class="kicker"><span class="eyebrow" data-en="§ 05 — the cabinet" data-zh="§ 05 — 陈列柜">§ 05 — the cabinet</span></div>
+      <div class="kicker"><span class="eyebrow" data-en="§ 03 — the cabinet" data-zh="§ 03 — 陈列柜">§ 03 — the cabinet</span></div>
       <h2 data-en="Three instruments, one discipline." data-zh="三件仪器，同一种手艺。">Three instruments, one discipline.</h2>
-      <p data-en="One reads the standard, one runs the graph, one stores the weights. They share one page grammar — eyebrow, plate, ribbon, numbered sections — each in its own material." data-zh="一件读标准，一件跑计算图，一件存权重。它们共用同一套页面语法——眉题、铭牌、比例条、编号章节——只是各自用了不同的材质。">One reads the standard, one runs the graph, one stores the weights. They share one page grammar — eyebrow, plate, ribbon, numbered sections — each in its own material.</p>
+      <p data-en="ONNX defines the gauge; moononnx implements it and works the switches. Around it sit the silicon depot that runs the graph and the specimen sheet that records a GGUF file. One page grammar — eyebrow, plate, ribbon, numbered sections — three materials." data-zh="ONNX 规定轨距，moononnx 负责实现并扳动道岔。它旁边是运行计算图的硅晶圆车间，以及记录 GGUF 文件的标本图纸。同一套页面语法——眉题、铭牌、比例条、编号章节——三种材质。">ONNX defines the gauge; moononnx implements it and works the switches. Around it sit the silicon depot that runs the graph and the specimen sheet that records a GGUF file. One page grammar — eyebrow, plate, ribbon, numbered sections — three materials.</p>
     </div>
     <div class="cabinet">
       <article class="instrument self">
         <div class="inst-glyph" aria-hidden="true">
           <svg viewBox="0 0 46 46" fill="none">
-            <circle cx="23" cy="23" r="19" stroke="var(--gold)" stroke-width="2.4"/>
-            <path d="M23 23c3.2 0 3.2-5.2 0-5.2-4.4 0-6.5 5.2-3.9 9.1 3.3 5.2 11.7 3.2 13-2.6 1.9-7.2-4.6-13-11.7-12.3-8.5.7-13.7 8.5-11.1 16.3" stroke="var(--silicon-2)" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="23" cy="23" r="2.6" fill="var(--silicon)"/>
+            <rect x="4" y="4" width="38" height="38" rx="3" stroke="var(--gold)" stroke-width="1.8"/>
+            <path d="M9 31 H19 C23 31 23 13 27 13 H35" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M9 36 H20 C25 36 25 18 28 18 H35" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+            <path d="M15 29 V34 M20 30 V34" stroke="var(--ink)" stroke-width="1" opacity=".45"/>
+            <circle cx="31.5" cy="11.5" r="3" fill="var(--ruby)"/>
           </svg>
         </div>
-        <small data-en="This sheet · ONNX" data-zh="本页 · ONNX">This sheet · ONNX</small>
+        <small data-en="This gauge · ONNX" data-zh="本页 · ONNX">This gauge · ONNX</small>
         <h3><a href="./">moononnx</a></h3>
-        <p data-en="Calibre: protobuf wire, opset and shape verifier, and the bidirectional bridge between ONNX and moonggml. Material: ivory lacquer, brass, ruby bearings." data-zh="机芯：protobuf 编解码、opset 与形状校验，以及 ONNX 与 moonggml 之间的双向桥接。材质：象牙漆面、黄铜、红宝石轴承。">Calibre: protobuf wire, opset and shape verifier, and the bidirectional bridge between ONNX and moonggml. Material: ivory lacquer, brass, ruby bearings.</p>
+        <p data-en="Standard gauge: reads and writes the open standard, interlocks opset and shape, and switches a cleared graph onto moonggml and back. Material: ivory enamel, blackened steel, brass, ruby signal lamp." data-zh="标准轨距：读写开放标准，联锁 opset 与形状，并把已放行的计算图切换上 moonggml 再原路送回。材质：象牙搪瓷、发黑钢、黄铜、红宝石信号灯。">Standard gauge: reads and writes the open standard, interlocks opset and shape, and switches a cleared graph onto moonggml and back. Material: ivory enamel, blackened steel, brass, ruby signal lamp.</p>
         <a class="more" href="api.html" data-en="API reference →" data-zh="API 参考 →">API reference →</a>
       </article>
       <article class="instrument wafer">
@@ -357,13 +334,13 @@ let report = @verify.verify_model(decoded)</code></pre>
               <rect x="9" y="21" width="8" height="8"/><rect x="29" y="21" width="8" height="8"/>
               <rect x="9" y="31" width="8" height="6"/><rect x="19" y="31" width="8" height="6"/><rect x="29" y="31" width="8" height="6"/>
             </g>
-            <rect x="19" y="21" width="8" height="8" fill="var(--gold)" fill-opacity=".85"/>
+            <rect x="19" y="21" width="8" height="8" fill="var(--gold)" fill-opacity=".82"/>
           </svg>
         </div>
-        <small data-en="Companion · silicon" data-zh="对偶 · 硅晶圆">Companion · silicon</small>
+        <small data-en="Destination depot · silicon" data-zh="目的地 · 硅晶圆">Destination depot · silicon</small>
         <h3><a href="https://moonbitstack.github.io/moonggml/" data-en-title="Open the moonggml wafer" data-zh-title="打开 moonggml 晶圆">moonggml ↗</a></h3>
-        <p data-en="Wafer: tensors, quantised block formats, a static graph, a memory planner and CPU kernels. It runs the movement lowered here. Material: cold silicon and iridescent oxide." data-zh="晶圆：张量、量化块格式、静态计算图、内存规划器与 CPU 内核。接住这里下降好的机芯。材质：冷硅与虹彩氧化层。">Wafer: tensors, quantised block formats, a static graph, a memory planner and CPU kernels. It runs the movement lowered here. Material: cold silicon and iridescent oxide.</p>
-        <a class="more" href="https://moonbitstack.github.io/moonggml/">Open the wafer →</a>
+        <p data-en="Wafer: tensors, quantised block formats, a static graph, a memory planner and CPU kernels. It runs the movement switched over here. Material: cold silicon and iridescent oxide." data-zh="晶圆：张量、量化块格式、静态计算图、内存规划器与 CPU 内核。它运行从这里换装过去的机芯。材质：冷硅与虹彩氧化层。">Wafer: tensors, quantised block formats, a static graph, a memory planner and CPU kernels. It runs the movement switched over here. Material: cold silicon and iridescent oxide.</p>
+        <a class="more" href="https://moonbitstack.github.io/moonggml/" data-en="Open the wafer →" data-zh="打开晶圆 →">Open the wafer →</a>
       </article>
       <article class="instrument paper">
         <div class="inst-glyph" aria-hidden="true">
@@ -377,24 +354,24 @@ let report = @verify.verify_model(decoded)</code></pre>
         </div>
         <small data-en="Sibling sheet · GGUF" data-zh="同门图纸 · GGUF">Sibling sheet · GGUF</small>
         <h3><a href="https://moonbitstack.github.io/moongguf/" data-en-title="Open the moongguf specimen sheet" data-zh-title="打开 moongguf 标本图纸">moongguf ↗</a></h3>
-        <p data-en="Specimen sheet: every byte of a GGUF file — the header, metadata table, tensor index and the weights behind them. Material: paper, ink and a highlighter swipe." data-zh="标本图纸：一份 GGUF 文件的每一个字节——文件头、元数据表、张量索引，以及后面的权重。材质：纸、墨与一道荧光标记。">Specimen sheet: every byte of a GGUF file — the header, metadata table, tensor index and the weights behind them. Material: paper, ink and a highlighter swipe.</p>
-        <a class="more" href="https://moonbitstack.github.io/moongguf/">Open the specimen →</a>
+        <p data-en="Specimen sheet: every byte of a GGUF file — the header, metadata table, tensor index and the weights behind them. It records the freight that leaves the silicon line. Material: paper, ink and a highlighter swipe." data-zh="标本图纸：一份 GGUF 文件的每一个字节——文件头、元数据表、张量索引，以及后面的权重。它记录从硅片产线发出的货。材质：纸、墨与一道荧光标记。">Specimen sheet: every byte of a GGUF file — the header, metadata table, tensor index and the weights behind them. It records the freight that leaves the silicon line. Material: paper, ink and a highlighter swipe.</p>
+        <a class="more" href="https://moonbitstack.github.io/moongguf/" data-en="Open the specimen →" data-zh="打开标本 →">Open the specimen →</a>
       </article>
     </div>
-    <p class="cabinet-note" data-en="Calibre × wafer × specimen sheet — each keeps its own page and its own material; the format is shared." data-zh="机芯 × 晶圆 × 标本图纸——各守自己的页面与材质，共用一套格式。">Calibre × wafer × specimen sheet — each keeps its own page and its own material; the format is shared.</p>
+    <p class="cabinet-note" data-en="Gauge × wafer × specimen sheet — the standard is shared, the material is each its own. The watchmaker's bench has become the signal box." data-zh="轨距 × 晶圆 × 标本图纸——共用一套标准，各守自己的材质。表匠的工作台，如今成了联锁信号楼。">Gauge × wafer × specimen sheet — the standard is shared, the material is each its own. The watchmaker's bench has become the signal box.</p>
   </section>
 
   <footer class="site-foot home-foot">
     <div>
       <a class="foot-id" href="./">
         <img src="assets/logo.svg" width="28" height="28" alt="">
-        <span class="foot-words"><span class="foot-name">MOONONNX</span><span class="foot-sub" data-en="ONNX ModelProto · calibre &amp; verifier" data-zh="ONNX ModelProto · 机芯与校验器">ONNX ModelProto · calibre &amp; verifier</span></span>
+        <span class="foot-words"><span class="foot-name">MOONONNX</span><span class="foot-sub" data-en="ONNX ModelProto · standard gauge &amp; interlock" data-zh="ONNX ModelProto · 标准轨距与联锁">ONNX ModelProto · standard gauge &amp; interlock</span></span>
       </a>
-      <p class="foot-note" data-en="ONNX ModelProto read and written, opsets 7–24 verified, and graphs wound to and from moonggml without loss. The format is &lt;a href=&quot;https://github.com/onnx/onnx&quot;&gt;specified by onnx&lt;/a&gt;." data-zh="读写标准 ONNX ModelProto，校验 7–24 的 opset，并把计算图无损地绕进和绕回 moonggml。格式由 &lt;a href=&quot;https://github.com/onnx/onnx&quot;&gt;onnx&lt;/a&gt; 规定。">ONNX ModelProto read and written, opsets 7–24 verified, and graphs wound to and from moonggml without loss. The format is <a href="https://github.com/onnx/onnx">specified by onnx</a>.</p>
+      <p class="foot-note" data-en="ONNX ModelProto read and written, opsets 7–24 verified, and graphs switched to and from moonggml without loss. ONNX is an open standard specified by &lt;a href=&quot;https://github.com/onnx/onnx&quot;&gt;onnx&lt;/a&gt;; moononnx is an independent implementation in MoonBit." data-zh="读写标准 ONNX ModelProto，校验 7–24 的 opset，并把计算图无损地切换到 moonggml 再切回。ONNX 是由 &lt;a href=&quot;https://github.com/onnx/onnx&quot;&gt;onnx&lt;/a&gt; 规定的开放标准；moononnx 是 MoonBit 中的独立实现。">ONNX ModelProto read and written, opsets 7–24 verified, and graphs switched to and from moonggml without loss. ONNX is an open standard specified by <a href="https://github.com/onnx/onnx">onnx</a>; moononnx is an independent implementation in MoonBit.</p>
     </div>
-    <nav class="foot-links" aria-label="Elsewhere">
+    <nav class="foot-links" aria-label="Elsewhere" data-en-aria="Elsewhere" data-zh-aria="其他入口">
       <a href="guide.html" data-en="Manual" data-zh="手册">Manual</a>
-      <a href="calibre.html" data-en="Calibre" data-zh="机芯台">Calibre</a>
+      <a href="calibre.html" data-en="Bench" data-zh="试验台">Bench</a>
       <a href="api.html" data-en="API" data-zh="接口">API</a>
       <a href="https://moonbitstack.github.io/moonggml/">moonggml</a>
       <a href="https://moonbitstack.github.io/moongguf/">moongguf</a>

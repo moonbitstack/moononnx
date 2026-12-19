@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calibre bench — moononnx</title>
+<title>Interlocking bench — moononnx</title>
 <meta name="description" content="An interactive bench for moononnx: pick an ONNX specimen, adjust the opset window, decode its wire bytes, inspect topology and inferred shapes, lower it to moonggml and wind it back to ONNX — all computed by the compiled library in this page.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c08a45' stroke-width='5'/%3E%3Cpath d='M32 32c5 0 5-8 0-8-7 0-10 8-6 14 5 8 18 5 20-4 3-11-7-20-18-19-13 1-21 13-17 25' fill='none' stroke='%2374c8e0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%236b8fd6'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='3' y='3' width='58' height='58' rx='12' fill='%230d1416' stroke='%237d6236' stroke-width='2'/><path d='M11 42H29C36 42 37 17 45 17H54' fill='none' stroke='%23d5ad6e' stroke-width='4' stroke-linecap='round'/><path d='M11 51H31C39 51 41 26 47 26H54' fill='none' stroke='%239b6b2f' stroke-width='2.6' stroke-linecap='round'/><path d='M18 39V55M25 40V54' stroke='%23e7d9bb' stroke-width='2' opacity='.6' stroke-linecap='round'/><circle cx='50' cy='14' r='5' fill='%23a62538' stroke='%23f0d29a' stroke-width='1.2'/></svg>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -14,20 +14,20 @@
 <script type="module" src="assets/site.js"></script>
 <script type="module" src="assets/calibre.js"></script>
 </head>
-<body data-title-en="Calibre bench — moononnx" data-title-zh="机芯试验台 — moononnx">
+<body data-title-en="Interlocking bench — moononnx" data-title-zh="联锁试验台 — moononnx">
 
 <header class="strap">
   <a class="brand" href="./">
     <img src="assets/logo.svg" width="34" height="34" alt="">
     <span class="brand-words">
       <span class="brand-name">MOONONNX</span>
-      <span class="brand-sub" data-en="Calibre ONNX · silicon escapement" data-zh="ONNX 机芯 · 硅游丝擒纵">Calibre ONNX · silicon escapement</span>
+      <span class="brand-sub" data-en="Standard gauge · interlocking" data-zh="标准轨距 · 联锁">Standard gauge · interlocking</span>
     </span>
   </a>
   <nav class="engraved" aria-label="Primary" data-en-aria="Primary" data-zh-aria="主导航">
-    <a href="./"><i>I</i><span data-en="Dial" data-zh="表盘">Dial</span></a>
+    <a href="./"><i>I</i><span data-en="Gauge" data-zh="轨距">Gauge</span></a>
     <a href="./guide.html"><i>II</i><span data-en="Manual" data-zh="手册">Manual</span></a>
-    <a class="on" href="./calibre.html" aria-current="page"><i>III</i><span data-en="Calibre" data-zh="机芯台">Calibre</span></a>
+    <a class="on" href="./calibre.html" aria-current="page"><i>III</i><span data-en="Bench" data-zh="试验台">Bench</span></a>
     <a href="./api.html"><i>IV</i><span data-en="API" data-zh="接口">API</span></a>
   </nav>
   <div class="strap-tools">
@@ -61,9 +61,9 @@
 
   <section class="bench-head">
     <div>
-      <div class="overline" data-en="Exhibition bench · moononnx compiled to JavaScript" data-zh="实编试验台 · 编译为 JavaScript 的 moononnx">Exhibition bench · moononnx compiled to JavaScript</div>
-      <h1 data-en="Watch it <em>wind.</em>" data-zh="看它<em>上链。</em>">Watch it <em>wind.</em></h1>
-      <p class="lede" data-en="Pick a specimen and set the opset window. The page hands those two choices to the compiled library and prints back everything it did: protobuf wire decode, topology, inferred shapes, the lowered moonggml graph, and the ONNX model after winding the graph back." data-zh="挑一件样品、设定 opset 窗口。页面只把这两个选择交给编译后的库，再把库做的事情原样摊开：protobuf 线格式解码、计算图拓扑、推断出的形状、下降后的 moonggml 计算图，以及绕回 ONNX 的模型。">Pick a specimen and set the opset window. The page hands those two choices to the compiled library and prints back everything it did: protobuf wire decode, topology, inferred shapes, the lowered moonggml graph, and the ONNX model after winding the graph back.</p>
+      <div class="overline" data-en="Interlocking bench · moononnx compiled to JavaScript" data-zh="联锁试验台 · 编译为 JavaScript 的 moononnx">Interlocking bench · moononnx compiled to JavaScript</div>
+      <h1 data-en="Work the <em>switches.</em>" data-zh="扳动<em>道岔。</em>">Work the <em>switches.</em></h1>
+      <p class="lede" data-en="Pick a specimen and set the opset window. The page hands those two choices to the compiled library and prints back everything it did: protobuf wire decode, topology, inferred shapes, the lowered moonggml graph, and the ONNX model after switching the graph back." data-zh="挑一件样品、设定 opset 窗口。页面只把这两个选择交给编译后的库，再把库做的事情原样摊开：protobuf 线格式解码、计算图拓扑、推断出的形状、下降后的 moonggml 计算图，以及绕回 ONNX 的模型。">Pick a specimen and set the opset window. The page hands those two choices to the compiled library and prints back everything it did: protobuf wire decode, topology, inferred shapes, the lowered moonggml graph, and the ONNX model after switching the graph back.</p>
     </div>
     <div>
       <div class="engine-state" id="engine-state"><i aria-hidden="true"></i><span data-en="Compiled engine · loading" data-zh="编译引擎 · 加载中">Compiled engine · loading</span></div>
@@ -98,14 +98,14 @@
 
   <section class="bench-grid" aria-live="polite">
     <article class="tray">
-      <div class="tray-head"><span class="no">01</span><h2 data-en="Dial side" data-zh="表盘侧">Dial side</h2><span class="meta" id="graph-meta" data-en="decoded ModelProto" data-zh="已解码 ModelProto">decoded ModelProto</span></div>
+      <div class="tray-head"><span class="no">01</span><h2 data-en="Arrival · gauge" data-zh="到达 · 检轨">Arrival · gauge</h2><span class="meta" id="graph-meta" data-en="decoded ModelProto" data-zh="已解码 ModelProto">decoded ModelProto</span></div>
       <div class="status-banner idle" id="graph-status"><b data-en="Decoding" data-zh="解码中">Decoding</b><span data-en="reading wire bytes with decode_model…" data-zh="正在用 decode_model 读取线格式字节…">reading wire bytes with decode_model…</span></div>
       <div class="topo-box" id="topo"><div class="empty" data-en="Loading the compiled engine…" data-zh="正在加载编译引擎…">Loading the compiled engine…</div></div>
       <div class="chips" id="graph-chips"></div>
     </article>
 
     <article class="tray">
-      <div class="tray-head"><span class="no">02</span><h2 data-en="Escapement" data-zh="擒纵校验">Escapement</h2><span class="meta" id="verify-meta" data-en="verify_model" data-zh="verify_model">verify_model</span></div>
+      <div class="tray-head"><span class="no">02</span><h2 data-en="Interlock" data-zh="联锁校验">Interlock</h2><span class="meta" id="verify-meta" data-en="verify_model" data-zh="verify_model">verify_model</span></div>
       <div class="status-banner idle" id="verify-status"><b data-en="Waiting" data-zh="等待">Waiting</b><span data-en="auditing opset, SSA order and tensor shapes…" data-zh="正在审计 opset、SSA 顺序与张量形状…">auditing opset, SSA order and tensor shapes…</span></div>
       <div class="table-scroll">
         <table class="data" id="shapes-table">
@@ -116,7 +116,7 @@
     </article>
 
     <article class="tray">
-      <div class="tray-head"><span class="no">03</span><h2 data-en="Caseback" data-zh="底盖机芯">Caseback</h2><span class="meta" id="lower-meta" data-en="to_ggml" data-zh="to_ggml">to_ggml</span></div>
+      <div class="tray-head"><span class="no">03</span><h2 data-en="Transfer" data-zh="换装 · to_ggml">Transfer</h2><span class="meta" id="lower-meta" data-en="to_ggml" data-zh="to_ggml">to_ggml</span></div>
       <div class="status-banner idle" id="lower-status"><b data-en="Waiting" data-zh="等待">Waiting</b><span data-en="lowering starts after verification passes…" data-zh="校验通过后才开始下降…">lowering starts after verification passes…</span></div>
       <div class="table-scroll">
         <table class="data" id="ggml-table">
@@ -128,7 +128,7 @@
     </article>
 
     <article class="tray">
-      <div class="tray-head"><span class="no">04</span><h2 data-en="Turn it over" data-zh="翻面回写">Turn it over</h2><span class="meta" id="back-meta" data-en="from_ggml" data-zh="from_ggml">from_ggml</span></div>
+      <div class="tray-head"><span class="no">04</span><h2 data-en="Return" data-zh="回库 · from_ggml">Return</h2><span class="meta" id="back-meta" data-en="from_ggml" data-zh="from_ggml">from_ggml</span></div>
       <div class="status-banner idle" id="back-status"><b data-en="Waiting" data-zh="等待">Waiting</b><span data-en="the lowered graph is exported back to ONNX…" data-zh="下降后的计算图会在这里导出回 ONNX…">the lowered graph is exported back to ONNX…</span></div>
       <div class="table-scroll">
         <table class="data" id="back-table">
@@ -149,7 +149,7 @@
   </section>
 
   <noscript>
-    <p class="section-intro" style="padding:16px 20px">The calibre bench runs the compiled library in the browser and needs JavaScript enabled.</p>
+    <p class="section-intro" style="padding:16px 20px">The interlocking bench runs the compiled library in the browser and needs JavaScript enabled.</p>
   </noscript>
 
   <footer class="site-foot">

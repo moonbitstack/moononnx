@@ -1,24 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="moononnx calibre">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="moononnx standard gauge">
   <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b272b"/>
+      <stop offset="1" stop-color="#0b1113"/>
+    </linearGradient>
     <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f0d29a"/>
-      <stop offset=".45" stop-color="#c08a45"/>
+      <stop offset=".5" stop-color="#c08a45"/>
       <stop offset="1" stop-color="#7d5426"/>
     </linearGradient>
-    <linearGradient id="silicon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#74c8e0"/>
-      <stop offset=".55" stop-color="#9a8ce0"/>
-      <stop offset="1" stop-color="#5ec6a8"/>
-    </linearGradient>
   </defs>
-  <!-- balance rim: two opposed arcs with open ends, reading as a bidirectional turn -->
-  <path d="M48.6 11.6 A25.5 25.5 0 0 1 56.2 39.4" fill="none" stroke="url(#brass)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M15.4 52.4 A25.5 25.5 0 0 1 7.8 24.6" fill="none" stroke="url(#brass)" stroke-width="3" stroke-linecap="round"/>
-  <!-- arrow tips: the rim turns both ways -->
-  <path d="M56.2 39.4 L50.4 36.2 M56.2 39.4 L55.8 33.4" fill="none" stroke="url(#brass)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M7.8 24.6 L13.6 27.8 M7.8 24.6 L8.2 30.6" fill="none" stroke="url(#brass)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- silicon hairspring: one continuous spiral breathing out from the jewel -->
-  <path d="M32 32 C 35.4 32 36.2 27.6 32.8 25.4 C 27.6 21.8 21.4 25.8 21.8 32.8 C 22.2 41.4 32.2 45.8 39.8 41 C 48.2 35.8 48.2 22.8 39.6 16.6 C 30.4 10 16.8 15.4 13.6 26.4" fill="none" stroke="url(#silicon)" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="32" cy="32" r="3.1" fill="url(#silicon)"/>
-  <circle cx="32" cy="32" r="1.25" fill="#fff8e8"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#plate)" stroke="#7d6236" stroke-width="2"/>
+  <!-- switched rails: straight main line and the diverging route -->
+  <path d="M11 43 H29 C36.5 43 37.5 18 45 18 H54" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M11 51 H31 C39 51 41 26 47 26 H54" fill="none" stroke="#a67a3f" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+  <!-- sleepers -->
+  <path d="M18 39.5 V55 M25 40.5 V54" stroke="#e7d9bb" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+  <!-- home signal lens and lever pivot -->
+  <circle cx="50" cy="14.5" r="4.8" fill="#a62538" stroke="#f0d29a" stroke-width="1.2"/>
+  <circle cx="48.4" cy="43.5" r="3.1" fill="none" stroke="#f0d29a" stroke-width="1.6"/>
 </svg>

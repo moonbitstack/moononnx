@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual — moononnx</title>
-<meta name="description" content="A practical manual for moononnx: install, read and write ONNX protobuf, verify opsets and tensor shapes, lower to moonggml, wind the graph back to ONNX, and register custom operators.">
+<meta name="description" content="A practical manual for moononnx: install, read and write ONNX protobuf, verify opsets and tensor shapes, lower to moonggml, switch the graph back to ONNX, and register custom operators.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c08a45' stroke-width='5'/%3E%3Cpath d='M32 32c5 0 5-8 0-8-7 0-10 8-6 14 5 8 18 5 20-4 3-11-7-20-18-19-13 1-21 13-17 25' fill='none' stroke='%2374c8e0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%236b8fd6'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='3' y='3' width='58' height='58' rx='12' fill='%230d1416' stroke='%237d6236' stroke-width='2'/><path d='M11 42H29C36 42 37 17 45 17H54' fill='none' stroke='%23d5ad6e' stroke-width='4' stroke-linecap='round'/><path d='M11 51H31C39 51 41 26 47 26H54' fill='none' stroke='%239b6b2f' stroke-width='2.6' stroke-linecap='round'/><path d='M18 39V55M25 40V54' stroke='%23e7d9bb' stroke-width='2' opacity='.6' stroke-linecap='round'/><circle cx='50' cy='14' r='5' fill='%23a62538' stroke='%23f0d29a' stroke-width='1.2'/></svg>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -20,13 +20,13 @@
     <img src="assets/logo.svg" width="34" height="34" alt="">
     <span class="brand-words">
       <span class="brand-name">MOONONNX</span>
-      <span class="brand-sub" data-en="Calibre ONNX · silicon escapement" data-zh="ONNX 机芯 · 硅游丝擒纵">Calibre ONNX · silicon escapement</span>
+      <span class="brand-sub" data-en="Standard gauge · interlocking" data-zh="标准轨距 · 联锁">Standard gauge · interlocking</span>
     </span>
   </a>
   <nav class="engraved" aria-label="Primary" data-en-aria="Primary" data-zh-aria="主导航">
-    <a href="./"><i>I</i><span data-en="Dial" data-zh="表盘">Dial</span></a>
+    <a href="./"><i>I</i><span data-en="Gauge" data-zh="轨距">Gauge</span></a>
     <a class="on" href="./guide.html" aria-current="page"><i>II</i><span data-en="Manual" data-zh="手册">Manual</span></a>
-    <a href="./calibre.html"><i>III</i><span data-en="Calibre" data-zh="机芯台">Calibre</span></a>
+    <a href="./calibre.html"><i>III</i><span data-en="Bench" data-zh="试验台">Bench</span></a>
     <a href="./api.html"><i>IV</i><span data-en="API" data-zh="接口">API</span></a>
   </nav>
   <div class="strap-tools">
@@ -60,8 +60,8 @@
 
   <section class="guide-head">
     <div>
-      <div class="overline" data-en="Manual · Calibre moononnx" data-zh="手册 · MOONONNX 机芯">Manual · Calibre moononnx</div>
-      <h1 data-en="Read a model.<br><em>Wind a graph.</em>" data-zh="读懂模型，<br><em>给计算图上链。</em>">Read a model. <em>Wind a graph.</em></h1>
+      <div class="overline" data-en="Manual · Standard gauge moononnx" data-zh="手册 · MOONONNX 标准轨距">Manual · Standard gauge moononnx</div>
+      <h1 data-en="Read a model.<br><em>Work the switches.</em>" data-zh="读懂模型，<br><em>扳动道岔。</em>">Read a model. <em>Work the switches.</em></h1>
       <p class="lede" data-en="Six chapters in the order you need them. The left pane is real MoonBit you can paste into a project that depends on moononnx; the right pane is what it printed on the bench." data-zh="六章按上手顺序排列。左栏是可直接粘贴进依赖 moononnx 项目的真实 MoonBit 代码，右栏是它在工作台上实际打印的结果。">Six chapters in the order you need them. The left pane is real MoonBit you can paste into a project that depends on moononnx; the right pane is what it printed on the bench.</p>
       <div class="guide-meta"><span><b>6</b> <span data-en="chapters" data-zh="章">chapters</span></span><span><b>MoonBit</b></span><span><b>Apache-2.0</b></span></div>
     </div>
@@ -78,7 +78,7 @@
       <a href="#ch02"><i>02</i><span data-en="Read the wire" data-zh="读取线格式">Read the wire</span></a>
       <a href="#ch03"><i>03</i><span data-en="Verify shapes" data-zh="校验形状">Verify shapes</span></a>
       <a href="#ch04"><i>04</i><span data-en="Land on moonggml" data-zh="下降到 moonggml">Land on moonggml</span></a>
-      <a href="#ch05"><i>05</i><span data-en="Wind it back" data-zh="绕回 ONNX">Wind it back</span></a>
+      <a href="#ch05"><i>05</i><span data-en="Switch it back" data-zh="绕回 ONNX">Switch it back</span></a>
       <a href="#ch06"><i>06</i><span data-en="Custom operators" data-zh="自定义算子">Custom operators</span></a>
     </nav>
 
@@ -204,7 +204,7 @@ y = [4.5, 0, 10.5, 0]</code></pre>
       </section>
 
       <section class="chapter" id="ch05">
-        <div class="chapter-head"><span class="n">05</span><h2 data-en="Wind it back to ONNX" data-zh="绕回 ONNX">Wind it back to ONNX</h2></div>
+        <div class="chapter-head"><span class="n">05</span><h2 data-en="Switch it back to ONNX" data-zh="绕回 ONNX">Switch it back to ONNX</h2></div>
         <p data-en="&lt;code&gt;from_ggml&lt;/code&gt; reads a &lt;code&gt;moonggml&lt;/code&gt; graph back out as a verified-shaped ONNX &lt;code&gt;ModelProto&lt;/code&gt;. A ggml &lt;code&gt;mul_mat&lt;/code&gt; becomes &lt;code&gt;Gemm&lt;/code&gt; with &lt;code&gt;transB=1&lt;/code&gt;, elementwise ops keep their names, and graph outputs keep their dimensions. Encode the result and verify it like any model that arrived from elsewhere." data-zh="&lt;code&gt;from_ggml&lt;/code&gt; 把 &lt;code&gt;moonggml&lt;/code&gt; 计算图重新导出为形状合法的 ONNX &lt;code&gt;ModelProto&lt;/code&gt;：ggml 的 &lt;code&gt;mul_mat&lt;/code&gt; 变为带 &lt;code&gt;transB=1&lt;/code&gt; 的 &lt;code&gt;Gemm&lt;/code&gt;，逐元素算子保留名称，图输出保留维度。导出后再编码、再校验，就像处理任何外来模型一样。">from_ggml reads a moonggml graph back out as a verified-shaped ONNX ModelProto. A ggml mul_mat becomes Gemm with transB=1, elementwise ops keep their names, and graph outputs keep their dimensions. Encode the result and verify it like any model that arrived from elsewhere.</p>
         <div class="listing">
           <div class="pane">
@@ -277,8 +277,8 @@ println("custom nodes=\{custom.graph.len()} · y = \{custom.outputs["y"].to_f32(
       </section>
 
       <div class="pager">
-        <a href="index.html" data-en="← Back to the dial" data-zh="← 回到表盘">← Back to the dial</a>
-        <a href="calibre.html" data-en="Open the calibre bench →" data-zh="进入机芯试验台 →">Open the calibre bench →</a>
+        <a href="index.html" data-en="← Back to the gauge" data-zh="← 回到轨距台">← Back to the gauge</a>
+        <a href="calibre.html" data-en="Open the bench →" data-zh="进入试验台 →">Open the bench →</a>
         <a href="api.html" data-en="API reference →" data-zh="API 参考 →">API reference →</a>
       </div>
     </article>
