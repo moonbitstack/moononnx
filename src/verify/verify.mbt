@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 ///|
+/// Inferred element type and dimensions of one graph value; dynamic dimensions appear as `-1`.
 #derive(Eq, @debug.Debug)
 pub(all) struct ShapeInfo {
   dtype : @proto.DataType
@@ -9,6 +10,7 @@ pub(all) struct ShapeInfo {
 }
 
 ///|
+/// Result of `verify_model`: effective ONNX opset, inferred shapes by value name, and node count.
 pub struct VerifyReport {
   opset : Int64
   shapes : Map[String, ShapeInfo]

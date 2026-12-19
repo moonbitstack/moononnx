@@ -15,6 +15,7 @@ pub(open) trait OpLowerer {
 }
 
 ///|
+/// The lowered `moonggml` graph together with the materialised input tensors and the named graph outputs.
 pub struct LoweredGraph {
   graph : @graph.Graph
   inputs : Map[String, @tensor.Tensor]

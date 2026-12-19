@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 ///|
+/// A refusal carrying a human-readable reason: malformed wire bytes, an unsupported operator, or a model that fails verification.
 #derive(@debug.Debug)
 pub(all) suberror Refused {
   Refused(String)
@@ -15,6 +16,8 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+/// A configured limit was exceeded while reading or lowering.
+/// Carries the `limit`, the observed `got` value and `what` was being measured.
 #derive(@debug.Debug)
 pub(all) suberror Exceeded {
   Exceeded(limit~ : Int32, got~ : Int32, what~ : String)
@@ -29,6 +32,7 @@ pub impl Show for Exceeded with fn output(self, logger) {
 }
 
 ///|
+/// Structural corruption in the input, such as a truncated message or an invalid field encoding.
 #derive(@debug.Debug)
 pub(all) suberror Broken {
   Broken(String)

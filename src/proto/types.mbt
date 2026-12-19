@@ -25,6 +25,7 @@ pub(all) enum DataType {
 }
 
 ///|
+/// Returns the ONNX `TensorProto.DataType` numeric code.
 pub fn DataType::code(self : DataType) -> Int32 {
   match self {
     Undefined => 0
@@ -48,6 +49,7 @@ pub fn DataType::code(self : DataType) -> Int32 {
 }
 
 ///|
+/// Maps a `TensorProto.DataType` code to `DataType`; unknown codes are refused.
 pub fn DataType::of(code : Int32) -> DataType raise Refused {
   match code {
     0 => Undefined
@@ -72,6 +74,7 @@ pub fn DataType::of(code : Int32) -> DataType raise Refused {
 }
 
 ///|
+/// Returns the storage width of one element in bytes; `Undefined` and `Str` report 0.
 pub fn DataType::elem_bytes(self : DataType) -> Int32 {
   match self {
     Undefined | Str => 0
@@ -124,6 +127,7 @@ pub(all) enum AttrType {
 }
 
 ///|
+/// Returns the ONNX `AttributeProto.AttributeType` numeric code for this attribute type.
 pub fn AttrType::code(self : AttrType) -> Int32 {
   match self {
     Undefined => 0
@@ -141,6 +145,7 @@ pub fn AttrType::code(self : AttrType) -> Int32 {
 }
 
 ///|
+/// Maps a wire attribute-type code to `AttrType`; unknown codes decode as `Undefined`.
 pub fn AttrType::of(code : Int32) -> AttrType {
   match code {
     1 => Float
@@ -158,6 +163,7 @@ pub fn AttrType::of(code : Int32) -> AttrType {
 }
 
 ///|
+/// A tensor dimension: either a fixed integer `Value` or a symbolic `Param` name.
 #derive(Eq, @debug.Debug)
 pub(all) enum Dim {
   Value(Int64)
@@ -165,12 +171,14 @@ pub(all) enum Dim {
 }
 
 ///|
+/// The repeated dimensions of a tensor shape (`TensorShapeProto.dim`).
 #derive(Eq, @debug.Debug)
 pub(all) struct TensorShapeProto {
   dim : Array[Dim]
 }
 
 ///|
+/// Element type and optional shape of a tensor type.
 #derive(Eq, @debug.Debug)
 pub(all) struct TensorTypeProto {
   elem_type : DataType
@@ -178,12 +186,14 @@ pub(all) struct TensorTypeProto {
 }
 
 ///|
+/// Wrapper for ONNX value types; only `tensor_type` is represented.
 #derive(Eq, @debug.Debug)
 pub(all) struct TypeProto {
   tensor_type : TensorTypeProto?
 }
 
 ///|
+/// Name, type and documentation of a graph input, output or intermediate value (`ValueInfoProto`).
 #derive(Eq, @debug.Debug)
 pub(all) struct ValueInfoProto {
   name : String
@@ -192,6 +202,7 @@ pub(all) struct ValueInfoProto {
 }
 
 ///|
+/// Builds a tensor-typed value with a fixed integer dimension list.
 pub fn ValueInfoProto::tensor(
   name : String,
   dtype : DataType,
@@ -208,6 +219,7 @@ pub fn ValueInfoProto::tensor(
 }
 
 ///|
+/// An ONNX tensor initializer or constant: dimensions, element type, and float, integer or raw payloads.
 #derive(Eq, @debug.Debug)
 pub(all) struct TensorProto {
   dims : Array[Int64]
@@ -222,6 +234,7 @@ pub(all) struct TensorProto {
 }
 
 ///|
+/// Creates a tensor with no dimensions and `Undefined` element type.
 pub fn TensorProto::empty() -> TensorProto {
   {
     dims: [],
@@ -237,6 +250,7 @@ pub fn TensorProto::empty() -> TensorProto {
 }
 
 ///|
+/// Builds a `FLOAT` tensor from a flat `data` array in row-major order.
 pub fn TensorProto::from_f32(
   name~ : String,
   dims~ : Array[Int64],
@@ -256,6 +270,7 @@ pub fn TensorProto::from_f32(
 }
 
 ///|
+/// Builds an `INT32` tensor from a flat `data` array.
 pub fn TensorProto::from_i32(
   name~ : String,
   dims~ : Array[Int64],
@@ -275,6 +290,7 @@ pub fn TensorProto::from_i32(
 }
 
 ///|
+/// Builds an `INT64` tensor from a flat `data` array.
 pub fn TensorProto::from_i64(
   name~ : String,
   dims~ : Array[Int64],
@@ -294,6 +310,7 @@ pub fn TensorProto::from_i64(
 }
 
 ///|
+/// Returns the product of `dims`, or 0 when `dims` is empty.
 pub fn TensorProto::n_elements(self : TensorProto) -> Int64 {
   if self.dims.is_empty() {
     return 0L
@@ -306,6 +323,7 @@ pub fn TensorProto::n_elements(self : TensorProto) -> Int64 {
 }
 
 ///|
+/// Reads the payload as floats from `float_data` or packed `raw_data`; refuses other element types.
 pub fn TensorProto::to_f32_array(
   self : TensorProto,
 ) -> Array[Float] raise Refused {
@@ -334,6 +352,7 @@ pub fn TensorProto::to_f32_array(
 }
 
 ///|
+/// Reads the payload as 32-bit integers from `int32_data` or `raw_data`; refuses other element types.
 pub fn TensorProto::to_i32_array(
   self : TensorProto,
 ) -> Array[Int32] raise Refused {
@@ -362,6 +381,7 @@ pub fn TensorProto::to_i32_array(
 }
 
 ///|
+/// Reads the payload as 64-bit integers from `int64_data`, `int32_data` or `raw_data`; refuses other element types.
 pub fn TensorProto::to_i64_array(
   self : TensorProto,
 ) -> Array[Int64] raise Refused {
@@ -390,6 +410,7 @@ pub fn TensorProto::to_i64_array(
 }
 
 ///|
+/// One operator attribute: its name and type plus the typed value field(s) for that type.
 #derive(Eq, @debug.Debug)
 pub(all) struct AttributeProto {
   name : String
@@ -406,6 +427,7 @@ pub(all) struct AttributeProto {
 }
 
 ///|
+/// Creates an `Undefined` attribute carrying only its name.
 pub fn AttributeProto::empty(name : String) -> AttributeProto {
   {
     name,
@@ -423,16 +445,19 @@ pub fn AttributeProto::empty(name : String) -> AttributeProto {
 }
 
 ///|
+/// Creates a `FLOAT` attribute.
 pub fn AttributeProto::float(name : String, value : Float) -> AttributeProto {
   { ..AttributeProto::empty(name), attr_type: Float, f: value, }
 }
 
 ///|
+/// Creates an `INT` attribute.
 pub fn AttributeProto::int(name : String, value : Int64) -> AttributeProto {
   { ..AttributeProto::empty(name), attr_type: Int, i: value, }
 }
 
 ///|
+/// Creates a `STRING` attribute from UTF-8 text.
 pub fn AttributeProto::string(name : String, value : String) -> AttributeProto {
   let buf = Buffer(capacity=value.length())
   buf.write_string_utf8(value)
@@ -440,6 +465,7 @@ pub fn AttributeProto::string(name : String, value : String) -> AttributeProto {
 }
 
 ///|
+/// Creates an `INTS` attribute.
 pub fn AttributeProto::ints(
   name : String,
   values : Array[Int64],
@@ -448,6 +474,7 @@ pub fn AttributeProto::ints(
 }
 
 ///|
+/// Creates a `FLOATS` attribute.
 pub fn AttributeProto::floats(
   name : String,
   values : Array[Float],
@@ -456,6 +483,7 @@ pub fn AttributeProto::floats(
 }
 
 ///|
+/// Creates a `TENSOR` attribute holding a `TensorProto`.
 pub fn AttributeProto::tensor(
   name : String,
   value : TensorProto,
@@ -464,6 +492,7 @@ pub fn AttributeProto::tensor(
 }
 
 ///|
+/// One operator invocation: op type, domain, inputs, outputs, optional name and attributes.
 #derive(Eq, @debug.Debug)
 pub(all) struct NodeProto {
   input : Array[String]
@@ -476,6 +505,7 @@ pub(all) struct NodeProto {
 }
 
 ///|
+/// Builds a node from its `op_type`, `input` and `output` names; `name`, `domain` and `attribute` default to empty.
 pub fn NodeProto::new(
   op_type~ : String,
   input~ : Array[String],
@@ -488,6 +518,7 @@ pub fn NodeProto::new(
 }
 
 ///|
+/// Looks up an attribute by `key`; returns `None` when the node has no such attribute.
 pub fn NodeProto::attr(self : NodeProto, key : String) -> AttributeProto? {
   for a in self.attribute {
     if a.name == key {
@@ -498,6 +529,7 @@ pub fn NodeProto::attr(self : NodeProto, key : String) -> AttributeProto? {
 }
 
 ///|
+/// An ONNX graph: its nodes, initializers, inputs, outputs, value info and name.
 #derive(Eq, @debug.Debug)
 pub(all) struct GraphProto {
   node : Array[NodeProto]
@@ -510,6 +542,7 @@ pub(all) struct GraphProto {
 }
 
 ///|
+/// Creates an empty graph with an optional `name`.
 pub fn GraphProto::empty(name~ : String = "") -> GraphProto {
   {
     node: [],
@@ -523,6 +556,7 @@ pub fn GraphProto::empty(name~ : String = "") -> GraphProto {
 }
 
 ///|
+/// Domain and version of one imported ONNX opset.
 #derive(Eq, @debug.Debug)
 pub(all) struct OpsetId {
   domain : String
@@ -530,6 +564,7 @@ pub(all) struct OpsetId {
 }
 
 ///|
+/// A key/value metadata entry attached to a model (`StringStringEntryProto`).
 #derive(Eq, @debug.Debug)
 pub(all) struct StringPair {
   key : String
@@ -537,6 +572,7 @@ pub(all) struct StringPair {
 }
 
 ///|
+/// A complete ONNX model: IR version, imported opsets, producer metadata, the graph and metadata properties.
 #derive(Eq, @debug.Debug)
 pub(all) struct ModelProto {
   ir_version : Int64
@@ -551,6 +587,7 @@ pub(all) struct ModelProto {
 }
 
 ///|
+/// Builds a model around a required `graph`, defaulting to IR v10, an `ai.onnx` opset of 21, producer `moononnx` and its producer version.
 pub fn ModelProto::new(
   graph~ : GraphProto,
   ir_version~ : Int64 = 10L,
