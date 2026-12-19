@@ -56,6 +56,7 @@ pub fn probe(sample : String, min_opset : Int32, max_opset : Int32) -> String {
       fields["ok"] = Json(true)
       fields["sample"] = Json(sample)
       fields["wire_len"] = Json(wire_len)
+      fields["wire_hex"] = Json(hex_of(wire))
       fields["graph"] = graph_json
       fields["verify"] = verify_ok_json(report)
       fields["lower"] = lowered_json
@@ -66,12 +67,25 @@ pub fn probe(sample : String, min_opset : Int32, max_opset : Int32) -> String {
       fields["ok"] = Json(true)
       fields["sample"] = Json(sample)
       fields["wire_len"] = Json(wire_len)
+      fields["wire_hex"] = Json(hex_of(wire))
       fields["graph"] = graph_json
       fields["verify"] = Json({ "ok": Json(false), "error": Json(msg) })
       fields["lower"] = Json({ "ok": Json(false), "skipped": Json(true) })
       Json(fields).stringify()
     }
   }
+}
+
+///|
+fn hex_of(bytes : Bytes) -> String {
+  let digits = "0123456789abcdef".to_array()
+  let out = StringBuilder()
+  for i in 0..<bytes.length() {
+    let b = bytes[i].to_int()
+    out.write_char(digits[(b >> 4) & 0x0f])
+    out.write_char(digits[b & 0x0f])
+  }
+  out.to_string()
 }
 
 ///|
