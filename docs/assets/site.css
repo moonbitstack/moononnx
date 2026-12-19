@@ -98,24 +98,30 @@ ul, ol { padding: 0; list-style: none; }
 ::selection { background: color-mix(in srgb, var(--gold) 45%, transparent); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* ————— scrollbars: inner areas carry styled bars, the page carries the brass rail overlay ————— */
+/* ————— scrollbars: one page scrollbar only, the brass rail; native root bar removed everywhere ————— */
+html {
+  scrollbar-width: none;        /* Firefox, Chromium 121+ */
+  -ms-overflow-style: none;     /* legacy Edge/IE */
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* inner areas (code blocks, tables, topology, logs) keep a slim brass bar */
 @supports selector(::-webkit-scrollbar) {
-  *::-webkit-scrollbar { width: 9px; height: 9px; }
-  *::-webkit-scrollbar-track { background: transparent; }
-  *::-webkit-scrollbar-thumb {
+  pre::-webkit-scrollbar, .table-scroll::-webkit-scrollbar,
+  .topo-box::-webkit-scrollbar, .log-pre::-webkit-scrollbar { width: 9px; height: 9px; }
+  pre::-webkit-scrollbar-track, .table-scroll::-webkit-scrollbar-track,
+  .topo-box::-webkit-scrollbar-track, .log-pre::-webkit-scrollbar-track { background: transparent; }
+  pre::-webkit-scrollbar-thumb, .table-scroll::-webkit-scrollbar-thumb,
+  .topo-box::-webkit-scrollbar-thumb, .log-pre::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     background-clip: content-box;
     background-color: color-mix(in srgb, var(--gold) 45%, transparent);
     border-radius: 0;
   }
-  *::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--gold) 85%, transparent); }
-  *::-webkit-scrollbar-corner { background: transparent; }
-  /* The draggable rail in the right gutter is the page scrollbar; the native
-     one is taken out of the layout so full-width layers reach the viewport edge. */
-  html::-webkit-scrollbar { width: 0; height: 0; }
+  pre::-webkit-scrollbar-corner, .table-scroll::-webkit-scrollbar-corner,
+  .topo-box::-webkit-scrollbar-corner, .log-pre::-webkit-scrollbar-corner { background: transparent; }
 }
 @supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-width: none; scrollbar-color: transparent transparent; }
   pre, .table-scroll, .topo-box, .log-pre {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--gold) 55%, transparent) transparent;

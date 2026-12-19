@@ -62,9 +62,30 @@ def check_css(errors):
     spans = strip_balances(css)
     if not spans:
         errors.append("site.css: missing @supports not selector(::-webkit-scrollbar) block")
+    # The page carries exactly one scrollbar: the brass rail. The native root
+    # scrollbar is removed unconditionally (standard property + webkit rule),
+    # while standard scrollbar-* properties on inner areas stay behind the gate
+    # so they cannot disable the custom webkit bars in Chromium 121+.
+    root_blocks = [m.span(1) for m in re.finditer(r"(?m)^html\s*\{([^}]*)\}", css)]
+    hides_root = any(
+        "scrollbar-width: none" in css[a:b] and "-ms-overflow-style: none" in css[a:b]
+        for a, b in root_blocks
+    )
+    if not hides_root:
+        errors.append("site.css: html must hide the native scrollbar unconditionally (scrollbar-width: none, -ms-overflow-style: none)")
+    if not re.search(r"html::-webkit-scrollbar\s*,\s*body::-webkit-scrollbar\s*\{[^}]*display\s*:\s*none", css):
+        errors.append("site.css: root webkit scrollbar must be display: none")
+    if "*::-webkit-scrollbar" in css:
+        errors.append("site.css: wildcard ::-webkit-scrollbar is forbidden (it would style the root bar too)")
     for prop in ("scrollbar-width", "scrollbar-color"):
-        for match in re.finditer(r"(?<![-\w])" + prop + r"\s*:", css):
+        for match in re.finditer(r"(?<![A-Za-z0-9_-])" + prop + r"\s*:", css):
             pos = match.start()
+            if any(a <= pos < b for a, b in root_blocks):
+                if prop == "scrollbar-width" and re.match(r"scrollbar-width\s*:\s*none", css[pos:]):
+                    continue
+                line = css[:pos].count("\n") + 1
+                errors.append(f"site.css:{line}: {prop} in an html block must only be 'scrollbar-width: none'")
+                continue
             if not any(a <= pos < b for a, b in spans):
                 line = css[:pos].count("\n") + 1
                 errors.append(f"site.css:{line}: {prop} appears outside the @supports not gate")
@@ -76,8 +97,6 @@ def check_css(errors):
     ):
         if needle not in css:
             errors.append(f"site.css: missing {label} ({needle})")
-    if "html::-webkit-scrollbar" not in css:
-        errors.append("site.css: page scrollbar is not styled")
     # No coloured single-side border combined with a rounded corner.
     for rule in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
         selector = rule.group(1).strip()
