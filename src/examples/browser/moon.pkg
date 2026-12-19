@@ -1,0 +1,16 @@
+// Glue for the documentation site: moononnx compiled to JavaScript, with one
+// entry point that runs the sample models through decode, verify, lower and
+// back again. Not part of the published library and not in the API reference.
+import {
+  "moonbitstack/moononnx/proto",
+  "moonbitstack/moononnx/verify",
+  "moonbitstack/moononnx/lower",
+  "moonbitstack/moonggml/graph",
+  "moonbitstack/moonggml/tensor",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
