@@ -87,7 +87,7 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
 }
-button, input, textarea, select { font-variant-ligatures: no-contextual; }
+button, input, textarea, select, pre, code { font-variant-ligatures: no-contextual; }
 button { font-family: inherit; }
 pre, code, input, textarea { -webkit-user-select: text; user-select: text; }
 pre, code { font-family: var(--font-mono); }
@@ -100,7 +100,6 @@ ul, ol { padding: 0; list-style: none; }
 
 /* ————— scrollbars: one page scrollbar only, the brass rail; native root bar removed everywhere ————— */
 html {
-  scrollbar-width: none;        /* Firefox, Chromium 121+ */
   -ms-overflow-style: none;     /* legacy Edge/IE */
 }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
@@ -122,6 +121,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .topo-box::-webkit-scrollbar-corner, .log-pre::-webkit-scrollbar-corner { background: transparent; }
 }
 @supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: none;
+  }
   pre, .table-scroll, .topo-box, .log-pre {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--gold) 55%, transparent) transparent;

@@ -70,12 +70,11 @@ def check_css(errors):
     # while standard scrollbar-* properties on inner areas stay behind the gate
     # so they cannot disable the custom webkit bars in Chromium 121+.
     root_blocks = [m.span(1) for m in re.finditer(r"(?m)^html\s*\{([^}]*)\}", css)]
-    hides_root = any(
-        "scrollbar-width: none" in css[a:b] and "-ms-overflow-style: none" in css[a:b]
-        for a, b in root_blocks
+    hides_root = any("-ms-overflow-style: none" in css[a:b] for a, b in root_blocks) and any(
+        "scrollbar-width: none" in css[a:b] for a, b in spans
     )
     if not hides_root:
-        errors.append("site.css: html must hide the native scrollbar unconditionally (scrollbar-width: none, -ms-overflow-style: none)")
+        errors.append("site.css: html must hide the native scrollbar (webkit display: none, -ms-overflow-style: none, scrollbar-width: none behind @supports not)")
     if not re.search(r"html::-webkit-scrollbar\s*,\s*body::-webkit-scrollbar\s*\{[^}]*display\s*:\s*none", css):
         errors.append("site.css: root webkit scrollbar must be display: none")
     if "*::-webkit-scrollbar" in css:
