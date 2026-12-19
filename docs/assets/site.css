@@ -330,6 +330,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .hero-sub { margin: 20px 0 0; font: 500 12px/1.5 var(--font-mono); letter-spacing: .15em; text-transform: uppercase; color: var(--mute); }
 .lede { margin: 15px 0 0; max-width: 44ch; font-size: 15.5px; line-height: 1.64; color: color-mix(in srgb, var(--ink) 86%, transparent); }
 .lede code, .prose code, .part p code, .tray p code { font-size: .84em; color: var(--steel); overflow-wrap: anywhere; }
+/* code inside a dark block keeps the block's own ink, size and line box (never the inline-prose treatment) */
+.prose pre code, .lede pre code, .part pre code, .tray pre code,
+.code-card pre code, .pane pre code, pre.shell code, pre code {
+  font-family: inherit; font-size: inherit; color: inherit; background: none;
+  border: 0; padding: 0; overflow-wrap: normal;
+}
 .hero-act { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -527,7 +533,7 @@ html[data-theme="dark"] .dial-face { box-shadow: inset 0 0 0 2px color-mix(in sr
 }
 .wseg:hover, .wseg:focus-visible, .wseg.is-on { transform: translateY(-4px); }
 .wseg .bar {
-  position: relative; height: 80px; border-radius: 1px; overflow: hidden;
+  position: relative; flex: none; height: 80px; border-radius: 1px; overflow: hidden;
   background: color-mix(in srgb, var(--tone) 14%, var(--plate));
   border: 1px solid color-mix(in srgb, var(--tone) 42%, transparent);
   transition: filter .25s, box-shadow .25s;
@@ -546,22 +552,22 @@ html[data-theme="dark"] .dial-face { box-shadow: inset 0 0 0 2px color-mix(in sr
   font: 500 7px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tone);
   writing-mode: vertical-rl; white-space: nowrap;
 }
-.wseg-tag { display: flex; flex-direction: column; gap: 1px; font: 500 9px/1.3 var(--font-mono); color: var(--tone); white-space: nowrap; overflow: hidden; user-select: none; }
+.wseg-tag { display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; min-height: 24px; font: 500 9px/1.3 var(--font-mono); color: var(--tone); white-space: nowrap; overflow: hidden; user-select: none; }
 .wseg-tag b { font-weight: 500; letter-spacing: .09em; text-transform: uppercase; }
 .wseg-tag span { color: var(--mute); font-size: 8.5px; }
 .wseg.narrow .wseg-tag b { display: none; }
 .wseg.narrow .bar-label { display: block; }
-.wseg.tiny .wseg-tag { display: none; }
+.wseg.tiny .wseg-tag { visibility: hidden; }
 .wseg.tiny .bar-label { display: block; font-size: 5.8px; letter-spacing: .02em; top: 5px; }
-.wseg[data-key="header"] { --tone: var(--gold); }
-.wseg[data-key="nodes"] { --tone: var(--steel); }
-.wseg[data-key="names"] { --tone: var(--silicon); }
-.wseg[data-key="weights"] { --tone: var(--ruby); }
-.wseg[data-key="signatures"] { --tone: var(--ok); }
-.wseg[data-key="frame"] { --tone: var(--mute); }
-.wseg[data-key="opset"] { --tone: var(--gold-deep); }
-.wseg[data-key="metadata"] { --tone: var(--silicon-2); }
-.wseg[data-key="other"], .wseg[data-key="model"] { --tone: var(--mute); }
+.wseg[data-key="header"], .wlegend-item[data-key="header"] { --tone: var(--gold); }
+.wseg[data-key="nodes"], .wlegend-item[data-key="nodes"] { --tone: var(--steel); }
+.wseg[data-key="names"], .wlegend-item[data-key="names"] { --tone: var(--silicon); }
+.wseg[data-key="weights"], .wlegend-item[data-key="weights"] { --tone: var(--ruby); }
+.wseg[data-key="signatures"], .wlegend-item[data-key="signatures"] { --tone: var(--ok); }
+.wseg[data-key="frame"], .wlegend-item[data-key="frame"] { --tone: var(--mute); }
+.wseg[data-key="opset"], .wlegend-item[data-key="opset"] { --tone: var(--gold-deep); }
+.wseg[data-key="metadata"], .wlegend-item[data-key="metadata"] { --tone: var(--silicon-2); }
+.wseg[data-key="other"], .wseg[data-key="model"], .wlegend-item[data-key="other"], .wlegend-item[data-key="model"] { --tone: var(--mute); }
 .ribbon-rule { position: relative; height: 24px; margin-top: 4px; border-top: 1px solid var(--hair); }
 .wtick { position: absolute; top: 0; font: 500 8px/1 var(--font-mono); color: var(--mute); padding-top: 6px; transform: translateX(-50%); white-space: nowrap; }
 .wtick::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 4px; background: var(--hair); }
@@ -569,6 +575,7 @@ html[data-theme="dark"] .dial-face { box-shadow: inset 0 0 0 2px color-mix(in sr
 .wtick:first-child::before { left: 0; }
 .wtick:last-child { transform: translateX(-100%); }
 .wtick:last-child::before { left: auto; right: 0; }
+.wire-legend { display: none; }
 .ribbon-readout { margin-top: 8px; min-height: 20px; font: 500 9.5px/1.5 var(--font-mono); letter-spacing: .04em; color: var(--mute); overflow-wrap: anywhere; }
 .ribbon-readout b { color: var(--ink); font-weight: 500; }
 
@@ -686,6 +693,7 @@ html[data-theme="dark"] .dial-face { box-shadow: inset 0 0 0 2px color-mix(in sr
 .pane pre { margin: 0; padding: 13px 14px 14px; overflow-x: auto; font-size: 11.5px; line-height: 1.62; color: var(--code-ink); tab-size: 2; }
 .pane-out { background: color-mix(in srgb, var(--code-bg) 82%, #000); }
 .pane-out pre { color: var(--code-hi); }
+.pane.pane-out pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .pane pre code { font-family: var(--font-mono); white-space: pre; }
 pre.shell { background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--hair); padding: 12px 14px; overflow-x: auto; font-size: 11.5px; line-height: 1.6; margin: 0 0 14px; }
 .note {
@@ -805,7 +813,7 @@ table.data td.op { color: var(--ink); font-weight: 500; }
 .log-tray summary::-webkit-details-marker { display: none; }
 .log-tray summary::before { content: "+"; font-size: 12px; width: 14px; display: inline-block; color: var(--gold); }
 .log-tray[open] summary::before { content: "−"; }
-.log-pre { margin: 12px 0 0; max-height: 320px; overflow: auto; background: var(--code-bg); color: var(--code-ink); padding: 13px 14px; font-size: 10.5px; line-height: 1.55; border: 1px solid var(--hair); }
+.log-pre { margin: 12px 0 0; max-height: 320px; overflow: auto; background: var(--code-bg); color: var(--code-ink); padding: 13px 14px; font-size: 10.5px; line-height: 1.55; border: 1px solid var(--hair); white-space: pre-wrap; overflow-wrap: anywhere; }
 .log-pre .k { color: var(--code-tag); } .log-pre .s { color: var(--code-hi); } .log-pre .n { color: #a8d5a2; } .log-pre .b { color: #d7a2e0; }
 .empty { font: 500 10px/1.6 var(--font-mono); color: var(--mute); padding: 16px 4px; }
 
@@ -898,8 +906,31 @@ table.data td.op { color: var(--ink); font-weight: 500; }
   .probe-body { padding: 8px 12px 10px; }
   .krow { grid-template-columns: 64px minmax(0, 1fr) auto; font-size: 8.5px; }
   .ribbon-wrap { padding-left: 16px; padding-right: 16px; }
-  .wseg.tiny .bar-label { display: none; }
+  .wire-ribbon { height: 82px; }
+  .wseg .bar { height: 66px; }
+  .wseg .wseg-tag, .wseg .bar-label { display: none !important; }
+  .wire-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .wire-legend:empty { display: none; }
+  .wlegend-item {
+    --tone: var(--mute);
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px;
+    border: 1px solid var(--hair); background: var(--plate-2);
+    font: 500 8.5px/1 var(--font-mono); letter-spacing: .04em; color: var(--ink-2);
+    cursor: pointer;
+  }
+  .wlegend-item i { width: 7px; height: 7px; background: var(--tone); flex: none; }
+  .wlegend-item b { color: var(--tone); font-weight: 500; text-transform: uppercase; letter-spacing: .07em; }
+  .wlegend-item small { color: var(--mute); font-size: 8px; }
+  .wlegend-item.is-on { border-color: var(--tone); box-shadow: inset 0 0 0 1px var(--tone); color: var(--ink); }
   .cp-row { margin-top: 8px; }
+  .topo-box { padding: 6px; }
+  .topo-box svg { min-width: 0; }
+  .pane pre code, pre.shell code, .code-card pre code, .pane.pane-out pre code {
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  table.data { min-width: 0; font-size: 9.2px; }
+  table.data th { letter-spacing: .08em; }
+  table.data th, table.data td { padding: 7px 7px; }
   .regulators { grid-template-columns: minmax(0, 1fr); }
   .prose { padding-left: 16px; padding-right: 16px; }
   .api-body { padding-left: 16px; padding-right: 16px; }

@@ -125,12 +125,25 @@ function shapeText(dims) {
 }
 
 /* ————— topology drawing from the decoded graph ————— */
+let topoCompact = null;
+
 function renderTopology(graph, verify) {
   const box = $("topo");
   const nodes = graph.nodes;
-  const colW = 164, boxW = 128, boxH = 54, startX = 22, baseY = 64;
-  const width = Math.max(470, startX * 2 + nodes.length * colW + 28);
-  const height = 152;
+  /* On a phone column the 564-unit drawing would need a sideways scroll;
+     redraw it with tighter plates so the whole route stays in view. */
+  const compact = box.clientWidth > 0 && box.clientWidth < 470;
+  topoCompact = compact;
+  const boxW = compact ? 82 : 128, boxH = compact ? 48 : 54;
+  const colW = boxW + (compact ? 12 : 36);
+  const startX = compact ? 8 : 22, baseY = compact ? 58 : 64;
+  const lead = compact ? 10 : 24, textGap = compact ? 8 : 10;
+  const lastIndex = nodes.length - 1;
+  const outX = lastIndex >= 0 ? startX + lastIndex * colW + boxW : startX;
+  const width = compact
+    ? outX + lead + 4 + textGap + 46
+    : Math.max(470, startX * 2 + nodes.length * colW + 28);
+  const height = compact ? 126 : 152;
   const svg = svgEl("svg", {
     viewBox: `0 0 ${width} ${height}`,
     role: "img",
@@ -177,10 +190,11 @@ function renderTopology(graph, verify) {
   }
 
   /* external feeds into each node, fanned above the box */
+  const feedGap = compact ? 24 : 34;
   nodes.forEach((node, index) => {
     const feeds = node.inputs.filter((name) => !producer.has(name) && externalSources.has(name));
     feeds.forEach((name, k) => {
-      const cx = nodeX(index) + boxW / 2 + (k - (feeds.length - 1) / 2) * 34;
+      const cx = nodeX(index) + boxW / 2 + (k - (feeds.length - 1) / 2) * feedGap;
       svg.appendChild(svgEl("path", { class: "topo-edge", d: `M ${cx} 32 V ${baseY}` }));
       svg.appendChild(svgEl("text", { x: cx, y: 24, "text-anchor": "middle", class: "topo-io" }, name));
       const info = externalSources.get(name);
@@ -194,26 +208,31 @@ function renderTopology(graph, verify) {
     const x = nodeX(index);
     const group = svgEl("g", { class: "topo-node" });
     group.appendChild(svgEl("rect", { x, y: baseY, width: boxW, height: boxH, rx: 1 }));
-    group.appendChild(svgEl("text", { x: x + boxW / 2, y: baseY + 23, "text-anchor": "middle", class: "op" }, node.op));
+    group.appendChild(svgEl("text", { x: x + boxW / 2, y: baseY + (compact ? 21 : 23), "text-anchor": "middle", class: "op" }, node.op));
     const out = node.outputs[0] || "";
     const dims = shapeOf.get(out) || "";
-    group.appendChild(svgEl("text", { x: x + boxW / 2, y: baseY + 39, "text-anchor": "middle", class: "sub" }, `${out}${dims ? " " + dims : ""}`));
+    group.appendChild(svgEl("text", { x: x + boxW / 2, y: baseY + (compact ? 36 : 39), "text-anchor": "middle", class: "sub" }, `${out}${dims ? " " + dims : ""}`));
     svg.appendChild(group);
   });
 
   /* output terminal */
-  const last = nodes.length - 1;
-  if (last >= 0) {
-    const outX = nodeX(last) + boxW;
+  if (lastIndex >= 0) {
     const outName = graph.outputs[0] ? graph.outputs[0].name : "";
     const outDims = graph.outputs[0] ? graph.outputs[0].dims : "";
-    svg.appendChild(svgEl("path", { class: "topo-edge", d: `M ${outX} ${baseY + boxH / 2} H ${outX + 24}` }));
-    svg.appendChild(svgEl("circle", { cx: outX + 28, cy: baseY + boxH / 2, r: 3.2, fill: "var(--gold)" }));
-    svg.appendChild(svgEl("text", { x: outX + 38, y: baseY + boxH / 2 - 6, class: "topo-io" }, outName));
-    svg.appendChild(svgEl("text", { x: outX + 38, y: baseY + boxH / 2 + 9, class: "topo-edge-label" }, outDims));
+    svg.appendChild(svgEl("path", { class: "topo-edge", d: `M ${outX} ${baseY + boxH / 2} H ${outX + lead}` }));
+    svg.appendChild(svgEl("circle", { cx: outX + lead + 4, cy: baseY + boxH / 2, r: 3.2, fill: "var(--gold)" }));
+    svg.appendChild(svgEl("text", { x: outX + lead + 4 + textGap, y: baseY + boxH / 2 - 6, class: "topo-io" }, outName));
+    svg.appendChild(svgEl("text", { x: outX + lead + 4 + textGap, y: baseY + boxH / 2 + 9, class: "topo-edge-label" }, outDims));
   }
   box.replaceChildren(svg);
 }
+
+addEventListener("resize", () => {
+  if (!state.data || !state.data.ok) return;
+  const box = $("topo");
+  const compactNow = box.clientWidth > 0 && box.clientWidth < 470;
+  if (compactNow !== topoCompact) renderTopology(state.data.graph, state.data.verify);
+});
 
 /* ————— JSON log with light syntax colouring ————— */
 function paintJson(value) {

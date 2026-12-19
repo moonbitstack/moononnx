@@ -248,7 +248,48 @@ const wireRule = $("wire-rule");
 const wireReadout = $("wire-readout");
 const wireFile = $("wire-file");
 const wireSize = $("wire-size");
+const wireLegend = $("wire-legend");
 let wireState = { sample: "", total: 0, segments: [], preview: -1, selected: -1 };
+
+function toggleWireSegment(index) {
+  wireState.preview = -1;
+  wireState.selected = wireState.selected === index ? -1 : index;
+  applyWireSelection();
+  paintWireReadout();
+}
+
+function applyWireSelection() {
+  if (wireRibbon) {
+    wireRibbon.querySelectorAll(".wseg").forEach((el, i) => {
+      el.classList.toggle("is-on", i === wireState.selected);
+      el.setAttribute("aria-pressed", i === wireState.selected ? "true" : "false");
+    });
+  }
+  if (wireLegend) {
+    wireLegend.querySelectorAll(".wlegend-item").forEach((el, i) => {
+      el.classList.toggle("is-on", i === wireState.selected);
+      el.setAttribute("aria-pressed", i === wireState.selected ? "true" : "false");
+    });
+  }
+}
+
+/* Labels adapt to the measured segment width: full tag, vertical label, or
+   only the bar (the legend below the ribbon carries the names on phones). */
+function fitWireLabels() {
+  if (!wireRibbon) return;
+  wireRibbon.querySelectorAll(".wseg").forEach((el) => {
+    const px = el.getBoundingClientRect().width;
+    const label = (el.querySelector(".wseg-tag b")?.textContent || "").trim();
+    const bytes = (el.querySelector(".wseg-tag span")?.textContent || "").trim();
+    const need = Math.max(label.length * 5.7, bytes.length * 5.4) + 6;
+    const tiny = px < 13;
+    el.classList.toggle("tiny", tiny);
+    el.classList.toggle("narrow", !tiny && px < need);
+  });
+}
+addEventListener("resize", () => {
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(fitWireLabels);
+});
 
 function paintWireReadout() {
   if (!wireReadout) return;
@@ -277,6 +318,7 @@ function paintWire() {
   wireFile.textContent = specimen.key + ".onnx";
   wireState = { sample: specimen.key, total: 0, segments: [], preview: -1, selected: -1 };
   wireRule.innerHTML = "";
+  if (wireLegend) wireLegend.innerHTML = "";
   if (!lastResult || !lastResult.wire_hex) {
     wireRibbon.classList.add("is-empty");
     wireRibbon.innerHTML = "";
@@ -298,15 +340,15 @@ function paintWire() {
     `${total} 字节 · ${result.graph.node_count} 个节点 · ${result.graph.initializers.length} 个权重`
   );
   wireRibbon.innerHTML = "";
+  if (wireLegend) wireLegend.innerHTML = "";
   segments.forEach((seg, index) => {
     const share = total ? seg.bytes / total : 0;
     const label = segLabel(seg.key);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "wseg";
-    if (share < 0.085) btn.classList.add("narrow");
-    if (share < 0.04) btn.classList.add("tiny");
     btn.dataset.key = seg.key;
+    btn.setAttribute("aria-pressed", "false");
     btn.style.setProperty("--grow", String(seg.bytes));
     btn.setAttribute("aria-label", t(
       `${label} · ${seg.bytes} bytes · ${Math.round(share * 100)}% of the model`,
@@ -315,14 +357,26 @@ function paintWire() {
     btn.innerHTML = `<span class="bar"><span class="bar-label">${esc(label)}</span></span><span class="wseg-tag"><b>${esc(label)}</b><span>${seg.bytes} B</span></span>`;
     btn.addEventListener("mouseenter", () => { wireState.preview = index; paintWireReadout(); });
     btn.addEventListener("focus", () => { wireState.preview = index; paintWireReadout(); });
-    btn.addEventListener("click", () => {
-      wireState.preview = -1;
-      wireState.selected = wireState.selected === index ? -1 : index;
-      wireRibbon.querySelectorAll(".wseg").forEach((el, i) => el.classList.toggle("is-on", i === wireState.selected));
-      paintWireReadout();
-    });
+    btn.addEventListener("click", () => toggleWireSegment(index));
     wireRibbon.appendChild(btn);
+    if (wireLegend) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "wlegend-item";
+      chip.dataset.key = seg.key;
+      chip.setAttribute("aria-pressed", "false");
+      chip.setAttribute("aria-label", t(
+        `${label} · ${seg.bytes} bytes · ${Math.round(share * 100)}% of the model`,
+        `${label} · ${seg.bytes} 字节 · 占模型 ${Math.round(share * 100)}%`
+      ));
+      chip.innerHTML = `<i aria-hidden="true"></i><b>${esc(label)}</b><small>${seg.bytes} B</small>`;
+      chip.addEventListener("mouseenter", () => { wireState.preview = index; paintWireReadout(); });
+      chip.addEventListener("focus", () => { wireState.preview = index; paintWireReadout(); });
+      chip.addEventListener("click", () => toggleWireSegment(index));
+      wireLegend.appendChild(chip);
+    }
   });
+  fitWireLabels();
   wireRibbon.onmouseleave = () => { wireState.preview = -1; paintWireReadout(); };
   wireRibbon.onfocusout = (event) => {
     if (!wireRibbon.contains(event.relatedTarget)) { wireState.preview = -1; paintWireReadout(); }
