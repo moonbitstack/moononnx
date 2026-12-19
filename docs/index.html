@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" data-finish="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moononnx — the ONNX calibre</title>
+<meta name="description" content="Bidirectional ONNX ModelProto codec, Opset and tensor-shape verifier, and lossless lowering to and from moonggml graphs. One movement, two faces: decode, verify, turn it over.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c08a45' stroke-width='5'/%3E%3Cpath d='M32 32c5 0 5-8 0-8-7 0-10 8-6 14 5 8 18 5 20-4 3-11-7-20-18-19-13 1-21 13-17 25' fill='none' stroke='%2374c8e0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%236b8fd6'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<script type="module" src="assets/home.js"></script>
+</head>
+<body data-title-en="moononnx — the ONNX calibre" data-title-zh="moononnx — ONNX 机芯">
+
+<header class="strap">
+  <a class="brand" href="./">
+    <img src="assets/logo.svg" width="34" height="34" alt="">
+    <span class="brand-words">
+      <span class="brand-name">MOONONNX</span>
+      <span class="brand-sub" data-en="Calibre ONNX · silicon escapement" data-zh="ONNX 机芯 · 硅游丝擒纵">Calibre ONNX · silicon escapement</span>
+    </span>
+  </a>
+  <nav class="engraved" aria-label="Primary" data-en-aria="Primary" data-zh-aria="主导航">
+    <a class="on" href="./" aria-current="page"><i>I</i><span data-en="Dial" data-zh="表盘">Dial</span></a>
+    <a href="./guide.html"><i>II</i><span data-en="Manual" data-zh="手册">Manual</span></a>
+    <a href="./api.html"><i>III</i><span data-en="Spec" data-zh="规格">Spec</span></a>
+    <a href="./calibre.html"><i>IV</i><span data-en="Calibre" data-zh="机芯台">Calibre</span></a>
+    <a href="https://github.com/moonbitstack/moononnx"><i>V</i><span>GitHub</span></a>
+  </nav>
+  <div class="strap-tools">
+    <button class="ctl" data-lang-toggle type="button" aria-label="Switch language">中文</button>
+    <div class="finish-wrap">
+      <button class="ctl" id="finish-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="finish-pop" data-en-aria="Finishing and theme" data-zh-aria="饰面与主题">
+        <span class="swatch" aria-hidden="true"></span><span data-finish-label>Auto</span>
+      </button>
+      <div class="finish-pop" id="finish-pop" hidden>
+        <div class="finish-title" data-en="Finishing" data-zh="饰面">Finishing</div>
+        <div class="finish-grid">
+          <button class="finish-opt" data-finish-opt="system" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Auto" data-zh="自动">Auto</span></button>
+          <button class="finish-opt" data-finish-opt="light" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Ivory" data-zh="象牙">Ivory</span></button>
+          <button class="finish-opt" data-finish-opt="dark" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Noir" data-zh="黑漆">Noir</span></button>
+          <button class="finish-opt" data-finish-opt="scheduled" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Timed" data-zh="定时">Timed</span></button>
+        </div>
+        <label class="finish-tz-title" for="finish-tz" data-en="Timezone · 07–19 is day" data-zh="时区 · 07–19 为白昼">Timezone · 07–19 is day</label>
+        <select class="tz-select" id="finish-tz" aria-label="Timezone" data-en-aria="Timezone" data-zh-aria="时区"></select>
+        <p class="finish-note" data-en="Auto follows the system. Your choice lasts for this visit." data-zh="自动跟随系统；手动选择在本次访问内有效。">Auto follows the system. Your choice lasts for this visit.</p>
+      </div>
+    </div>
+    <a class="ctl icon" href="https://github.com/moonbitstack/moononnx" aria-label="Source on GitHub" data-en-aria="Source on GitHub" data-zh-aria="在 GitHub 查看源码" title="Source on GitHub" data-en-title="Source on GitHub" data-zh-title="在 GitHub 查看源码">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="book" id="main">
+  <span class="regmark tl" aria-hidden="true"></span><span class="regmark tr" aria-hidden="true"></span>
+  <span class="regmark bl" aria-hidden="true"></span><span class="regmark br" aria-hidden="true"></span>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="overline" data-en="Calibre moononnx-21 · two faces" data-zh="MOONONNX-21 机芯 · 两面">Calibre moononnx-21 · two faces</div>
+      <h1 class="hero-title"><span data-en="Turn it" data-zh="把它">Turn it</span><em data-en="over." data-zh="翻过来。">over.</em></h1>
+      <p class="hero-sub" data-en="One movement · two faces · no loss" data-zh="一枚机芯 · 两面 · 无损">One movement · two faces · no loss</p>
+      <p class="lede" data-en="On the dial: standard ONNX &lt;code&gt;ModelProto&lt;/code&gt;, read from protobuf wire and audited for opset, SSA order and tensor shape. Behind the caseback: the same graph ticking as a &lt;code&gt;moonggml&lt;/code&gt; movement. &lt;code&gt;to_ggml&lt;/code&gt; winds it one way, &lt;code&gt;from_ggml&lt;/code&gt; winds it back." data-zh="表盘一侧：标准 ONNX &lt;code&gt;ModelProto&lt;/code&gt;，从 protobuf 线格式读入，并逐项审计 opset、SSA 顺序与张量形状。底盖之内：同一张计算图作为 &lt;code&gt;moonggml&lt;/code&gt; 机芯继续走动。&lt;code&gt;to_ggml&lt;/code&gt; 朝一面上链，&lt;code&gt;from_ggml&lt;/code&gt; 再绕回来。">On the dial: standard ONNX <code>ModelProto</code>, read from protobuf wire and audited for opset, SSA order and tensor shape. Behind the caseback: the same graph ticking as a <code>moonggml</code> movement. <code>to_ggml</code> winds it one way, <code>from_ggml</code> winds it back.</p>
+      <div class="hero-act">
+        <button class="btn solid" id="flip-btn" type="button" data-en="Turn the watch over ↻" data-zh="翻转腕表 ↻">Turn the watch over ↻</button>
+        <a class="btn" href="guide.html" data-en="Read the manual" data-zh="阅读手册">Read the manual</a>
+        <a class="link" href="calibre.html" data-en="Open the bench →" data-zh="进入试验台 →">Open the bench →</a>
+      </div>
+      <div class="calibre-stats">
+        <div><b>17</b><span data-en="tensor dtypes" data-zh="张量数据类型">tensor dtypes</span></div>
+        <div><b>7–24</b><span data-en="opset window" data-zh="算子集窗口">opset window</span></div>
+        <div><b>5</b><span data-en="packages" data-zh="功能包">packages</span></div>
+        <div><b>4</b><span data-en="compile targets" data-zh="编译目标">compile targets</span></div>
+      </div>
+    </div>
+
+    <div class="side-watch">
+      <div class="stage">
+        <div class="watch" id="watch" role="button" tabindex="0" aria-label="Turn the watch over" data-en-aria="Turn the watch over" data-zh-aria="翻转腕表">
+          <div class="case"><span class="crown" id="crown" title="Next specimen" data-en-title="Next specimen" data-zh-title="下一件样品"></span></div>
+          <div class="face dial-face">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Watch dial showing Opset, node count and output dtype">
+              <defs>
+                <radialGradient id="dialShade" cx="50%" cy="42%" r="62%">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="200" cy="200" r="186" fill="url(#dialShade)"/>
+              <g opacity=".5">
+                <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".7"/>
+                <circle cx="200" cy="200" r="142" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width=".6" stroke-dasharray="1 3"/>
+                <circle cx="200" cy="200" r="112" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width=".6"/>
+                <circle cx="200" cy="200" r="78" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6" stroke-dasharray="1 4"/>
+              </g>
+              <g id="dial-ticks" class="dial-ticks"></g>
+              <text class="dial-brand" x="200" y="148" text-anchor="middle">moononnx</text>
+              <text class="dial-sub" x="200" y="163" text-anchor="middle">ONNX · IR v10</text>
+              <g class="hand" id="hour-hand"><path d="M200 200 L196 112 L200 94 L204 112 Z" fill="currentColor"/></g>
+              <g class="hand" id="minute-hand"><path d="M200 200 L197.6 82 L200 62 L202.4 82 Z" fill="currentColor"/></g>
+              <circle cx="200" cy="241" r="26" fill="var(--dial-b)" fill-opacity=".55" stroke="currentColor" stroke-opacity=".45" stroke-width=".9"/>
+              <circle cx="200" cy="241" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width=".6" stroke-dasharray="1 3"/>
+              <text id="dial-nodes" x="200" y="238" text-anchor="middle" class="dial-num" style="font-size:15px">03</text>
+              <text x="200" y="251" text-anchor="middle" class="dial-sub" style="font-size:6px" data-en="nodes" data-zh="节点">nodes</text>
+              <rect x="244" y="228" width="38" height="22" fill="var(--dial-b)"/>
+              <rect x="244" y="228" width="38" height="22" fill="none" stroke="currentColor" stroke-width="1"/>
+              <rect x="247" y="231" width="32" height="16" fill="var(--plate)" stroke="currentColor" stroke-opacity=".35" stroke-width=".6"/>
+              <text id="dial-date" x="263" y="243" text-anchor="middle" class="dial-num" style="font-size:11px">f32</text>
+              <circle cx="200" cy="200" r="7" fill="var(--gold)"/><circle cx="200" cy="200" r="2.4" fill="var(--ink)"/>
+              <text class="dial-sub" x="200" y="332" text-anchor="middle" style="font-size:5.8px">SILICON ESCAPEMENT · MOONGGML</text>
+            </svg>
+          </div>
+          <div class="face movement-face">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Watch movement with gear train and silicon balance spring">
+              <defs>
+                <pattern id="perlage" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <circle cx="9" cy="9" r="8" fill="none" stroke="#3a4046" stroke-width=".7" opacity=".55"/>
+                  <circle cx="0" cy="0" r="8" fill="none" stroke="#3a4046" stroke-width=".7" opacity=".4"/>
+                </pattern>
+                <linearGradient id="siliconSpring" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#74c8e0"/><stop offset=".55" stop-color="#9a8ce0"/><stop offset="1" stop-color="#5ec6a8"/>
+                </linearGradient>
+              </defs>
+              <circle cx="200" cy="200" r="184" fill="none" stroke="#8a6a37" stroke-width="3"/>
+              <circle cx="200" cy="200" r="176" fill="url(#perlage)" opacity=".9"/>
+              <circle cx="200" cy="200" r="172" fill="none" stroke="#c9a15c" stroke-opacity=".55" stroke-width=".8"/>
+              <g>
+                <path d="M76 142 L 288 60 L 330 118 L 118 204 Z" fill="#2f343a" stroke="#9aa3ab" stroke-width="1.1"/>
+                <path d="M76 142 L 288 60 L 330 118 L 118 204 Z" fill="none" stroke="#ffffff22" stroke-width=".6" transform="translate(0 2)"/>
+                <path d="M96 252 L 322 164 L 338 204 L 112 296 Z" fill="#282c31" stroke="#818a92" stroke-width="1.1"/>
+                <path d="M150 338 L 318 268 L 332 302 L 182 352 Z" fill="#2c3137" stroke="#9099a1" stroke-width="1.1"/>
+              </g>
+              <g transform="translate(148 184)">
+                <g class="gear"><circle r="50" fill="#3b2f21" stroke="#d9b36a" stroke-width="2"/><g id="teeth1"></g>
+                  <circle r="36" fill="none" stroke="#d9b36a" stroke-opacity=".5" stroke-width="1.2"/>
+                  <circle r="22" fill="none" stroke="#d9b36a" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 3"/>
+                  <path d="M-34 0 H34 M0 -34 V34" stroke="#d9b36a" stroke-opacity=".35" stroke-width="1"/>
+                </g>
+                <circle r="7" fill="#b3263a" stroke="#d9b36a" stroke-width="1.4"/><circle r="2.4" fill="#f4e9d1"/>
+              </g>
+              <g transform="translate(242 214)">
+                <g class="gear rev"><circle r="36" fill="#33281d" stroke="#d9b36a" stroke-width="2"/><g id="teeth2"></g>
+                  <circle r="21" fill="none" stroke="#d9b36a" stroke-opacity=".5" stroke-width="1.1"/>
+                  <path d="M-21 0 H21 M0 -21 V21" stroke="#d9b36a" stroke-opacity=".35" stroke-width="1"/>
+                </g>
+                <circle r="6" fill="#b3263a" stroke="#d9b36a" stroke-width="1.3"/><circle r="2" fill="#f4e9d1"/>
+              </g>
+              <g transform="translate(166 292)">
+                <g class="gear"><circle r="26" fill="#3a2f22" stroke="#d9b36a" stroke-width="1.8"/><g id="teeth3"></g>
+                  <circle r="14" fill="none" stroke="#d9b36a" stroke-opacity=".45" stroke-width="1"/>
+                </g>
+                <circle r="5" fill="#b3263a" stroke="#d9b36a" stroke-width="1.2"/>
+              </g>
+              <g transform="translate(252 302)">
+                <g class="gear rev"><circle r="18" fill="#342a1f" stroke="#d9b36a" stroke-width="1.6"/><g id="teeth4"></g>
+                  <circle r="7" fill="none" stroke="#d9b36a" stroke-opacity=".5" stroke-width="1"/>
+                </g>
+                <circle r="3.4" fill="#b3263a"/>
+              </g>
+              <g transform="translate(286 122)">
+                <g class="balance">
+                  <circle r="42" fill="none" stroke="url(#siliconSpring)" stroke-width="3.4"/>
+                  <path d="M-42 0 H42 M0 -42 V42" stroke="url(#siliconSpring)" stroke-width="2.2"/>
+                  <circle r="17" fill="none" stroke="url(#siliconSpring)" stroke-width="1.5" stroke-dasharray="1.6 2.6"/>
+                  <circle r="11" fill="#1d2633" stroke="#74c8e0" stroke-width="1.6"/>
+                </g>
+                <circle r="3.4" fill="#b3263a" stroke="#74c8e0" stroke-width=".8"/>
+                <path d="M-42 0 H-52 M42 0 H52" stroke="url(#siliconSpring)" stroke-width="2"/>
+              </g>
+              <g fill="#7fa8d8">
+                <circle cx="118" cy="140" r="5"/><circle cx="300" cy="88" r="5"/><circle cx="116" cy="272" r="5"/><circle cx="308" cy="246" r="5"/><circle cx="202" cy="322" r="5"/><circle cx="268" cy="322" r="5"/>
+              </g>
+              <g stroke="#16283d" stroke-width="1.2">
+                <path d="M114 140 H122 M296 88 H304 M112 272 H120 M304 246 H312 M198 322 H206 M264 322 H272"/>
+              </g>
+              <g fill="none" stroke="#c9a15c" stroke-width="1.3" opacity=".85">
+                <circle cx="118" cy="140" r="7.5"/><circle cx="300" cy="88" r="7.5"/><circle cx="116" cy="272" r="7.5"/><circle cx="308" cy="246" r="7.5"/><circle cx="202" cy="322" r="7.5"/><circle cx="268" cy="322" r="7.5"/>
+              </g>
+              <text x="200" y="60" text-anchor="middle" class="dial-sub" style="fill:#c8bda8;font-size:6.6px;letter-spacing:.22em">CALIBRE MOONONNX-21 · SILICON BY MOONGGML</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="flip-row">
+        <span class="flip-note" id="flip-note" data-en="Dial side · ONNX ModelProto · decoded and verified" data-zh="表盘侧 · ONNX ModelProto · 已解码并校验">Dial side · ONNX ModelProto · decoded and verified</span>
+        <a class="cp-label" href="https://moonbitstack.github.io/moonggml/" data-en-title="Companion movement: moonggml" data-zh-title="对偶机芯：moonggml"><i aria-hidden="true"></i><span data-en="Companion · moonggml" data-zh="对偶机芯 · moonggml">Companion · moonggml</span></a>
+      </div>
+      <div class="readout" id="watch-readout" aria-live="polite" data-en="Verifying the linear_relu specimen with the compiled library…" data-zh="正在用编译好的库校验 linear_relu 样品…">Verifying the linear_relu specimen with the compiled library…</div>
+      <div class="flip-row">
+        <button class="link" id="cycle-sample" type="button" data-en="Next specimen ↻" data-zh="下一件样品 ↻">Next specimen ↻</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="no" data-en="01 · The movement" data-zh="01 · 机芯">01 · The movement</span>
+        <h2 data-en="Three bridges, one calibre" data-zh="三座夹板，一枚机芯">Three bridges, one calibre</h2>
+      </div>
+      <p class="section-intro" data-en="Every package is named for the part it plays on the bench. Read the wire, check the escapement, then wind the graph across to silicon." data-zh="每个功能包都对应工作台上的一枚零件：先读取线格式，再校准擒纵，最后把整张计算图送到硅片一侧。">Every package is named for the part it plays on the bench. Read the wire, check the escapement, then wind the graph across to silicon.</p>
+    </div>
+    <div class="bridges">
+      <article class="bridge">
+        <span class="no" data-en="Bridge I · Proto" data-zh="夹板 I · Proto">Bridge I · Proto</span>
+        <h3 data-en="Read the wire" data-zh="读取线格式">Read the wire</h3>
+        <p data-en="Encodes and decodes standard ONNX protobuf — &lt;code&gt;ModelProto&lt;/code&gt;, &lt;code&gt;GraphProto&lt;/code&gt;, &lt;code&gt;NodeProto&lt;/code&gt;, &lt;code&gt;TensorProto&lt;/code&gt; and attributes — under a depth limit that refuses malformed input instead of guessing." data-zh="编码与解码标准 ONNX protobuf：&lt;code&gt;ModelProto&lt;/code&gt;、&lt;code&gt;GraphProto&lt;/code&gt;、&lt;code&gt;NodeProto&lt;/code&gt;、&lt;code&gt;TensorProto&lt;/code&gt; 及属性；递归深度有上限，遇到畸形输入直接拒绝。">Encodes and decodes standard ONNX protobuf — <code>ModelProto</code>, <code>GraphProto</code>, <code>NodeProto</code>, <code>TensorProto</code> and attributes — under a depth limit that refuses malformed input instead of guessing.</p>
+        <a class="more" href="api.html#pkg-proto" data-en="Proto reference →" data-zh="Proto 参考 →">Proto reference →</a>
+        <span class="jewel" aria-hidden="true"></span>
+      </article>
+      <article class="bridge">
+        <span class="no" data-en="Bridge II · Verify" data-zh="夹板 II · Verify">Bridge II · Verify</span>
+        <h3 data-en="Set the escapement" data-zh="校准擒纵">Set the escapement</h3>
+        <p data-en="A model passes through &lt;code&gt;verify_model&lt;/code&gt;: IR version, opset window, unique SSA outputs and inferred dtypes and shapes for every operator, returned as a &lt;code&gt;VerifyReport&lt;/code&gt;." data-zh="模型先经过 &lt;code&gt;verify_model&lt;/code&gt;：检查 IR 版本、opset 窗口、SSA 输出唯一性，并为每个算子推断数据类型与形状，结果收进 &lt;code&gt;VerifyReport&lt;/code&gt;。">A model passes through <code>verify_model</code>: IR version, opset window, unique SSA outputs and inferred dtypes and shapes for every operator, returned as a <code>VerifyReport</code>.</p>
+        <a class="more" href="api.html#pkg-verify" data-en="Verify reference →" data-zh="Verify 参考 →">Verify reference →</a>
+        <span class="jewel" aria-hidden="true"></span>
+      </article>
+      <article class="bridge silicon">
+        <span class="no" data-en="Bridge III · Lower" data-zh="夹板 III · Lower">Bridge III · Lower</span>
+        <h3 data-en="Wind both ways" data-zh="双向上链">Wind both ways</h3>
+        <p data-en="&lt;code&gt;to_ggml&lt;/code&gt; seats the verified graph on a &lt;code&gt;moonggml&lt;/code&gt; movement; &lt;code&gt;from_ggml&lt;/code&gt; lifts it back into ONNX. Custom domains slip in through the open &lt;code&gt;OpLowerer&lt;/code&gt; trait." data-zh="&lt;code&gt;to_ggml&lt;/code&gt; 把已校验的计算图装进 &lt;code&gt;moonggml&lt;/code&gt; 机芯；&lt;code&gt;from_ggml&lt;/code&gt; 再把它还原成 ONNX。自定义算子域通过开放的 &lt;code&gt;OpLowerer&lt;/code&gt; 接入。">to_ggml seats the verified graph on a moonggml movement; from_ggml lifts it back into ONNX. Custom domains slip in through the open OpLowerer trait.</p>
+        <a class="more" href="api.html#pkg-lower" data-en="Lower reference →" data-zh="Lower 参考 →">Lower reference →</a>
+        <span class="jewel" aria-hidden="true"></span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="no" data-en="02 · Technical sheet" data-zh="02 · 技术规格">02 · Technical sheet</span>
+        <h2 data-en="What the calibre carries" data-zh="机芯档案">What the calibre carries</h2>
+      </div>
+      <p class="section-intro" data-en="A movement is judged by its tolerances. These are the boundaries moononnx keeps, stated once and checked by the compiler on all four targets." data-zh="衡量一枚机芯靠的是公差。这里是 moononnx 守住的边界，四个编译目标一致通过。">A movement is judged by its tolerances. These are the boundaries moononnx keeps, stated once and checked by the compiler on all four targets.</p>
+    </div>
+    <div class="specsheet">
+      <div class="left">
+        <h3 data-en="Specification plate" data-zh="规格铭牌">Specification plate</h3>
+        <div class="spec-rows">
+          <div><span data-en="Format" data-zh="格式">Format</span><b>ONNX ModelProto</b></div>
+          <div><span data-en="Wire" data-zh="线格式">Wire</span><b data-en="Protobuf, depth-limited" data-zh="Protobuf，限制递归深度">Protobuf, depth-limited</b></div>
+          <div><span data-en="IR version" data-zh="IR 版本">IR version</span><b>≥ 3</b></div>
+          <div><span data-en="Opset window" data-zh="Opset 窗口">Opset window</span><b>7 – 24</b></div>
+          <div><span data-en="Tensor dtypes" data-zh="张量类型">Tensor dtypes</span><b>17</b></div>
+          <div><span data-en="Packages" data-zh="功能包">Packages</span><b data-en="proto · verify · lower · laws · facade" data-zh="proto · verify · lower · laws · facade">proto · verify · lower · laws · facade</b></div>
+          <div><span data-en="Dial side" data-zh="表盘侧">Dial side</span><b>decode_model / verify_model</b></div>
+          <div><span data-en="Caseback" data-zh="底盖侧">Caseback</span><b>to_ggml / from_ggml</b></div>
+          <div><span data-en="Complications" data-zh="附加功能">Complications</span><b>OpLowerer</b></div>
+          <div><span data-en="Targets" data-zh="目标平台">Targets</span><b>wasm · wasm-gc · js · native</b></div>
+          <div><span data-en="Licence" data-zh="许可">Licence</span><b>Apache-2.0</b></div>
+          <div><span data-en="Dependencies" data-zh="依赖">Dependencies</span><b data-en="moonproto · moonggml · moonvar" data-zh="moonproto · moonggml · moonvar">moonproto · moonggml · moonvar</b></div>
+        </div>
+      </div>
+      <div class="right">
+        <p data-en="&quot;The dial promises a shape; the caseback keeps it.&quot; Every number the watch shows comes from the compiled library running on this page — decode, verify, lower, and back again." data-zh="“表盘许下一个形状，底盖把它兑现。”腕表上显示的每个数字都由本页中正在运行的编译库实时算出——解码、校验、下降、再还原。">"The dial promises a shape; the caseback keeps it." Every number the watch shows comes from the compiled library running on this page — decode, verify, lower, and back again.</p>
+        <span class="sig">— moonbitstack / moononnx</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="no" data-en="03 · Companion pair" data-zh="03 · 对偶机芯">03 · Companion pair</span>
+        <h2 data-en="Calibre × wafer" data-zh="机芯 × 晶圆">Calibre × wafer</h2>
+      </div>
+      <p class="section-intro" data-en="Two micro-engineered instruments, opposite in material and made for each other: Swiss-style micromechanics in brass and ruby here, a silicon wafer of kernels there. The balance spring is silicon for a reason." data-zh="两件微精密仪器，材质对立、彼此成全：这一侧是黄铜与红宝石的精密机械，那一侧是蚀刻着算子内核的硅晶圆。摆轮上的游丝选用硅，并非偶然。">Two micro-engineered instruments, opposite in material and made for each other: Swiss-style micromechanics in brass and ruby here, a silicon wafer of kernels there. The balance spring is silicon for a reason.</p>
+    </div>
+    <div class="cp-strip">
+      <div class="side">
+        <small data-en="This case · ONNX" data-zh="这一侧 · ONNX">This case · ONNX</small>
+        <b><a href="./">moononnx ↗</a></b>
+        <p data-en="Calibre: protobuf codec, shape verifier and bidirectional bridge. Reads the written standard, refuses what does not fit." data-zh="机芯：protobuf 编解码、形状校验与双向桥接。读懂书面标准，拒绝不合规的输入。">Calibre: protobuf codec, shape verifier and bidirectional bridge. Reads the written standard, refuses what does not fit.</p>
+      </div>
+      <span class="king" aria-hidden="true">CP</span>
+      <div class="side ggml">
+        <small data-en="Companion · silicon" data-zh="对偶 · 硅晶圆">Companion · silicon</small>
+        <b><a href="https://moonbitstack.github.io/moonggml/" data-en-title="Open the moonggml wafer" data-zh-title="打开 moonggml 晶圆">moonggml ↗</a></b>
+        <p data-en="Wafer: tensors, block formats, a static graph and kernels. It takes the movement lowered here and runs it on CPU, WebGPU or WebNN." data-zh="晶圆：张量、块量化格式、静态计算图与内核。接住这里下降好的机芯，在 CPU、WebGPU 与 WebNN 上运行。">Wafer: tensors, block formats, a static graph and kernels. It takes the movement lowered here and runs it on CPU, WebGPU or WebNN.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <a class="teaser" href="calibre.html">
+      <div class="t-copy">
+        <span class="no" style="font:500 9px/1 var(--font-mono);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:8px" data-en="04 · Exhibition bench" data-zh="04 · 实编试验台">04 · Exhibition bench</span>
+        <h3 data-en="Open the calibre bench" data-zh="打开机芯试验台">Open the calibre bench</h3>
+        <p data-en="Pick a specimen and an opset window, then watch the compiled library decode the wire, infer every shape, lower the graph to moonggml and wind it back to ONNX — all in the browser." data-zh="挑一件样品、调一段 opset 窗口，看编译后的库在浏览器里现场解码线格式、推断每层形状、下降到 moonggml，再绕回 ONNX。">Pick a specimen and an opset window, then watch the compiled library decode the wire, infer every shape, lower the graph to moonggml and wind it back to ONNX — all in the browser.</p>
+      </div>
+      <span class="t-go" data-en="Enter the bench →" data-zh="进入试验台 →">Enter the bench →</span>
+    </a>
+  </section>
+
+  <footer class="site-foot">
+    <span>moonbitstack/moononnx · Apache-2.0</span>
+    <span data-en="Calibre × wafer · four targets: wasm · wasm-gc · js · native" data-zh="机芯 × 晶圆 · 四目标：wasm · wasm-gc · js · native">Calibre × wafer · four targets: wasm · wasm-gc · js · native</span>
+    <a href="https://github.com/moonbitstack/moononnx" data-en="Source on GitHub ↗" data-zh="在 GitHub 查看源码 ↗">Source on GitHub ↗</a>
+  </footer>
+</main>
+</body>
+</html>

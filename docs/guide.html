@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-finish="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual — moononnx</title>
+<meta name="description" content="A practical manual for moononnx: install, read and write ONNX protobuf, verify opsets and tensor shapes, lower to moonggml, wind the graph back to ONNX, and register custom operators.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c08a45' stroke-width='5'/%3E%3Cpath d='M32 32c5 0 5-8 0-8-7 0-10 8-6 14 5 8 18 5 20-4 3-11-7-20-18-19-13 1-21 13-17 25' fill='none' stroke='%2374c8e0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%236b8fd6'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+</head>
+<body data-title-en="Manual — moononnx" data-title-zh="手册 — moononnx">
+
+<header class="strap">
+  <a class="brand" href="./">
+    <img src="assets/logo.svg" width="34" height="34" alt="">
+    <span class="brand-words">
+      <span class="brand-name">MOONONNX</span>
+      <span class="brand-sub" data-en="Calibre ONNX · silicon escapement" data-zh="ONNX 机芯 · 硅游丝擒纵">Calibre ONNX · silicon escapement</span>
+    </span>
+  </a>
+  <nav class="engraved" aria-label="Primary" data-en-aria="Primary" data-zh-aria="主导航">
+    <a href="./"><i>I</i><span data-en="Dial" data-zh="表盘">Dial</span></a>
+    <a class="on" href="./guide.html" aria-current="page"><i>II</i><span data-en="Manual" data-zh="手册">Manual</span></a>
+    <a href="./api.html"><i>III</i><span data-en="Spec" data-zh="规格">Spec</span></a>
+    <a href="./calibre.html"><i>IV</i><span data-en="Calibre" data-zh="机芯台">Calibre</span></a>
+    <a href="https://github.com/moonbitstack/moononnx"><i>V</i><span>GitHub</span></a>
+  </nav>
+  <div class="strap-tools">
+    <button class="ctl" data-lang-toggle type="button" aria-label="Switch language">中文</button>
+    <div class="finish-wrap">
+      <button class="ctl" id="finish-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="finish-pop" data-en-aria="Finishing and theme" data-zh-aria="饰面与主题">
+        <span class="swatch" aria-hidden="true"></span><span data-finish-label>Auto</span>
+      </button>
+      <div class="finish-pop" id="finish-pop" hidden>
+        <div class="finish-title" data-en="Finishing" data-zh="饰面">Finishing</div>
+        <div class="finish-grid">
+          <button class="finish-opt" data-finish-opt="system" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Auto" data-zh="自动">Auto</span></button>
+          <button class="finish-opt" data-finish-opt="light" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Ivory" data-zh="象牙">Ivory</span></button>
+          <button class="finish-opt" data-finish-opt="dark" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Noir" data-zh="黑漆">Noir</span></button>
+          <button class="finish-opt" data-finish-opt="scheduled" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Timed" data-zh="定时">Timed</span></button>
+        </div>
+        <label class="finish-tz-title" for="finish-tz" data-en="Timezone · 07–19 is day" data-zh="时区 · 07–19 为白昼">Timezone · 07–19 is day</label>
+        <select class="tz-select" id="finish-tz" aria-label="Timezone" data-en-aria="Timezone" data-zh-aria="时区"></select>
+        <p class="finish-note" data-en="Auto follows the system. Your choice lasts for this visit." data-zh="自动跟随系统；手动选择在本次访问内有效。">Auto follows the system. Your choice lasts for this visit.</p>
+      </div>
+    </div>
+    <a class="ctl icon" href="https://github.com/moonbitstack/moononnx" aria-label="Source on GitHub" data-en-aria="Source on GitHub" data-zh-aria="在 GitHub 查看源码" title="Source on GitHub" data-en-title="Source on GitHub" data-zh-title="在 GitHub 查看源码">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="book" id="main">
+  <span class="regmark tl" aria-hidden="true"></span><span class="regmark tr" aria-hidden="true"></span>
+  <span class="regmark bl" aria-hidden="true"></span><span class="regmark br" aria-hidden="true"></span>
+
+  <section class="guide-head">
+    <div>
+      <div class="overline" data-en="Manual · Calibre moononnx" data-zh="手册 · MOONONNX 机芯">Manual · Calibre moononnx</div>
+      <h1 data-en="Read a model.<br><em>Wind a graph.</em>" data-zh="读懂模型，<br><em>给计算图上链。</em>">Read a model. <em>Wind a graph.</em></h1>
+      <p class="lede" data-en="Six chapters in the order you need them. The left pane is real MoonBit you can paste into a project that depends on moononnx; the right pane is what it printed on the bench." data-zh="六章按上手顺序排列。左栏是可直接粘贴进依赖 moononnx 项目的真实 MoonBit 代码，右栏是它在工作台上实际打印的结果。">Six chapters in the order you need them. The left pane is real MoonBit you can paste into a project that depends on moononnx; the right pane is what it printed on the bench.</p>
+      <div class="guide-meta"><span><b>6</b> <span data-en="chapters" data-zh="章">chapters</span></span><span><b>MoonBit</b></span><span><b>Apache-2.0</b></span></div>
+    </div>
+    <aside class="guide-aside">
+      <b data-en="Before you start" data-zh="开始之前">Before you start</b>
+      <span data-en="The whole library is pure MoonBit and compiles on wasm, wasm-gc, js and native. You need a recent toolchain; nothing else is fetched beyond moonproto, moonggml and moonvar." data-zh="整个库都是纯 MoonBit，可在 wasm、wasm-gc、js 与 native 四个目标上编译。只需较新的工具链，除 moonproto、moonggml、moonvar 外没有别的依赖。">The whole library is pure MoonBit and compiles on wasm, wasm-gc, js and native. You need a recent toolchain; nothing else is fetched beyond moonproto, moonggml and moonvar.</span>
+    </aside>
+  </section>
+
+  <div class="guide-layout">
+    <nav class="itinerary" aria-label="Chapters" data-en-aria="Chapters" data-zh-aria="章节">
+      <div class="it-title" data-en="Itinerary" data-zh="章目">Itinerary</div>
+      <a href="#ch01"><i>01</i><span data-en="Install" data-zh="安装">Install</span></a>
+      <a href="#ch02"><i>02</i><span data-en="Read the wire" data-zh="读取线格式">Read the wire</span></a>
+      <a href="#ch03"><i>03</i><span data-en="Verify shapes" data-zh="校验形状">Verify shapes</span></a>
+      <a href="#ch04"><i>04</i><span data-en="Land on moonggml" data-zh="下降到 moonggml">Land on moonggml</span></a>
+      <a href="#ch05"><i>05</i><span data-en="Wind it back" data-zh="绕回 ONNX">Wind it back</span></a>
+      <a href="#ch06"><i>06</i><span data-en="Custom operators" data-zh="自定义算子">Custom operators</span></a>
+    </nav>
+
+    <article class="prose">
+      <section class="chapter" id="ch01">
+        <div class="chapter-head"><span class="n">01</span><h2 data-en="Install and import" data-zh="安装与导入">Install and import</h2></div>
+        <p data-en="Add the library to a MoonBit project. The facade package &lt;code&gt;moonbitstack/moononnx&lt;/code&gt; re-exports the public types from the three working packages; in real code you usually import the specific package you call." data-zh="把库加入 MoonBit 项目。门面包 &lt;code&gt;moonbitstack/moononnx&lt;/code&gt; 重导出三个工作包的公开类型；实际使用时通常直接导入需要调用的具体包。">Add the library to a MoonBit project. The facade package <code>moonbitstack/moononnx</code> re-exports the public types from the three working packages; in real code you usually import the specific package you call.</p>
+        <pre class="shell"><code>moon add moonbitstack/moononnx</code></pre>
+        <div class="listing">
+          <div class="pane">
+            <div class="pane-label"><span>moon.pkg</span></div>
+            <pre data-lang="mbt"><code>import {
+  "moonbitstack/moononnx/proto",
+  "moonbitstack/moononnx/verify",
+  "moonbitstack/moononnx/lower",
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/moonggml/sched",
+  "moonbitstack/moonggml/cpu",
+}</code></pre>
+          </div>
+          <div class="pane pane-out">
+            <div class="pane-label"><span data-en="Five packages" data-zh="五个功能包">Five packages</span></div>
+            <pre><code>proto     ModelProto / GraphProto / NodeProto / TensorProto
+verify    opset range, SSA order, shape inference
+lower     to_ggml / from_ggml, open OpLowerer seam
+laws      invariants proved with moon prove
+moononnx  facade re-exporting the public types</code></pre>
+          </div>
+        </div>
+        <div class="note">
+          <span data-en="The blocks below build one specimen — a two-layer &lt;code&gt;MatMul → Add → Relu&lt;/code&gt; graph — and keep using it, the same way a real program would." data-zh="下面的代码块共同构建并复用同一件样品——一张两层的 &lt;code&gt;MatMul → Add → Relu&lt;/code&gt; 计算图，就像真实程序那样。">The blocks below build one specimen — a two-layer <code>MatMul → Add → Relu</code> graph — and keep using it, the same way a real program would.</span>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch02">
+        <div class="chapter-head"><span class="n">02</span><h2 data-en="Read and write the wire" data-zh="读写 protobuf 线格式">Read and write the wire</h2></div>
+        <p data-en="Build a graph from typed tensors and nodes, encode it to standard ONNX protobuf bytes, then decode those bytes back. &lt;code&gt;ModelProto::new&lt;/code&gt; fills the IR version (10), default ONNX domain opset (21) and producer fields you leave out." data-zh="用强类型张量与节点搭出计算图，编码成标准 ONNX protobuf 字节，再把字节解码回来。未指定的 IR 版本（10）、默认 ONNX 域的 opset（21）与 producer 字段由 &lt;code&gt;ModelProto::new&lt;/code&gt; 补齐。">Build a graph from typed tensors and nodes, encode it to standard ONNX protobuf bytes, then decode those bytes back. <code>ModelProto::new</code> fills the IR version (10), default ONNX domain opset (21) and producer fields you leave out.</p>
+        <div class="listing">
+          <div class="pane">
+            <div class="pane-label"><span>MoonBit</span></div>
+            <pre data-lang="mbt"><code>let w = @proto.TensorProto::from_f32(name="w", dims=[3L, 2L], data=[
+  1.0F, 0.0F, 0.0F, 1.0F, 1.0F, -1.0F,
+])
+let b = @proto.TensorProto::from_f32(name="b", dims=[2L], data=[0.5F, -0.5F])
+let gp : @proto.GraphProto = {
+  ..@proto.GraphProto::empty(name="linear_relu"),
+  node: [
+    @proto.NodeProto::new(op_type="MatMul", input=["x", "w"], output=["mm"]),
+    @proto.NodeProto::new(op_type="Add", input=["mm", "b"], output=["add"]),
+    @proto.NodeProto::new(op_type="Relu", input=["add"], output=["y"]),
+  ],
+  initializer: [w, b],
+  input: [@proto.ValueInfoProto::tensor("x", @proto.Float, [2L, 3L])],
+  output: [@proto.ValueInfoProto::tensor("y", @proto.Float, [2L, 2L])],
+  value_info: [
+    @proto.ValueInfoProto::tensor("mm", @proto.Float, [2L, 2L]),
+    @proto.ValueInfoProto::tensor("add", @proto.Float, [2L, 2L]),
+  ],
+}
+let model = @proto.ModelProto::new(graph=gp, producer_name="moononnx")
+let wire = @proto.encode_model(model)
+println("wire=\{wire.length()} bytes")
+let decoded = @proto.decode_model(wire[:])
+println("IR v\{decoded.ir_version} · opset \{decoded.opset_import[0].version} · graph \{decoded.graph.unwrap().name} · \{decoded.graph.unwrap().node.length()} nodes")</code></pre>
+          </div>
+          <div class="pane pane-out">
+            <div class="pane-label"><span data-en="Output" data-zh="输出">Output</span></div>
+            <pre><code>wire=240 bytes
+IR v10 · opset 21 · graph linear_relu · 3 nodes</code></pre>
+          </div>
+        </div>
+        <p data-en="Decoding is deliberately strict: a truncated varint, an unknown field type or a message nested past the depth limit raises &lt;code&gt;@proto.Refused&lt;/code&gt; instead of producing a half-read model. Use the optional &lt;code&gt;max_depth&lt;/code&gt; argument on &lt;code&gt;decode_model&lt;/code&gt; when you accept untrusted bytes." data-zh="解码刻意从严：截断的 varint、未知字段类型或超过深度上限的嵌套消息都会抛出 &lt;code&gt;@proto.Refused&lt;/code&gt;，而不是产出一个读了一半的模型。处理不可信字节时，可给 &lt;code&gt;decode_model&lt;/code&gt; 传可选的 &lt;code&gt;max_depth&lt;/code&gt; 参数。">Decoding is deliberately strict: a truncated varint, an unknown field type or a message nested past the depth limit raises <code>@proto.Refused</code> instead of producing a half-read model. Use the optional <code>max_depth</code> argument on <code>decode_model</code> when you accept untrusted bytes.</p>
+      </section>
+
+      <section class="chapter" id="ch03">
+        <div class="chapter-head"><span class="n">03</span><h2 data-en="Verify opset and shapes" data-zh="校验 opset 与张量形状">Verify opset and shapes</h2></div>
+        <p data-en="&lt;code&gt;verify_model&lt;/code&gt; walks the graph in SSA order, checks the IR version and opset window (7–24 by default), refuses duplicate output names, and infers a dtype and dimension list for every value. Read the report through its public fields, or pass a narrower window when you target a specific runtime." data-zh="&lt;code&gt;verify_model&lt;/code&gt; 按 SSA 顺序遍历计算图，检查 IR 版本与 opset 窗口（默认 7–24），拒绝重复输出名，并为每个值推断数据类型与维度列表。可直接读取报告字段，也可在面向特定运行时收窄可用窗口。">verify_model walks the graph in SSA order, checks the IR version and opset window (7–24 by default), refuses duplicate output names, and infers a dtype and dimension list for every value. Read the report through its public fields, or pass a narrower window when you target a specific runtime.</p>
+        <div class="listing">
+          <div class="pane">
+            <div class="pane-label"><span>MoonBit</span></div>
+            <pre data-lang="mbt"><code>let report = @verify.verify_model(decoded)
+println("opset=\{report.opset} nodes=\{report.node_count}")
+println("x  -> \{report.shapes["x"].dtype} \{report.shapes["x"].dims}")
+println("mm -> \{report.shapes["mm"].dtype} \{report.shapes["mm"].dims}")
+println("y  -> \{report.shapes["y"].dtype} \{report.shapes["y"].dims}")
+let report = @verify.verify_model(@proto.ModelProto::new(graph=gp, opset_version=5L)) catch {
+  @proto.Refused(msg) => { println("refused: \{msg}"); report }
+}</code></pre>
+          </div>
+          <div class="pane pane-out">
+            <div class="pane-label"><span data-en="Output" data-zh="输出">Output</span></div>
+            <pre><code>opset=21 nodes=3
+x  -> FLOAT [2, 3]
+mm -> FLOAT [2, 2]
+y  -> FLOAT [2, 2]
+refused: ONNX opset 5 outside supported range [7, 24]</code></pre>
+          </div>
+        </div>
+        <p data-en="The same audit catches a MatMul whose inner dimensions disagree, a Gemm with a bad transpose pair, a duplicate SSA name, or a graph output that no node produces. Every refusal carries the reason in the message so you can show it to the person who exported the model." data-zh="同一套审计还会拦下内维不匹配的 MatMul、转置设置错误的 Gemm、重复的 SSA 名称，以及没有任何节点产出的图输出。每条拒绝消息都写清原因，可直接反馈给导出模型的人。">The same audit catches a MatMul whose inner dimensions disagree, a Gemm with a bad transpose pair, a duplicate SSA name, or a graph output that no node produces. Every refusal carries the reason in the message so you can show it to the person who exported the model.</p>
+      </section>
+
+      <section class="chapter" id="ch04">
+        <div class="chapter-head"><span class="n">04</span><h2 data-en="Land on a moonggml graph" data-zh="下降到 moonggml 计算图">Land on a moonggml graph</h2></div>
+        <p data-en="&lt;code&gt;to_ggml&lt;/code&gt; verifies the model again, then lowers each supported operator into a &lt;code&gt;moonggml&lt;/code&gt; graph. Pass &lt;code&gt;runtime_inputs&lt;/code&gt; with a tensor for each non-initializer input; sizes follow the ONNX layout, and moonggml reverses dimensions for you. The returned &lt;code&gt;LoweredGraph&lt;/code&gt; holds the graph, the inputs and the named outputs; schedule it on any backend moonggml supports." data-zh="&lt;code&gt;to_ggml&lt;/code&gt; 会再次校验模型，然后把每个受支持的算子下降为 &lt;code&gt;moonggml&lt;/code&gt; 计算图。用 &lt;code&gt;runtime_inputs&lt;/code&gt; 为每个非初始化器输入提供张量；尺寸沿用 ONNX 布局，moonggml 会负责维度反转。返回的 &lt;code&gt;LoweredGraph&lt;/code&gt; 包含计算图、输入与具名输出，可在 moonggml 支持的任意后端上调度执行。">to_ggml verifies the model again, then lowers each supported operator into a moonggml graph. Pass runtime_inputs with a tensor for each non-initializer input; sizes follow the ONNX layout, and moonggml reverses dimensions for you. The returned LoweredGraph holds the graph, the inputs and the named outputs; schedule it on any backend moonggml supports.</p>
+        <div class="listing">
+          <div class="pane">
+            <div class="pane-label"><span>MoonBit</span></div>
+            <pre data-lang="mbt"><code>let x = @tensor.Tensor::from_f32(ne=[3, 2], data=[1.0F, 2.0F, 3.0F, 4.0F, 5.0F, 6.0F], name="x")
+let lowered = @lower.to_ggml(decoded, runtime_inputs=Map([("x", x)]))
+println("ggml nodes=\{lowered.graph.len()} · y.ne=\{lowered.outputs["y"].ne()}")
+let cpu : &amp;@backend.Backend = @cpu.cpu
+let sched = @sched.Sched::fresh(backends=[cpu])
+sched.compute(graph=lowered.graph)
+println("y = \{lowered.outputs["y"].to_f32()}")</code></pre>
+          </div>
+          <div class="pane pane-out">
+            <div class="pane-label"><span data-en="Output" data-zh="输出">Output</span></div>
+            <pre><code>ggml nodes=4 · y.ne=[2, 2]
+y = [4.5, 0, 10.5, 0]</code></pre>
+          </div>
+        </div>
+        <p data-en="The operators cover MatMul, Gemm with alpha/beta/transpose attributes, the four elementwise arithmetic ops with broadcasting, Relu/Exp/Log/Tanh/Neg/Sqrt/Gelu/Silu/Softmax, LayerNormalization, RmsNormalization, Transpose, Reshape, ReduceSum, ArgMax, Gather and Identity. Anything else is refused with a message naming the operator unless you register an &lt;code&gt;OpLowerer&lt;/code&gt;." data-zh="覆盖的算子包括 MatMul；支持 alpha/beta/转置属性的 Gemm；带广播的四则逐元素算子；Relu/Exp/Log/Tanh/Neg/Sqrt/Gelu/Silu/Softmax；LayerNormalization、RmsNormalization、Transpose、Reshape、ReduceSum、ArgMax、Gather 与 Identity。其它算子会按名称拒绝，除非注册 &lt;code&gt;OpLowerer&lt;/code&gt;。">The operators cover MatMul, Gemm with alpha/beta/transpose attributes, the four elementwise arithmetic ops with broadcasting, Relu/Exp/Log/Tanh/Neg/Sqrt/Gelu/Silu/Softmax, LayerNormalization, RmsNormalization, Transpose, Reshape, ReduceSum, ArgMax, Gather and Identity. Anything else is refused with a message naming the operator unless you register an OpLowerer.</p>
+      </section>
+
+      <section class="chapter" id="ch05">
+        <div class="chapter-head"><span class="n">05</span><h2 data-en="Wind it back to ONNX" data-zh="绕回 ONNX">Wind it back to ONNX</h2></div>
+        <p data-en="&lt;code&gt;from_ggml&lt;/code&gt; reads a &lt;code&gt;moonggml&lt;/code&gt; graph back out as a verified-shaped ONNX &lt;code&gt;ModelProto&lt;/code&gt;. A ggml &lt;code&gt;mul_mat&lt;/code&gt; becomes &lt;code&gt;Gemm&lt;/code&gt; with &lt;code&gt;transB=1&lt;/code&gt;, elementwise ops keep their names, and graph outputs keep their dimensions. Encode the result and verify it like any model that arrived from elsewhere." data-zh="&lt;code&gt;from_ggml&lt;/code&gt; 把 &lt;code&gt;moonggml&lt;/code&gt; 计算图重新导出为形状合法的 ONNX &lt;code&gt;ModelProto&lt;/code&gt;：ggml 的 &lt;code&gt;mul_mat&lt;/code&gt; 变为带 &lt;code&gt;transB=1&lt;/code&gt; 的 &lt;code&gt;Gemm&lt;/code&gt;，逐元素算子保留名称，图输出保留维度。导出后再编码、再校验，就像处理任何外来模型一样。">from_ggml reads a moonggml graph back out as a verified-shaped ONNX ModelProto. A ggml mul_mat becomes Gemm with transB=1, elementwise ops keep their names, and graph outputs keep their dimensions. Encode the result and verify it like any model that arrived from elsewhere.</p>
+        <div class="listing">
+          <div class="pane">
+            <div class="pane-label"><span>MoonBit</span></div>
+            <pre data-lang="mbt"><code>let back = @lower.from_ggml(lowered.graph, name="roundtrip")
+let back_wire = @proto.encode_model(back)
+let back_decoded = @proto.decode_model(back_wire[:])
+let back_report = @verify.verify_model(back_decoded)
+let ops : Array[String] = []
+for node in back_decoded.graph.unwrap().node { ops.push(node.op_type) }
+println("back ops=\{ops} · \{back_wire.length()} bytes · nodes=\{back_report.node_count}")
+let out_name = back_decoded.graph.unwrap().output[0].name
+println("back output \{out_name} -> \{back_report.shapes[out_name].dtype} \{back_report.shapes[out_name].dims}")</code></pre>
+          </div>
+          <div class="pane pane-out">
+            <div class="pane-label"><span data-en="Output" data-zh="输出">Output</span></div>
+            <pre><code>back ops=[Transpose, Gemm, Add, Relu] · 237 bytes · nodes=4
+back output v_3 -> FLOAT [2, 2]</code></pre>
+          </div>
+        </div>
+        <div class="note">
+          <span data-en="The exported graph names intermediate tensors &lt;code&gt;v_0&lt;/code&gt;, &lt;code&gt;v_1&lt;/code&gt;… because a lowered moonggml graph does not carry ONNX value names for them. Shapes survive; naming is yours to add if you publish the model." data-zh="导出图会把中间张量命名为 &lt;code&gt;v_0&lt;/code&gt;、&lt;code&gt;v_1&lt;/code&gt;……，因为下降后的 moonggml 图并不为它们保留 ONNX 值名。形状完整保留；若要发布模型，可自行补名字。">The exported graph names intermediate tensors <code>v_0</code>, <code>v_1</code>… because a lowered moonggml graph does not carry ONNX value names for them. Shapes survive; naming is yours to add if you publish the model.</span>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch06">
+        <div class="chapter-head"><span class="n">06</span><h2 data-en="Teach it a custom operator" data-zh="教它一个新算子">Teach it a custom operator</h2></div>
+        <p data-en="Implement the open &lt;code&gt;OpLowerer&lt;/code&gt; trait and pass your value in &lt;code&gt;custom=[…]&lt;/code&gt;. The trait has two methods: &lt;code&gt;supports&lt;/code&gt; claims an &lt;code&gt;(op_type, domain)&lt;/code&gt; pair, and &lt;code&gt;lower&lt;/code&gt; receives the node, its input tensors and the graph context, and returns one tensor per node output." data-zh="实现开放的 &lt;code&gt;OpLowerer&lt;/code&gt; trait，并通过 &lt;code&gt;custom=[…]&lt;/code&gt; 传入。这个 trait 有两个方法：&lt;code&gt;supports&lt;/code&gt; 声明认领的 &lt;code&gt;(op_type, domain)&lt;/code&gt; 组合；&lt;code&gt;lower&lt;/code&gt; 接收节点、输入张量与图上下文，并按节点输出个数返回张量。">Implement the open OpLowerer trait and pass your value in custom=[…]. The trait has two methods: supports claims an (op_type, domain) pair, and lower receives the node, its input tensors and the graph context, and returns one tensor per node output.</p>
+        <div class="listing">
+          <div class="pane">
+            <div class="pane-label"><span>MoonBit</span></div>
+            <pre data-lang="mbt"><code>priv struct DoubleScale {}
+
+impl @lower.OpLowerer for DoubleScale with fn supports(_self, op_type, domain) {
+  op_type == "DoubleScale" &amp;&amp; domain == "custom.test"
+}
+
+impl @lower.OpLowerer for DoubleScale with fn lower(_self, _node, inputs, ctx) {
+  let y = ctx.scale(inputs[0], scale=2.0F) catch {
+    e => raise @proto.Refused(Show::to_string(e))
+  }
+  [y]
+}</code></pre>
+          </div>
+          <div class="pane pane-out">
+            <div class="pane-label"><span data-en="Then use it" data-zh="然后使用它">Then use it</span></div>
+            <pre data-lang="mbt"><code>let custom_gp : @proto.GraphProto = {
+  ..@proto.GraphProto::empty(name="custom_scale"),
+  node: [
+    @proto.NodeProto::new(
+      op_type="DoubleScale",
+      input=["x"],
+      output=["y"],
+      domain="custom.test",
+    ),
+  ],
+  input: [@proto.ValueInfoProto::tensor("x", @proto.Float, [2L, 3L])],
+  output: [@proto.ValueInfoProto::tensor("y", @proto.Float, [2L, 3L])],
+}
+let custom = @lower.to_ggml(
+  @proto.ModelProto::new(graph=custom_gp),
+  runtime_inputs=Map([("x", x)]),
+  custom=[DoubleScale::{ }],
+)
+sched.compute(graph=custom.graph)
+println("custom nodes=\{custom.graph.len()} · y = \{custom.outputs["y"].to_f32()}")</code></pre>
+          </div>
+        </div>
+        <p data-en="The program prints &lt;code&gt;custom nodes=1 · y = [2, 4, 6, 8, 10, 12]&lt;/code&gt;: one ggml &lt;code&gt;scale&lt;/code&gt; node, and the input tensor doubled. The custom operator is checked by &lt;code&gt;verify_model&lt;/code&gt; like any other node, carrying its first input's shape to the output by default." data-zh="程序会打印 &lt;code&gt;custom nodes=1 · y = [2, 4, 6, 8, 10, 12]&lt;/code&gt;：一个 ggml &lt;code&gt;scale&lt;/code&gt; 节点，输入张量被翻倍。自定义算子同样会被 &lt;code&gt;verify_model&lt;/code&gt; 检查，默认沿用第一个输入的形状作为输出形状。">The program prints <code>custom nodes=1 · y = [2, 4, 6, 8, 10, 12]</code>: one ggml scale node, and the input tensor doubled. The custom operator is checked by verify_model like any other node, carrying its first input's shape to the output by default.</p>
+      </section>
+
+      <div class="pager">
+        <a href="index.html" data-en="← Back to the dial" data-zh="← 回到表盘">← Back to the dial</a>
+        <a href="calibre.html" data-en="Open the calibre bench →" data-zh="进入机芯试验台 →">Open the calibre bench →</a>
+        <a href="api.html" data-en="API reference →" data-zh="API 参考 →">API reference →</a>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-foot">
+    <span>moonbitstack/moononnx · Apache-2.0</span>
+    <span data-en="Manual · six chapters" data-zh="手册 · 六章">Manual · six chapters</span>
+    <a href="https://github.com/moonbitstack/moononnx" data-en="Source on GitHub ↗" data-zh="在 GitHub 查看源码 ↗">Source on GitHub ↗</a>
+  </footer>
+</main>
+</body>
+</html>

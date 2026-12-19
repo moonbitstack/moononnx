@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-finish="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibre bench — moononnx</title>
+<meta name="description" content="An interactive bench for moononnx: pick an ONNX specimen, adjust the opset window, decode its wire bytes, inspect topology and inferred shapes, lower it to moonggml and wind it back to ONNX — all computed by the compiled library in this page.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c08a45' stroke-width='5'/%3E%3Cpath d='M32 32c5 0 5-8 0-8-7 0-10 8-6 14 5 8 18 5 20-4 3-11-7-20-18-19-13 1-21 13-17 25' fill='none' stroke='%2374c8e0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%236b8fd6'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<script type="module" src="assets/calibre.js"></script>
+</head>
+<body data-title-en="Calibre bench — moononnx" data-title-zh="机芯试验台 — moononnx">
+
+<header class="strap">
+  <a class="brand" href="./">
+    <img src="assets/logo.svg" width="34" height="34" alt="">
+    <span class="brand-words">
+      <span class="brand-name">MOONONNX</span>
+      <span class="brand-sub" data-en="Calibre ONNX · silicon escapement" data-zh="ONNX 机芯 · 硅游丝擒纵">Calibre ONNX · silicon escapement</span>
+    </span>
+  </a>
+  <nav class="engraved" aria-label="Primary" data-en-aria="Primary" data-zh-aria="主导航">
+    <a href="./"><i>I</i><span data-en="Dial" data-zh="表盘">Dial</span></a>
+    <a href="./guide.html"><i>II</i><span data-en="Manual" data-zh="手册">Manual</span></a>
+    <a href="./api.html"><i>III</i><span data-en="Spec" data-zh="规格">Spec</span></a>
+    <a class="on" href="./calibre.html" aria-current="page"><i>IV</i><span data-en="Calibre" data-zh="机芯台">Calibre</span></a>
+    <a href="https://github.com/moonbitstack/moononnx"><i>V</i><span>GitHub</span></a>
+  </nav>
+  <div class="strap-tools">
+    <button class="ctl" data-lang-toggle type="button" aria-label="Switch language">中文</button>
+    <div class="finish-wrap">
+      <button class="ctl" id="finish-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="finish-pop" data-en-aria="Finishing and theme" data-zh-aria="饰面与主题">
+        <span class="swatch" aria-hidden="true"></span><span data-finish-label>Auto</span>
+      </button>
+      <div class="finish-pop" id="finish-pop" hidden>
+        <div class="finish-title" data-en="Finishing" data-zh="饰面">Finishing</div>
+        <div class="finish-grid">
+          <button class="finish-opt" data-finish-opt="system" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Auto" data-zh="自动">Auto</span></button>
+          <button class="finish-opt" data-finish-opt="light" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Ivory" data-zh="象牙">Ivory</span></button>
+          <button class="finish-opt" data-finish-opt="dark" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Noir" data-zh="黑漆">Noir</span></button>
+          <button class="finish-opt" data-finish-opt="scheduled" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Timed" data-zh="定时">Timed</span></button>
+        </div>
+        <label class="finish-tz-title" for="finish-tz" data-en="Timezone · 07–19 is day" data-zh="时区 · 07–19 为白昼">Timezone · 07–19 is day</label>
+        <select class="tz-select" id="finish-tz" aria-label="Timezone" data-en-aria="Timezone" data-zh-aria="时区"></select>
+        <p class="finish-note" data-en="Auto follows the system. Your choice lasts for this visit." data-zh="自动跟随系统；手动选择在本次访问内有效。">Auto follows the system. Your choice lasts for this visit.</p>
+      </div>
+    </div>
+    <a class="ctl icon" href="https://github.com/moonbitstack/moononnx" aria-label="Source on GitHub" data-en-aria="Source on GitHub" data-zh-aria="在 GitHub 查看源码" title="Source on GitHub" data-en-title="Source on GitHub" data-zh-title="在 GitHub 查看源码">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="book" id="main">
+  <span class="regmark tl" aria-hidden="true"></span><span class="regmark tr" aria-hidden="true"></span>
+  <span class="regmark bl" aria-hidden="true"></span><span class="regmark br" aria-hidden="true"></span>
+
+  <section class="bench-head">
+    <div>
+      <div class="overline" data-en="Exhibition bench · moononnx compiled to JavaScript" data-zh="实编试验台 · 编译为 JavaScript 的 moononnx">Exhibition bench · moononnx compiled to JavaScript</div>
+      <h1 data-en="Watch it <em>wind.</em>" data-zh="看它<em>上链。</em>">Watch it <em>wind.</em></h1>
+      <p class="lede" data-en="Pick a specimen and set the opset window. The page hands those two choices to the compiled library and prints back everything it did: protobuf wire decode, topology, inferred shapes, the lowered moonggml graph, and the ONNX model after winding the graph back." data-zh="挑一件样品、设定 opset 窗口。页面只把这两个选择交给编译后的库，再把库做的事情原样摊开：protobuf 线格式解码、计算图拓扑、推断出的形状、下降后的 moonggml 计算图，以及绕回 ONNX 的模型。">Pick a specimen and set the opset window. The page hands those two choices to the compiled library and prints back everything it did: protobuf wire decode, topology, inferred shapes, the lowered moonggml graph, and the ONNX model after winding the graph back.</p>
+    </div>
+    <div>
+      <div class="engine-state" id="engine-state"><i aria-hidden="true"></i><span data-en="Compiled engine · loading" data-zh="编译引擎 · 加载中">Compiled engine · loading</span></div>
+      <p class="section-intro" style="margin-top:12px" data-en="No JavaScript reimplements any model logic: the page only draws the JSON that probe() returns." data-zh="页面里没有任何用 JavaScript 重写的模型逻辑：它只负责把 probe() 返回的 JSON 画出来。">No JavaScript reimplements any model logic: the page only draws the JSON that probe() returns.</p>
+    </div>
+  </section>
+
+  <section class="bench-controls">
+    <div class="bench-ctl">
+      <span class="ctl-label" id="specimen-label" data-en="Specimen" data-zh="样品">Specimen</span>
+      <div class="sample-tabs" role="group" aria-labelledby="specimen-label">
+        <button class="sample-tab" type="button" data-sample="linear_relu" aria-pressed="true"><span>linear_relu</span><small data-en="MatMul → Add → Relu" data-zh="MatMul → Add → Relu">MatMul → Add → Relu</small></button>
+        <button class="sample-tab" type="button" data-sample="gemm_softmax" aria-pressed="false"><span>gemm_softmax</span><small data-en="Gemm → Softmax" data-zh="Gemm → Softmax">Gemm → Softmax</small></button>
+        <button class="sample-tab" type="button" data-sample="matmul_tanh_transpose" aria-pressed="false"><span>matmul_tanh_transpose</span><small data-en="MatMul → Tanh → Transpose" data-zh="MatMul → Tanh → Transpose">MatMul → Tanh → Transpose</small></button>
+        <button class="sample-tab" type="button" data-sample="bad_matmul" aria-pressed="false"><span>bad_matmul</span><small data-en="shape refusal specimen" data-zh="形状拒绝样品">shape refusal specimen</small></button>
+      </div>
+    </div>
+    <div class="bench-ctl">
+      <span class="ctl-label" data-en="Opset window · passed to verify_model" data-zh="Opset 窗口 · 传给 verify_model">Opset window · passed to verify_model</span>
+      <div class="regulators">
+        <div class="reg">
+          <label for="min-opset"><span data-en="min_opset" data-zh="最小 opset">min_opset</span><output id="min-opset-out" for="min-opset">7</output></label>
+          <input id="min-opset" type="range" min="7" max="24" step="1" value="7" aria-label="Minimum opset">
+        </div>
+        <div class="reg">
+          <label for="max-opset"><span data-en="max_opset" data-zh="最大 opset">max_opset</span><output id="max-opset-out" for="max-opset">24</output></label>
+          <input id="max-opset" type="range" min="7" max="24" step="1" value="24" aria-label="Maximum opset">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bench-grid" aria-live="polite">
+    <article class="tray">
+      <div class="tray-head"><span class="no">01</span><h2 data-en="Dial side" data-zh="表盘侧">Dial side</h2><span class="meta" id="graph-meta" data-en="decoded ModelProto" data-zh="已解码 ModelProto">decoded ModelProto</span></div>
+      <div class="status-banner idle" id="graph-status"><b data-en="Decoding" data-zh="解码中">Decoding</b><span data-en="reading wire bytes with decode_model…" data-zh="正在用 decode_model 读取线格式字节…">reading wire bytes with decode_model…</span></div>
+      <div class="topo-box" id="topo"><div class="empty" data-en="Loading the compiled engine…" data-zh="正在加载编译引擎…">Loading the compiled engine…</div></div>
+      <div class="chips" id="graph-chips"></div>
+    </article>
+
+    <article class="tray">
+      <div class="tray-head"><span class="no">02</span><h2 data-en="Escapement" data-zh="擒纵校验">Escapement</h2><span class="meta" id="verify-meta" data-en="verify_model" data-zh="verify_model">verify_model</span></div>
+      <div class="status-banner idle" id="verify-status"><b data-en="Waiting" data-zh="等待">Waiting</b><span data-en="auditing opset, SSA order and tensor shapes…" data-zh="正在审计 opset、SSA 顺序与张量形状…">auditing opset, SSA order and tensor shapes…</span></div>
+      <div class="table-scroll">
+        <table class="data" id="shapes-table">
+          <thead><tr><th data-en="Value" data-zh="值">Value</th><th data-en="Dtype" data-zh="数据类型">Dtype</th><th data-en="Shape" data-zh="形状">Shape</th></tr></thead>
+          <tbody id="shapes-body"><tr><td colspan="3" data-en="No report yet." data-zh="尚无报告。">No report yet.</td></tr></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="tray">
+      <div class="tray-head"><span class="no">03</span><h2 data-en="Caseback" data-zh="底盖机芯">Caseback</h2><span class="meta" id="lower-meta" data-en="to_ggml" data-zh="to_ggml">to_ggml</span></div>
+      <div class="status-banner idle" id="lower-status"><b data-en="Waiting" data-zh="等待">Waiting</b><span data-en="lowering starts after verification passes…" data-zh="校验通过后才开始下降…">lowering starts after verification passes…</span></div>
+      <div class="table-scroll">
+        <table class="data" id="ggml-table">
+          <thead><tr><th data-en="ggml op" data-zh="ggml 算子">ggml op</th><th data-en="Sources → destination" data-zh="源 → 目标">Sources → destination</th><th data-en="Shape" data-zh="形状">Shape</th></tr></thead>
+          <tbody id="ggml-body"><tr><td colspan="3" data-en="No lowered graph yet." data-zh="尚无下降后的计算图。">No lowered graph yet.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="chips" id="ggml-chips"></div>
+    </article>
+
+    <article class="tray">
+      <div class="tray-head"><span class="no">04</span><h2 data-en="Turn it over" data-zh="翻面回写">Turn it over</h2><span class="meta" id="back-meta" data-en="from_ggml" data-zh="from_ggml">from_ggml</span></div>
+      <div class="status-banner idle" id="back-status"><b data-en="Waiting" data-zh="等待">Waiting</b><span data-en="the lowered graph is exported back to ONNX…" data-zh="下降后的计算图会在这里导出回 ONNX…">the lowered graph is exported back to ONNX…</span></div>
+      <div class="table-scroll">
+        <table class="data" id="back-table">
+          <thead><tr><th data-en="ONNX op" data-zh="ONNX 算子">ONNX op</th><th data-en="Inputs → outputs" data-zh="输入 → 输出">Inputs → outputs</th><th data-en="Attributes" data-zh="属性">Attributes</th></tr></thead>
+          <tbody id="back-body"><tr><td colspan="3" data-en="No round-trip yet." data-zh="尚无回环结果。">No round-trip yet.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="chips" id="back-chips"></div>
+    </article>
+  </section>
+
+  <section class="log-tray">
+    <details id="log-details">
+      <summary data-en="Engine response · the JSON probe() returned" data-zh="引擎回执 · probe() 返回的 JSON">Engine response · the JSON probe() returned</summary>
+      <p class="tray-note" style="margin-top:10px" data-en="Every table above is rendered from this object. Wire bytes stay in the library; shapes and graphs come out as data." data-zh="上面的每张表都由这个对象渲染而来。线格式字节留在库里，形状与计算图以数据形式返回。">Every table above is rendered from this object. Wire bytes stay in the library; shapes and graphs come out as data.</p>
+      <pre class="log-pre" id="log-json" aria-label="Raw probe JSON">Loading…</pre>
+    </details>
+  </section>
+
+  <noscript>
+    <p class="section-intro" style="padding:16px 20px">The calibre bench runs the compiled library in the browser and needs JavaScript enabled.</p>
+  </noscript>
+
+  <footer class="site-foot">
+    <span>moonbitstack/moononnx · Apache-2.0</span>
+    <span data-en="Bench · examples/browser → docs/engine" data-zh="试验台 · examples/browser → docs/engine">Bench · examples/browser → docs/engine</span>
+    <a href="https://github.com/moonbitstack/moononnx" data-en="Source on GitHub ↗" data-zh="在 GitHub 查看源码 ↗">Source on GitHub ↗</a>
+  </footer>
+</main>
+</body>
+</html>

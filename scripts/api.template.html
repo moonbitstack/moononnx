@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-finish="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification — moononnx</title>
+<meta name="description" content="Complete API reference for moononnx: every public type, error, trait, function and method in proto, verify, lower, laws and the facade, generated from the interface files and documentation comments.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c08a45' stroke-width='5'/%3E%3Cpath d='M32 32c5 0 5-8 0-8-7 0-10 8-6 14 5 8 18 5 20-4 3-11-7-20-18-19-13 1-21 13-17 25' fill='none' stroke='%2374c8e0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%236b8fd6'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+</head>
+<body data-title-en="Specification — moononnx" data-title-zh="规格 — moononnx">
+
+<header class="strap">
+  <a class="brand" href="./">
+    <img src="assets/logo.svg" width="34" height="34" alt="">
+    <span class="brand-words">
+      <span class="brand-name">MOONONNX</span>
+      <span class="brand-sub" data-en="Calibre ONNX · silicon escapement" data-zh="ONNX 机芯 · 硅游丝擒纵">Calibre ONNX · silicon escapement</span>
+    </span>
+  </a>
+  <nav class="engraved" aria-label="Primary" data-en-aria="Primary" data-zh-aria="主导航">
+    <a href="./"><i>I</i><span data-en="Dial" data-zh="表盘">Dial</span></a>
+    <a href="./guide.html"><i>II</i><span data-en="Manual" data-zh="手册">Manual</span></a>
+    <a class="on" href="./api.html" aria-current="page"><i>III</i><span data-en="Spec" data-zh="规格">Spec</span></a>
+    <a href="./calibre.html"><i>IV</i><span data-en="Calibre" data-zh="机芯台">Calibre</span></a>
+    <a href="https://github.com/moonbitstack/moononnx"><i>V</i><span>GitHub</span></a>
+  </nav>
+  <div class="strap-tools">
+    <button class="ctl" data-lang-toggle type="button" aria-label="Switch language">中文</button>
+    <div class="finish-wrap">
+      <button class="ctl" id="finish-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="finish-pop" data-en-aria="Finishing and theme" data-zh-aria="饰面与主题">
+        <span class="swatch" aria-hidden="true"></span><span data-finish-label>Auto</span>
+      </button>
+      <div class="finish-pop" id="finish-pop" hidden>
+        <div class="finish-title" data-en="Finishing" data-zh="饰面">Finishing</div>
+        <div class="finish-grid">
+          <button class="finish-opt" data-finish-opt="system" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Auto" data-zh="自动">Auto</span></button>
+          <button class="finish-opt" data-finish-opt="light" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Ivory" data-zh="象牙">Ivory</span></button>
+          <button class="finish-opt" data-finish-opt="dark" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Noir" data-zh="黑漆">Noir</span></button>
+          <button class="finish-opt" data-finish-opt="scheduled" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-en="Timed" data-zh="定时">Timed</span></button>
+        </div>
+        <label class="finish-tz-title" for="finish-tz" data-en="Timezone · 07–19 is day" data-zh="时区 · 07–19 为白昼">Timezone · 07–19 is day</label>
+        <select class="tz-select" id="finish-tz" aria-label="Timezone" data-en-aria="Timezone" data-zh-aria="时区"></select>
+        <p class="finish-note" data-en="Auto follows the system. Your choice lasts for this visit." data-zh="自动跟随系统；手动选择在本次访问内有效。">Auto follows the system. Your choice lasts for this visit.</p>
+      </div>
+    </div>
+    <a class="ctl icon" href="https://github.com/moonbitstack/moononnx" aria-label="Source on GitHub" data-en-aria="Source on GitHub" data-zh-aria="在 GitHub 查看源码" title="Source on GitHub" data-en-title="Source on GitHub" data-zh-title="在 GitHub 查看源码">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="book" id="main">
+  <span class="regmark tl" aria-hidden="true"></span><span class="regmark tr" aria-hidden="true"></span>
+  <span class="regmark bl" aria-hidden="true"></span><span class="regmark br" aria-hidden="true"></span>
+
+  <section class="api-head">
+    <div>
+      <div class="overline" data-en="Specification · API reference" data-zh="规格 · API 参考">Specification · API reference</div>
+      <h1 data-en="Every wheel, <em>named.</em>" data-zh="每一枚齿轮，<em>皆有名姓。</em>">Every wheel, <em>named.</em></h1>
+      <p class="lede" data-en="The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item." data-zh="五个功能包的全部公开接口，由各自的 pkg.generated.mbti 与源码中的文档注释自动生成。签名逐字照抄，每个公开项一条。">The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item.</p>
+      <div class="guide-meta"><span><b>{{PACKAGE_COUNT}}</b> <span data-en="packages" data-zh="个功能包">packages</span></span><span><b>{{ITEM_COUNT}}</b> <span data-en="public items" data-zh="个公开项">public items</span></span><span><b>MoonBit</b></span></div>
+    </div>
+    <aside class="guide-aside">
+      <b data-en="Reading this sheet" data-zh="如何读这份规格">Reading this sheet</b>
+      <span data-en="Items keep the order of the interface file, grouped by kind inside each package. A method's anchor is the type name joined to the method name, so &lt;code&gt;#proto-datatype-code&lt;/code&gt; jumps straight to it." data-zh="条目保持接口文件中的顺序，在每个包内按类别分组。方法的锚点由类型名与方法名拼成，因此 &lt;code&gt;#proto-datatype-code&lt;/code&gt; 可直接跳转到对应方法。">Items keep the order of the interface file, grouped by kind inside each package. A method's anchor is the type name joined to the method name, so <code>#proto-datatype-code</code> jumps straight to it.</span>
+    </aside>
+  </section>
+
+  <div class="api-layout">
+    <nav class="api-nav" aria-label="Packages" data-en-aria="Packages" data-zh-aria="功能包">
+      <div class="nav-title" data-en="Packages" data-zh="功能包">Packages</div>
+      {{PACKAGES_NAV}}
+    </nav>
+    <div class="api-body">
+      {{BODY}}
+    </div>
+  </div>
+  <div class="api-footnote">
+    <span data-en="Generated by scripts/gen_api.py from src/**/pkg.generated.mbti and source documentation comments. Do not edit by hand; rerun the script." data-zh="由 scripts/gen_api.py 根据 src/**/pkg.generated.mbti 与源码文档注释生成，请勿手改，重新运行脚本即可。">Generated by scripts/gen_api.py from src/**/pkg.generated.mbti and source documentation comments. Do not edit by hand; rerun the script.</span>
+  </div>
+
+  <footer class="site-foot">
+    <span>moonbitstack/moononnx · Apache-2.0</span>
+    <span data-en="Specification · five packages" data-zh="规格 · 五个功能包">Specification · five packages</span>
+    <a href="https://github.com/moonbitstack/moononnx" data-en="Source on GitHub ↗" data-zh="在 GitHub 查看源码 ↗">Source on GitHub ↗</a>
+  </footer>
+</main>
+</body>
+</html>
