@@ -1,22 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="moononnx standard gauge">
-  <defs>
-    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b272b"/>
-      <stop offset="1" stop-color="#0b1113"/>
-    </linearGradient>
-    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0d29a"/>
-      <stop offset=".5" stop-color="#c08a45"/>
-      <stop offset="1" stop-color="#7d5426"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#plate)" stroke="#7d6236" stroke-width="2"/>
-  <!-- switched rails: straight main line and the diverging route -->
-  <path d="M11 43 H29 C36.5 43 37.5 18 45 18 H54" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M11 51 H31 C39 51 41 26 47 26 H54" fill="none" stroke="#a67a3f" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
-  <!-- sleepers -->
-  <path d="M18 39.5 V55 M25 40.5 V54" stroke="#e7d9bb" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
-  <!-- home signal lens and lever pivot -->
-  <circle cx="50" cy="14.5" r="4.8" fill="#a62538" stroke="#f0d29a" stroke-width="1.2"/>
-  <circle cx="48.4" cy="43.5" r="3.1" fill="none" stroke="#f0d29a" stroke-width="1.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="moononnx">
+  <defs><linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25343a"/><stop offset="1" stop-color="#0b1114"/></linearGradient><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08a52"/><stop offset="1" stop-color="#6e5229"/></linearGradient><linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf3e1"/><stop offset="1" stop-color="#d6c4a0"/></linearGradient><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dca8"/><stop offset=".5" stop-color="#c58f48"/><stop offset="1" stop-color="#7d5426"/></linearGradient><linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dc4d60"/><stop offset="1" stop-color="#8b1d2d"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#plate)" stroke="url(#rim)" stroke-width="1.8"/>
+  <path fill="url(#ivory)" fill-rule="evenodd" d="M11.3 7 H52.7 A4.3 4.3 0 0 1 57 11.3 V52.7 A4.3 4.3 0 0 1 52.7 57 H11.3 A4.3 4.3 0 0 1 7 52.7 V11.3 A4.3 4.3 0 0 1 11.3 7 Z M13.1 10.57 H50.9 A2.5 2.5 0 0 1 53.43 13.1 V50.9 A2.5 2.5 0 0 1 50.9 53.43 H13.1 A2.5 2.5 0 0 1 10.57 50.9 V13.1 A2.5 2.5 0 0 1 13.1 10.57 Z"/>
+  <g fill="none" stroke="#f2e6cc" stroke-width="3.08" stroke-linecap="round" stroke-linejoin="round"><path d="M24.13 19.28 L32 15.6 L39.87 19.28"/><path d="M21.55 25.35 L32 30.66 L42.45 25.35 M32 30.66 V41.98"/><circle cx="18.61" cy="23.85" r="3.34"/><circle cx="45.39" cy="23.85" r="3.34"/><circle cx="32" cy="45.28" r="3.34"/><path d="M17.3 31.33 V39.81 L25.19 45"/><path d="M46.7 31.33 V39.81 L38.81 45"/></g>
 </svg>

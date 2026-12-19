@@ -432,8 +432,7 @@ html[data-theme="dark"] .dial-face { box-shadow: inset 0 0 0 2px color-mix(in sr
   font: 500 8px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
   color: var(--mute); border: 1px solid var(--hair); padding: 6px 9px; border-radius: 99px;
 }
-.cp-label i { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--silicon-2), var(--silicon)); display: block; }
-.cp-label i.gguf { border-radius: 1px; background: linear-gradient(90deg, #e5b23f 0 33%, #4ec3ae 33% 66%, #f07a9c 66%); }
+.cp-label img { width: 14px; height: 14px; display: block; flex: none; }
 .cp-label:hover { color: var(--gold); border-color: var(--gold); }
 .readout {
   margin-top: 12px; padding: 8px 12px; border: 1px solid var(--hair);
@@ -498,7 +497,7 @@ html[data-theme="dark"] .dial-face { box-shadow: inset 0 0 0 2px color-mix(in sr
 }
 .instrument small { font: 500 8px/1.4 var(--font-mono); letter-spacing: .15em; text-transform: uppercase; color: var(--mute); }
 .inst-glyph { width: 46px; height: 46px; margin-bottom: 4px; }
-.inst-glyph svg { display: block; width: 46px; height: 46px; }
+.inst-glyph img, .inst-glyph svg { display: block; width: 46px; height: 46px; object-fit: contain; }
 .instrument h3 { font: 500 29px/1 var(--font-display); letter-spacing: .01em; }
 .instrument h3 a { color: var(--ink); text-decoration: none; }
 .instrument h3 a:hover { color: var(--gold); }
@@ -1148,9 +1147,7 @@ html[data-theme="dark"] .home {
   background: color-mix(in srgb, var(--paper) 62%, transparent);
 }
 .cp-label:hover { color: var(--brass); border-color: var(--brass); }
-.cp-label i { width: 8px; height: 8px; border-radius: 50%; display: block; flex: none; }
-.cp-label i.wafer { background: conic-gradient(from 40deg, var(--silicon), #7fd3dd, var(--silicon)); }
-.cp-label i.gguf { border-radius: 1px; background: linear-gradient(90deg, #e5b23f 0 33%, #4ec3ae 33% 66%, #f07a9c 66%); }
+.cp-label .cp-logo { width: 14px; height: 14px; display: block; flex: none; }
 .cp-hint { margin-left: auto; font: 500 7.2px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
 
 /* home parts: gauge / interlock / transfer / return */

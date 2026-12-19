@@ -6,7 +6,7 @@
 <title>moononnx — the standard gauge</title>
 <meta name="description" content="The open ONNX ModelProto standard in MoonBit: protobuf wire gauge, opset and tensor-shape interlocking, and lossless switching to and from moonggml. One gauge in, every runtime out.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='3' y='3' width='58' height='58' rx='12' fill='%230d1416' stroke='%237d6236' stroke-width='2'/><path d='M11 42H29C36 42 37 17 45 17H54' fill='none' stroke='%23d5ad6e' stroke-width='4' stroke-linecap='round'/><path d='M11 51H31C39 51 41 26 47 26H54' fill='none' stroke='%239b6b2f' stroke-width='2.6' stroke-linecap='round'/><path d='M18 39V55M25 40V54' stroke='%23e7d9bb' stroke-width='2' opacity='.6' stroke-linecap='round'/><circle cx='50' cy='14' r='5' fill='%23a62538' stroke='%23f0d29a' stroke-width='1.2'/></svg>" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='plate' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2325343a'/><stop offset='1' stop-color='%230b1114'/></linearGradient><linearGradient id='rim' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23b08a52'/><stop offset='1' stop-color='%236e5229'/></linearGradient><linearGradient id='ivory' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fbf3e1'/><stop offset='1' stop-color='%23d6c4a0'/></linearGradient><linearGradient id='brass' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f6dca8'/><stop offset='.5' stop-color='%23c58f48'/><stop offset='1' stop-color='%237d5426'/></linearGradient><linearGradient id='ruby' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23dc4d60'/><stop offset='1' stop-color='%238b1d2d'/></linearGradient></defs><rect x='2' y='2' width='60' height='60' rx='12' fill='url(%23plate)' stroke='url(%23rim)' stroke-width='1.8'/><path fill='url(%23ivory)' fill-rule='evenodd' d='M11.3 7 H52.7 A4.3 4.3 0 0 1 57 11.3 V52.7 A4.3 4.3 0 0 1 52.7 57 H11.3 A4.3 4.3 0 0 1 7 52.7 V11.3 A4.3 4.3 0 0 1 11.3 7 Z M13.1 10.57 H50.9 A2.5 2.5 0 0 1 53.43 13.1 V50.9 A2.5 2.5 0 0 1 50.9 53.43 H13.1 A2.5 2.5 0 0 1 10.57 50.9 V13.1 A2.5 2.5 0 0 1 13.1 10.57 Z'/><g fill='none' stroke='%23f2e6cc' stroke-width='3.08' stroke-linecap='round' stroke-linejoin='round'><path d='M24.13 19.28 L32 15.6 L39.87 19.28'/><path d='M21.55 25.35 L32 30.66 L42.45 25.35 M32 30.66 V41.98'/><circle cx='18.61' cy='23.85' r='3.34'/><circle cx='45.39' cy='23.85' r='3.34'/><circle cx='32' cy='45.28' r='3.34'/><path d='M17.3 31.33 V39.81 L25.19 45'/><path d='M46.7 31.33 V39.81 L38.81 45'/></g></svg>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -217,8 +217,8 @@
       </div>
 
       <div class="cp-row">
-        <a class="cp-label" href="https://moonbitstack.github.io/moonggml/" data-en-title="Destination depot: moonggml" data-zh-title="目的地：moonggml"><i class="wafer" aria-hidden="true"></i><span data-en="Destination · moonggml" data-zh="目的地 · moonggml">Destination · moonggml</span></a>
-        <a class="cp-label" href="https://moonbitstack.github.io/moongguf/" data-en-title="Sibling sheet: moongguf stores GGUF files" data-zh-title="同门图纸：moongguf 存取 GGUF 文件"><i class="gguf" aria-hidden="true"></i><span data-en="Sibling sheet · moongguf" data-zh="同门图纸 · moongguf">Sibling sheet · moongguf</span></a>
+        <a class="cp-label" href="https://moonbitstack.github.io/moonggml/" data-en-title="Destination depot: moonggml" data-zh-title="目的地：moonggml"><img class="cp-logo" src="assets/moonggml-logo.svg" width="14" height="14" alt=""><span data-en="Destination · moonggml" data-zh="目的地 · moonggml">Destination · moonggml</span></a>
+        <a class="cp-label" href="https://moonbitstack.github.io/moongguf/" data-en-title="Sibling sheet: moongguf stores GGUF files" data-zh-title="同门图纸：moongguf 存取 GGUF 文件"><img class="cp-logo" src="assets/moongguf-logo.svg" width="14" height="14" alt=""><span data-en="Sibling sheet · moongguf" data-zh="同门图纸 · moongguf">Sibling sheet · moongguf</span></a>
         <span class="cp-hint" data-en="ONNX is the gauge · moononnx is one implementation" data-zh="ONNX 是轨距 · moononnx 是其中一种实现">ONNX is the gauge · moononnx is one implementation</span>
       </div>
     </div>
@@ -312,13 +312,7 @@
     <div class="cabinet">
       <article class="instrument self">
         <div class="inst-glyph" aria-hidden="true">
-          <svg viewBox="0 0 46 46" fill="none">
-            <rect x="4" y="4" width="38" height="38" rx="3" stroke="var(--gold)" stroke-width="1.8"/>
-            <path d="M9 31 H19 C23 31 23 13 27 13 H35" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M9 36 H20 C25 36 25 18 28 18 H35" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-            <path d="M15 29 V34 M20 30 V34" stroke="var(--ink)" stroke-width="1" opacity=".45"/>
-            <circle cx="31.5" cy="11.5" r="3" fill="var(--ruby)"/>
-          </svg>
+          <img src="assets/logo.svg" width="46" height="46" alt="">
         </div>
         <small data-en="This gauge · ONNX" data-zh="本页 · ONNX">This gauge · ONNX</small>
         <h3><a href="./">moononnx</a></h3>
@@ -327,15 +321,7 @@
       </article>
       <article class="instrument wafer">
         <div class="inst-glyph" aria-hidden="true">
-          <svg viewBox="0 0 46 46" fill="none">
-            <circle cx="23" cy="23" r="19" stroke="var(--steel)" stroke-width="1.8"/>
-            <g fill="color-mix(in srgb, var(--silicon) 26%, transparent)" stroke="color-mix(in srgb, var(--steel) 55%, transparent)" stroke-width=".8">
-              <rect x="9" y="11" width="8" height="8"/><rect x="19" y="11" width="8" height="8"/><rect x="29" y="11" width="8" height="8"/>
-              <rect x="9" y="21" width="8" height="8"/><rect x="29" y="21" width="8" height="8"/>
-              <rect x="9" y="31" width="8" height="6"/><rect x="19" y="31" width="8" height="6"/><rect x="29" y="31" width="8" height="6"/>
-            </g>
-            <rect x="19" y="21" width="8" height="8" fill="var(--gold)" fill-opacity=".82"/>
-          </svg>
+          <img src="assets/moonggml-logo.svg" width="46" height="46" alt="">
         </div>
         <small data-en="Destination depot · silicon" data-zh="目的地 · 硅晶圆">Destination depot · silicon</small>
         <h3><a href="https://moonbitstack.github.io/moonggml/" data-en-title="Open the moonggml wafer" data-zh-title="打开 moonggml 晶圆">moonggml ↗</a></h3>
@@ -344,13 +330,7 @@
       </article>
       <article class="instrument paper">
         <div class="inst-glyph" aria-hidden="true">
-          <svg viewBox="0 0 46 46" fill="none">
-            <rect x="6" y="6" width="34" height="34" rx="3" stroke="var(--gold)" stroke-width="1.6"/>
-            <rect x="11" y="12" width="5" height="22" fill="var(--gold)" fill-opacity=".7"/>
-            <rect x="18" y="12" width="14" height="22" fill="var(--ok)" fill-opacity=".55"/>
-            <rect x="34" y="12" width="4" height="22" fill="var(--silicon)" fill-opacity=".7"/>
-            <path d="M11 27h24" stroke="var(--ruby)" stroke-width="2"/>
-          </svg>
+          <img src="assets/moongguf-logo.svg" width="46" height="46" alt="">
         </div>
         <small data-en="Sibling sheet · GGUF" data-zh="同门图纸 · GGUF">Sibling sheet · GGUF</small>
         <h3><a href="https://moonbitstack.github.io/moongguf/" data-en-title="Open the moongguf specimen sheet" data-zh-title="打开 moongguf 标本图纸">moongguf ↗</a></h3>

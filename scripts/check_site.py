@@ -19,6 +19,9 @@ REQUIRED = [
     "docs/api.html",
     "docs/calibre.html",
     "docs/assets/logo.svg",
+    "docs/assets/logo-egg.svg",
+    "docs/assets/moonggml-logo.svg",
+    "docs/assets/moongguf-logo.svg",
     "docs/assets/site.css",
     "docs/assets/site.js",
     "docs/assets/home.js",
@@ -160,9 +163,13 @@ def check_page(page, errors):
             ('id="probe-read"', "live probe read pane"),
             ('id="probe-wind"', "live probe wound pane"),
             ("data-home-sample=", "specimen tabs"),
+            ("assets/moonggml-logo.svg", "moonggml official logo"),
+            ("assets/moongguf-logo.svg", "moongguf official logo"),
         ):
             if needle not in text:
                 errors.append(f"{page}: missing {label}")
+        if '<i class="wafer"' in text or '<i class="gguf"' in text:
+            errors.append(f"{page}: companion links must use the companions' own logos, not drawn chips")
         for url in ("https://moonbitstack.github.io/moonggml/", "https://moonbitstack.github.io/moongguf/"):
             if url not in text:
                 errors.append(f"{page}: missing companion link {url}")

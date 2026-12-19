@@ -10,6 +10,20 @@
     },
   };
 
+  /* ————— easter egg: 15% of visits wear the faceted-die mark instead ————— */
+  const EGG_KEY = "moononnx:egg";
+  let egg = store.get(EGG_KEY);
+  if (egg == null) {
+    egg = Math.random() < 0.15 ? "1" : "0";
+    store.set(EGG_KEY, egg);
+  }
+  if (egg === "1") {
+    document.querySelectorAll(".brand img, .foot-id img").forEach((img) => {
+      const src = img.getAttribute("src") || "";
+      if (src.endsWith("assets/logo.svg")) img.setAttribute("src", src.replace(/logo\.svg$/, "logo-egg.svg"));
+    });
+  }
+
   /* ————— language: static English first, first visit follows the browser ————— */
   const LANG_KEY = "moononnx:lang";
   const browserLang = () => {
