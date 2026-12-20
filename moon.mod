@@ -1,6 +1,6 @@
 name = "moonbitstack/moononnx"
 
-version = "0.1.2"
+version = "0.1.3"
 
 readme = "README.md"
 
@@ -25,6 +25,6 @@ source = "src"
 
 import {
   "moonbitstack/moonproto@0.2.3",
-  "moonbitstack/moonggml@0.1.2",
-  "moonbitstack/moonvar@0.3.4",
+  "moonbitstack/moonggml@0.1.3",
+  "moonbitstack/moonvar@0.3.5",
 }
