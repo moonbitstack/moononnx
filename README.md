@@ -144,6 +144,10 @@ steel, brass and ruby signal lamps on the
 paper and ink on the specimen sheet. The home page works one interlocking signal box:
 pull a lever, and the route either clears or locks with the library's own verdict.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `moon test` conformance suite.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
