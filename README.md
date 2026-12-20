@@ -146,7 +146,7 @@ pull a lever, and the route either clears or locks with the library's own verdic
 
 ## Conformance
 
-CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `moon test` conformance suite.
+Automated verification runs across `ubuntu-26.04`, `macos-26`, and `windows-2025` for all four targets, alongside a parallel `conformance` workflow covering `moon prove src/laws` formal invariants and ONNX round-trip checks.
 
 ## Licence
 
