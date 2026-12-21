@@ -1,6 +1,6 @@
 name = "moonbitstack/moononnx"
 
-version = "0.1.3"
+version = "0.1.4"
 
 readme = "README.md"
 
@@ -24,7 +24,7 @@ description = "Bidirectional ONNX ModelProto codec, Opset and shape verifier, an
 source = "src"
 
 import {
-  "moonbitstack/moonproto@0.2.3",
-  "moonbitstack/moonggml@0.1.3",
+  "moonbitstack/moonproto@0.2.4",
+  "moonbitstack/moonggml@0.1.4",
   "moonbitstack/moonvar@0.3.5",
 }
