@@ -26,4 +26,7 @@ pub using @proto {
 pub using @verify {type ShapeInfo, type VerifyReport}
 
 ///|
+pub using @pass {simplify}
+
+///|
 pub using @lower {trait OpLowerer, type LoweredGraph}

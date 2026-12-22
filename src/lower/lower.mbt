@@ -403,7 +403,208 @@ pub fn to_ggml(
         ctx.get_rows(srcs[0], srcs[1]) catch {
           e => raise ggml_err(e)
         }
-      "Identity" => ctx.cpy(srcs[0]) catch { e => raise ggml_err(e) }
+      "Identity" | "Dropout" =>
+        ctx.cpy(srcs[0]) catch {
+          e => raise ggml_err(e)
+        }
+      "Clamp" => {
+        let lo = match node.attr("min") {
+          Some(at) => at.f
+          None => -3.4028234e38F
+        }
+        let hi = match node.attr("max") {
+          Some(at) => at.f
+          None => 3.4028234e38F
+        }
+        ctx.clamp(srcs[0], lo~, hi~) catch {
+          e => raise ggml_err(e)
+        }
+      }
+      "Where" =>
+        ctx.where_(srcs[0], srcs[1], srcs[2]) catch {
+          e => raise ggml_err(e)
+        }
+      "GroupNormalization" => {
+        let groups = match node.attr("num_groups") {
+          Some(at) => at.i.to_int()
+          None => 1
+        }
+        let eps = match node.attr("epsilon") {
+          Some(at) => at.f
+          None => 1.0e-5F
+        }
+        ctx.group_norm(srcs[0], groups~, eps~) catch {
+          e => raise ggml_err(e)
+        }
+      }
+      "Conv" => {
+        let stride = match node.attr("strides") {
+          Some(at) => if at.ints.is_empty() { 1 } else { at.ints[0].to_int() }
+          None => 1
+        }
+        let pad = match node.attr("pads") {
+          Some(at) => if at.ints.is_empty() { 0 } else { at.ints[0].to_int() }
+          None => 0
+        }
+        let dilation = match node.attr("dilations") {
+          Some(at) => if at.ints.is_empty() { 1 } else { at.ints[0].to_int() }
+          None => 1
+        }
+        let groups = match node.attr("group") {
+          Some(at) => at.i.to_int()
+          None => 1
+        }
+        let mut y = ctx.conv_2d(
+          srcs[0],
+          srcs[1],
+          stride~,
+          pad~,
+          dilation~,
+          groups~,
+        ) catch {
+          e => raise ggml_err(e)
+        }
+        if srcs.length() >= 3 {
+          let b = broadcast_bias_for(ctx, srcs[2], y.ne())
+          y = ctx.add(y, b) catch { e => raise ggml_err(e) }
+        }
+        y
+      }
+      "MaxPool" | "AveragePool" => {
+        let kernel = match node.attr("kernel_shape") {
+          Some(at) => if at.ints.is_empty() { 2 } else { at.ints[0].to_int() }
+          None => 2
+        }
+        let stride = match node.attr("strides") {
+          Some(at) =>
+            if at.ints.is_empty() {
+              kernel
+            } else {
+              at.ints[0].to_int()
+            }
+          None => kernel
+        }
+        let pad = match node.attr("pads") {
+          Some(at) => if at.ints.is_empty() { 0 } else { at.ints[0].to_int() }
+          None => 0
+        }
+        ctx.pool_2d(
+          srcs[0],
+          kernel~,
+          stride~,
+          pad~,
+          is_max=node.op_type == "MaxPool",
+        ) catch {
+          e => raise ggml_err(e)
+        }
+      }
+      "GlobalAveragePool" => {
+        let k = srcs[0].dim(0)
+        ctx.pool_2d(srcs[0], kernel=k, stride=1, pad=0, is_max=false) catch {
+          e => raise ggml_err(e)
+        }
+      }
+      "QuantizeLinear" | "DequantizeLinear" => {
+        // Affine scale/zero-point pass-through for F32 graphs.
+        let x = srcs[0]
+        let s = if srcs.length() >= 2 {
+          broadcast_bias_for(ctx, srcs[1], x.ne())
+        } else {
+          x
+        }
+        if node.op_type == "QuantizeLinear" && srcs.length() >= 2 {
+          let y = ctx.div(x, s) catch { e => raise ggml_err(e) }
+          if srcs.length() >= 3 {
+            let zp = broadcast_bias_for(ctx, srcs[2], y.ne())
+            ctx.add(y, zp) catch {
+              e => raise ggml_err(e)
+            }
+          } else {
+            y
+          }
+        } else if srcs.length() >= 2 {
+          let shifted = if srcs.length() >= 3 {
+            let zp = broadcast_bias_for(ctx, srcs[2], x.ne())
+            ctx.sub(x, zp) catch {
+              e => raise ggml_err(e)
+            }
+          } else {
+            x
+          }
+          ctx.mul(shifted, s) catch {
+            e => raise ggml_err(e)
+          }
+        } else {
+          ctx.cpy(x) catch {
+            e => raise ggml_err(e)
+          }
+        }
+      }
+      "Scaler" => {
+        let x = srcs[0]
+        let mut y = x
+        match node.attr("offset") {
+          Some(at) =>
+            if !at.floats.is_empty() {
+              let off_t = @tensor.Tensor::from_f32(
+                ne=[at.floats.length()],
+                data=at.floats.copy(),
+              ) catch {
+                e => raise ggml_err(e)
+              }
+              let off_in = ctx.input(off_t) catch { e => raise ggml_err(e) }
+              let ob = broadcast_bias_for(ctx, off_in, y.ne())
+              y = ctx.sub(y, ob) catch { e => raise ggml_err(e) }
+            }
+          None => ()
+        }
+        match node.attr("scale") {
+          Some(at) =>
+            if !at.floats.is_empty() {
+              let sc_t = @tensor.Tensor::from_f32(
+                ne=[at.floats.length()],
+                data=at.floats.copy(),
+              ) catch {
+                e => raise ggml_err(e)
+              }
+              let sc_in = ctx.input(sc_t) catch { e => raise ggml_err(e) }
+              let sb = broadcast_bias_for(ctx, sc_in, y.ne())
+              y = ctx.mul(y, sb) catch { e => raise ggml_err(e) }
+            }
+          None => ()
+        }
+        y
+      }
+      "LinearRegressor" => {
+        let x = srcs[0]
+        let coef = match node.attr("coefficients") {
+          Some(at) => at.floats.copy()
+          None => raise @proto.Refused("LinearRegressor missing coefficients")
+        }
+        let k = x.dim(0)
+        let m = coef.length() / k
+        let wt = @tensor.Tensor::from_f32(ne=[k, m], data=coef) catch {
+          e => raise ggml_err(e)
+        }
+        let wi = ctx.input(wt) catch { e => raise ggml_err(e) }
+        let mut y = ctx.mul_mat(wi, x) catch { e => raise ggml_err(e) }
+        match node.attr("intercepts") {
+          Some(at) =>
+            if !at.floats.is_empty() {
+              let bt = @tensor.Tensor::from_f32(
+                ne=[at.floats.length()],
+                data=at.floats.copy(),
+              ) catch {
+                e => raise ggml_err(e)
+              }
+              let bi = ctx.input(bt) catch { e => raise ggml_err(e) }
+              let bb = broadcast_bias_for(ctx, bi, y.ne())
+              y = ctx.add(y, bb) catch { e => raise ggml_err(e) }
+            }
+          None => ()
+        }
+        y
+      }
       _ =>
         raise @proto.Refused(
           "unsupported ONNX op \"\{node.op_type}\" (register an OpLowerer)",
@@ -598,6 +799,54 @@ pub fn from_ggml(
             input=src_names,
             output=[out_name],
             attribute=[@proto.AttributeProto::int("axis", 0L)],
+          ),
+        )
+      @graph.Clamp(lo, hi) =>
+        nodes.push(
+          @proto.NodeProto::new(
+            op_type="Clamp",
+            input=src_names,
+            output=[out_name],
+            attribute=[
+              @proto.AttributeProto::float("min", lo),
+              @proto.AttributeProto::float("max", hi),
+            ],
+          ),
+        )
+      @graph.Where =>
+        nodes.push(
+          @proto.NodeProto::new(op_type="Where", input=src_names, output=[
+            out_name,
+          ]),
+        )
+      @graph.GroupNorm(groups, eps) =>
+        nodes.push(
+          @proto.NodeProto::new(
+            op_type="GroupNormalization",
+            input=src_names,
+            output=[out_name],
+            attribute=[
+              @proto.AttributeProto::int("num_groups", groups.to_int64()),
+              @proto.AttributeProto::float("epsilon", eps),
+            ],
+          ),
+        )
+      @graph.RmsNorm(eps) =>
+        nodes.push(
+          @proto.NodeProto::new(
+            op_type="RmsNormalization",
+            input=src_names,
+            output=[out_name],
+            attribute=[@proto.AttributeProto::float("epsilon", eps)],
+          ),
+        )
+      @graph.Norm(eps) =>
+        nodes.push(
+          @proto.NodeProto::new(
+            op_type="LayerNormalization",
+            input=src_names,
+            output=[out_name],
+            attribute=[@proto.AttributeProto::float("epsilon", eps)],
           ),
         )
       other =>

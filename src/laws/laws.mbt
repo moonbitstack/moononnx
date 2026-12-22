@@ -53,3 +53,60 @@ pub fn tensor_byte_len_exact(
 } {
   n_elems * elem_bytes
 }
+
+///|
+/// Dilated convolution/pooling output dimension is strictly positive whenever
+/// the padded input covers at least one effective kernel span.
+pub fn conv_output_dim_positive(
+  in_dim : Int32,
+  pad_sum : Int32,
+  eff_kernel : Int32,
+  stride : Int32,
+) -> Int32 where {
+  proof_require: in_dim >= 1 &&
+  in_dim <= 65536 &&
+  pad_sum >= 0 &&
+  pad_sum <= 1024 &&
+  eff_kernel >= 1 &&
+  eff_kernel <= in_dim + pad_sum &&
+  stride >= 1 &&
+  stride <= 64,
+  proof_ensure: res => {
+    res >= 1 && res == (in_dim + pad_sum - eff_kernel) / stride + 1
+  },
+} {
+  (in_dim + pad_sum - eff_kernel) / stride + 1
+}
+
+///|
+/// A `Reshape(-1)` inferred dimension multiplies back to the exact element count
+/// when `total` is divisible by `known_prod`.
+pub fn reshape_neg1_divisible(
+  total : Int32,
+  known_prod : Int32,
+) -> Int32 where {
+  proof_require: total >= 1 &&
+  total <= 1048576 &&
+  known_prod >= 1 &&
+  known_prod <= total &&
+  total % known_prod == 0,
+  proof_ensure: res => res >= 1 && res * known_prod == total,
+} {
+  total / known_prod
+}
+
+///|
+/// External tensor slice `[offset, offset + length)` never overflows 64-bit
+/// signed integers or exceeds `file_length`.
+pub fn external_data_range_safe(
+  offset : Int64,
+  length : Int64,
+  file_length : Int64,
+) -> Bool where {
+  proof_require: offset >= 0L && length >= 0L && file_length >= 0L,
+  proof_ensure: res => {
+    res == (offset <= file_length && length <= file_length - offset)
+  },
+} {
+  offset <= file_length && length <= file_length - offset
+}

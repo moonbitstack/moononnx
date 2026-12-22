@@ -3,12 +3,19 @@ package "moonbitstack/moononnx/proto"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonvar/slice",
 }
 
 // Values
 pub fn decode_model(BytesView, max_depth? : Int32) -> ModelProto raise Refused
 
 pub fn encode_model(ModelProto) -> Bytes
+
+pub fn read_external_bytes(ExternalData, &ExternalResolver) -> Bytes raise Refused
+
+pub fn validate_external_location(String) -> Unit raise Refused
+
+pub fn validate_external_range(Int64, Int64, Int64) -> Unit raise Refused
 
 // Errors
 #derive(@debug.Debug)
@@ -98,6 +105,13 @@ pub impl Show for DataType
 pub(all) enum Dim {
   Value(Int64)
   Param(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExternalData {
+  location : String
+  offset : Int64
+  length : Int64
 }
 
 #derive(Eq, @debug.Debug)
@@ -199,3 +213,6 @@ pub fn ValueInfoProto::tensor(String, DataType, Array[Int64]) -> Self
 // Type aliases
 
 // Traits
+pub(open) trait ExternalResolver {
+  fn open(Self, String) -> &@slice.ByteSource raise Refused
+}

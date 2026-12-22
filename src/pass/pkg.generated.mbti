@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moononnx/pass"
+
+import {
+  "moonbitstack/moononnx/proto",
+}
+
+// Values
+pub fn simplify(@proto.ModelProto) -> @proto.ModelProto
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

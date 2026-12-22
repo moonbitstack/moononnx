@@ -4,5 +4,6 @@
 import {
   "moonbitstack/moononnx/proto",
   "moonbitstack/moononnx/verify",
+  "moonbitstack/moononnx/pass",
   "moonbitstack/moononnx/lower",
 }

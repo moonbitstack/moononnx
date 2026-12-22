@@ -180,11 +180,148 @@ fn infer_node_shapes(
         raise @proto.Refused("Reshape requires 2 inputs")
       }
       let a = in_shapes[0]
-      let dims = match initializers.get(node.input[1]) {
+      let raw = match initializers.get(node.input[1]) {
         Some(t) => t.to_i64_array()
         None => []
       }
+      let dims : Array[Int64] = []
+      let mut total_in = 1L
+      let mut known_in = true
+      for d in a.dims {
+        if d <= 0L {
+          known_in = false
+        } else {
+          total_in = total_in * d
+        }
+      }
+      let mut neg_idx = -1
+      let mut known_out = 1L
+      for i, rd in raw {
+        if rd == 0L {
+          let copied = if i < a.dims.length() { a.dims[i] } else { -1L }
+          dims.push(copied)
+          if copied > 0L {
+            known_out = known_out * copied
+          } else {
+            known_in = false
+          }
+        } else if rd == -1L {
+          neg_idx = i
+          dims.push(-1L)
+        } else {
+          dims.push(rd)
+          known_out = known_out * rd
+        }
+      }
+      if neg_idx >= 0 && known_in && known_out > 0L {
+        dims[neg_idx] = total_in / known_out
+      }
       [{ dtype: a.dtype, dims, }]
+    }
+    "Clamp"
+    | "Where"
+    | "Dropout"
+    | "BatchNormalization"
+    | "GroupNormalization"
+    | "QuantizeLinear"
+    | "DequantizeLinear"
+    | "Scaler" => {
+      if in_shapes.is_empty() {
+        raise @proto.Refused("\{node.op_type} requires at least 1 input")
+      }
+      let target = if node.op_type == "Where" && in_shapes.length() >= 2 {
+        in_shapes[1]
+      } else {
+        in_shapes[0]
+      }
+      [{ dtype: target.dtype, dims: target.dims.copy(), }]
+    }
+    "GlobalAveragePool" => {
+      if in_shapes.is_empty() {
+        raise @proto.Refused("GlobalAveragePool requires 1 input")
+      }
+      let a = in_shapes[0]
+      let out_dims = a.dims.copy()
+      for i in 2..<out_dims.length() {
+        out_dims[i] = 1L
+      }
+      [{ dtype: a.dtype, dims: out_dims, }]
+    }
+    "Conv" | "MaxPool" | "AveragePool" => {
+      if in_shapes.is_empty() {
+        raise @proto.Refused("\{node.op_type} requires at least 1 input")
+      }
+      let x = in_shapes[0]
+      let out_dims = x.dims.copy()
+      if node.op_type == "Conv" &&
+        in_shapes.length() >= 2 &&
+        in_shapes[1].dims.length() >= 1 &&
+        out_dims.length() >= 2 {
+        out_dims[1] = in_shapes[1].dims[0]
+      }
+      let strides = match node.attr("strides") {
+        Some(at) => at.ints
+        None => [1L, 1L]
+      }
+      let pads = match node.attr("pads") {
+        Some(at) => at.ints
+        None => [0L, 0L, 0L, 0L]
+      }
+      let ks = match node.attr("kernel_shape") {
+        Some(at) => at.ints
+        None =>
+          if node.op_type == "Conv" &&
+            in_shapes.length() >= 2 &&
+            in_shapes[1].dims.length() >= 4 {
+            [in_shapes[1].dims[2], in_shapes[1].dims[3]]
+          } else {
+            [1L, 1L]
+          }
+      }
+      let spatial = out_dims.length() - 2
+      if spatial >= 1 {
+        for s in 0..<spatial {
+          let in_d = x.dims[2 + s]
+          if in_d > 0L {
+            let st = if s < strides.length() { strides[s] } else { 1L }
+            let k = if s < ks.length() { ks[s] } else { 1L }
+            let p0 = if s < pads.length() { pads[s] } else { 0L }
+            let p1 = if s + spatial < pads.length() {
+              pads[s + spatial]
+            } else {
+              p0
+            }
+            out_dims[2 + s] = (in_d + p0 + p1 - k) / st + 1L
+          }
+        }
+      }
+      [{ dtype: x.dtype, dims: out_dims, }]
+    }
+    "Concat" => {
+      if in_shapes.is_empty() {
+        raise @proto.Refused("Concat requires at least 1 input")
+      }
+      let first = in_shapes[0]
+      let rank = first.dims.length()
+      let ax_raw = match node.attr("axis") {
+        Some(at) => at.i
+        None => 0L
+      }
+      let ax = (if ax_raw < 0L { ax_raw + rank.to_int64() } else { ax_raw }).to_int()
+      let out_dims = first.dims.copy()
+      if ax >= 0 && ax < rank {
+        let mut sum = 0L
+        let mut all_pos = true
+        for s in in_shapes {
+          if ax < s.dims.length() && s.dims[ax] > 0L {
+            sum = sum + s.dims[ax]
+          } else {
+            all_pos = false
+          }
+        }
+        out_dims[ax] = if all_pos { sum } else { -1L }
+      }
+      [{ dtype: first.dtype, dims: out_dims, }]
     }
     "ReduceSum" => {
       if in_shapes.is_empty() {
@@ -357,4 +494,42 @@ pub fn verify_model(
     }
   }
   { opset, shapes, node_count: graph.node.length(), }
+}
+
+///|
+/// Runs `verify_model` and returns a copy of `model` with inferred tensor
+/// shapes/dtypes populated in `graph.value_info`.
+pub fn infer_shapes(
+  model : @proto.ModelProto,
+) -> @proto.ModelProto raise @proto.Refused {
+  let report = verify_model(model)
+  let graph = model.graph.unwrap()
+  let value_info : Array[@proto.ValueInfoProto] = []
+  let seen : Map[String, Bool] = Map([])
+  for vi in graph.value_info {
+    seen[vi.name] = true
+    match report.shapes.get(vi.name) {
+      Some(s) =>
+        value_info.push(@proto.ValueInfoProto::tensor(vi.name, s.dtype, s.dims))
+      None => value_info.push(vi)
+    }
+  }
+  for inp in graph.input {
+    seen[inp.name] = true
+  }
+  for out in graph.output {
+    seen[out.name] = true
+  }
+  for init in graph.initializer {
+    seen[init.name] = true
+  }
+  for entry in report.shapes {
+    let (name, info) = entry
+    if !seen.contains(name) {
+      value_info.push(
+        @proto.ValueInfoProto::tensor(name, info.dtype, info.dims),
+      )
+    }
+  }
+  { ..model, graph: Some({ ..graph, value_info, }), }
 }

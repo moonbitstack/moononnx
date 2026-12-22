@@ -1,0 +1,8 @@
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
+// Graph normalization and simplification passes (`Identity`/`Dropout` removal,
+// `Conv + BatchNorm` fusion, dead-node elimination).
+import {
+  "moonbitstack/moononnx/proto",
+}

@@ -2,9 +2,15 @@
 package "moonbitstack/moononnx/laws"
 
 // Values
+pub fn conv_output_dim_positive(Int32, Int32, Int32, Int32) -> Int32
+
+pub fn external_data_range_safe(Int64, Int64, Int64) -> Bool
+
 pub fn matmul_inner_dim_agree(Int32, Int32) -> Bool
 
 pub fn opset_range_valid(Int32, Int32, Int32) -> Bool
+
+pub fn reshape_neg1_divisible(Int32, Int32) -> Int32
 
 pub fn reverse_axis_involution(Int32, Int32) -> Int32
 

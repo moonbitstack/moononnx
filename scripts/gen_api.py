@@ -35,6 +35,13 @@ PACKAGES = [
         "desc_zh": "对解码后的模型做 opset 范围检查、SSA 顺序检查与静态数据类型/形状推断。",
     },
     {
+        "name": "pass",
+        "dir": "src/pass",
+        "path": "moonbitstack/moononnx/pass",
+        "desc": "Inference graph simplification: Identity/Dropout removal, Conv+BatchNorm fusion, and dead-node elimination.",
+        "desc_zh": "推理图简化遍：移除 Identity/Dropout、融合 Conv+BatchNorm 与死节点消除。",
+    },
+    {
         "name": "lower",
         "dir": "src/lower",
         "path": "moonbitstack/moononnx/lower",

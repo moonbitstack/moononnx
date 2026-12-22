@@ -63,7 +63,7 @@
       <div class="overline" data-en="Specification · API reference" data-zh="规格 · API 参考">Specification · API reference</div>
       <h1 data-en="Every switch, <em>named.</em>" data-zh="每一道道岔，<em>皆有名姓。</em>">Every switch, <em>named.</em></h1>
       <p class="lede" data-en="The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item." data-zh="五个功能包的全部公开接口，由各自的 pkg.generated.mbti 与源码中的文档注释自动生成。签名逐字照抄，每个公开项一条。">The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item.</p>
-      <div class="guide-meta"><span><b>5</b> <span data-en="packages" data-zh="个功能包">packages</span></span><span><b>76</b> <span data-en="public items" data-zh="个公开项">public items</span></span><span><b>MoonBit</b></span></div>
+      <div class="guide-meta"><span><b>6</b> <span data-en="packages" data-zh="个功能包">packages</span></span><span><b>87</b> <span data-en="public items" data-zh="个公开项">public items</span></span><span><b>MoonBit</b></span></div>
     </div>
     <aside class="guide-aside">
       <b data-en="Reading this sheet" data-zh="如何读这份规格">Reading this sheet</b>
@@ -74,16 +74,22 @@
   <div class="api-layout">
     <nav class="api-nav" aria-label="Packages" data-en-aria="Packages" data-zh-aria="功能包">
       <div class="nav-title" data-en="Packages" data-zh="功能包">Packages</div>
-      <a class="pkg" href="#pkg-moononnx">moononnx <span style="color:var(--mute);font-weight:400">· 21</span></a>
-      <a class="pkg" href="#pkg-proto">proto <span style="color:var(--mute);font-weight:400">· 44</span></a>
-      <a class="pkg" href="#pkg-verify">verify <span style="color:var(--mute);font-weight:400">· 3</span></a>
+      <a class="pkg" href="#pkg-moononnx">moononnx <span style="color:var(--mute);font-weight:400">· 22</span></a>
+      <a class="pkg" href="#pkg-proto">proto <span style="color:var(--mute);font-weight:400">· 49</span></a>
+      <a class="pkg" href="#pkg-verify">verify <span style="color:var(--mute);font-weight:400">· 4</span></a>
+      <a class="pkg" href="#pkg-pass">pass <span style="color:var(--mute);font-weight:400">· 1</span></a>
       <a class="pkg" href="#pkg-lower">lower <span style="color:var(--mute);font-weight:400">· 4</span></a>
-      <a class="pkg" href="#pkg-laws">laws <span style="color:var(--mute);font-weight:400">· 4</span></a>
+      <a class="pkg" href="#pkg-laws">laws <span style="color:var(--mute);font-weight:400">· 7</span></a>
     </nav>
     <div class="api-body">
       <section class="api-pkg" id="pkg-moononnx">
 <div class="api-pkg-head"><h2>moononnx</h2><code>moonbitstack/moononnx</code></div>
 <p class="api-pkg-desc" data-en="Facade package re-exporting the public types of proto, verify and lower under one import." data-zh="门面包：一次导入即可使用 proto、verify 与 lower 的公开类型。">Facade package re-exporting the public types of proto, verify and lower under one import.</p>
+<div class="api-group-title">Functions · 1</div>
+<article class="api-item" id="moononnx-simplify">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">simplify</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> simplify(@proto.<span class="tok-n">ModelProto</span>) -&gt; @proto.<span class="tok-n">ModelProto</span></code>
+</article>
 <div class="api-group-title">Re-exports · 21</div>
 <article class="api-item" id="moononnx-attrtype">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">AttrType</span></div>
@@ -194,7 +200,7 @@
 <section class="api-pkg" id="pkg-proto">
 <div class="api-pkg-head"><h2>proto</h2><code>moonbitstack/moononnx/proto</code></div>
 <p class="api-pkg-desc" data-en="ONNX ModelProto, GraphProto, NodeProto, TensorProto and attribute codec over the protobuf wire format." data-zh="基于 protobuf 线格式的 ONNX ModelProto、GraphProto、NodeProto、TensorProto 与属性编解码。">ONNX ModelProto, GraphProto, NodeProto, TensorProto and attribute codec over the protobuf wire format.</p>
-<div class="api-group-title">Functions · 2</div>
+<div class="api-group-title">Functions · 5</div>
 <article class="api-item" id="proto-decode-model">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">decode_model</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> decode_model(<span class="tok-n">BytesView</span>, max_depth? : <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
@@ -205,7 +211,22 @@
 <code class="api-sig"><span class="tok-k">fn</span> encode_model(<span class="tok-n">ModelProto</span>) -&gt; <span class="tok-n">Bytes</span></code>
 <div class="api-doc"><p>Serializes an ONNX <code>ModelProto</code> into standard protobuf wire bytes.</p></div>
 </article>
-<div class="api-group-title">Types · 14</div>
+<article class="api-item" id="proto-read-external-bytes">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">read_external_bytes</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> read_external_bytes(ExternalData, &amp;ExternalResolver) -&gt; <span class="tok-n">Bytes</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Reads an external tensor payload safely through <code>resolver</code>, enforcing path jail and 64-bit bounds checks.</p></div>
+</article>
+<article class="api-item" id="proto-validate-external-location">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">validate_external_location</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> validate_external_location(<span class="tok-n">String</span>) -&gt; Unit <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Validates an external tensor location against path traversal attacks (<code>..</code>, absolute POSIX/Windows paths, drive letters, null bytes).</p></div>
+</article>
+<article class="api-item" id="proto-validate-external-range">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">validate_external_range</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> validate_external_range(<span class="tok-n">Int64</span>, <span class="tok-n">Int64</span>, <span class="tok-n">Int64</span>) -&gt; Unit <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Validates that <code>[offset, offset + length)</code> is non-negative and fits inside <code>file_length</code> without 64-bit overflow.</p></div>
+</article>
+<div class="api-group-title">Types · 15</div>
 <article class="api-item" id="proto-attrtype">
 <div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">AttrType</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">enum</span> <span class="tok-n">AttrType</span> {</code>
@@ -233,6 +254,13 @@
 <span class="api-derive">Derives Eq, @debug.Debug</span>
 <div class="api-doc"><p>A tensor dimension: either a fixed integer <code>Value</code> or a symbolic <code>Param</code> name.</p></div>
 <div class="api-variant"><span>Value(Int64)</span><span>Param(String)</span></div>
+</article>
+<article class="api-item" id="proto-externaldata">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">ExternalData</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> ExternalData {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Reference to an ONNX tensor payload stored in an external file (<code>TensorProto.external_data</code> keys <code>location</code>, <code>offset</code>, <code>length</code>).</p></div>
+<div class="api-fields"><div class="api-field"><b>location : String</b><span></span></div><div class="api-field"><b>offset : Int64</b><span></span></div><div class="api-field"><b>length : Int64</b><span></span></div></div>
 </article>
 <article class="api-item" id="proto-graphproto">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">GraphProto</span></div>
@@ -453,11 +481,23 @@
 <div class="api-doc"><p>A refusal carrying a human-readable reason: malformed wire bytes, an unsupported operator, or a model that fails verification.</p></div>
 <div class="api-variant"><span>Refused(String)</span></div>
 </article>
+<div class="api-group-title">Traits · 1</div>
+<article class="api-item" id="proto-externalresolver">
+<div class="api-item-head"><span class="api-kind">trait</span><span class="api-name">ExternalResolver</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(open) <span class="tok-k">trait</span> ExternalResolver {</code>
+<div class="api-doc"><p>Open seam for lazily resolving external tensor files without hard-coding OS filesystem access.</p></div>
+<div class="api-fields"><div class="api-field"><b><code class="api-sig" style="margin:0;display:inline"><span class="tok-k">fn</span> open(<span class="tok-n">Self</span>, <span class="tok-n">String</span>) -&gt; &amp;@slice.ByteSource <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code></b><span></span></div></div>
+</article>
 </section>
 <section class="api-pkg" id="pkg-verify">
 <div class="api-pkg-head"><h2>verify</h2><code>moonbitstack/moononnx/verify</code></div>
 <p class="api-pkg-desc" data-en="Opset range checks, SSA order and static dtype and shape inference for a decoded model." data-zh="对解码后的模型做 opset 范围检查、SSA 顺序检查与静态数据类型/形状推断。">Opset range checks, SSA order and static dtype and shape inference for a decoded model.</p>
-<div class="api-group-title">Functions · 1</div>
+<div class="api-group-title">Functions · 2</div>
+<article class="api-item" id="verify-infer-shapes">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">infer_shapes</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> infer_shapes(@proto.<span class="tok-n">ModelProto</span>) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Runs <code>verify_model</code> and returns a copy of <code>model</code> with inferred tensor shapes/dtypes populated in <code>graph.value_info</code>.</p></div>
+</article>
 <article class="api-item" id="verify-verify-model">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">verify_model</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> verify_model(@proto.<span class="tok-n">ModelProto</span>, min_opset? : <span class="tok-n">Int64</span>, max_opset? : <span class="tok-n">Int64</span>) -&gt; <span class="tok-n">VerifyReport</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
@@ -476,6 +516,16 @@
 <code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> <span class="tok-n">VerifyReport</span> {</code>
 <div class="api-doc"><p>Result of <code>verify_model</code>: effective ONNX opset, inferred shapes by value name, and node count.</p></div>
 <div class="api-fields"><div class="api-field"><b>opset : Int64</b><span></span></div><div class="api-field"><b>shapes : Map[String, ShapeInfo]</b><span></span></div><div class="api-field"><b>node_count : Int32</b><span></span></div></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-pass">
+<div class="api-pkg-head"><h2>pass</h2><code>moonbitstack/moononnx/pass</code></div>
+<p class="api-pkg-desc" data-en="Inference graph simplification: Identity/Dropout removal, Conv+BatchNorm fusion, and dead-node elimination." data-zh="推理图简化遍：移除 Identity/Dropout、融合 Conv+BatchNorm 与死节点消除。">Inference graph simplification: Identity/Dropout removal, Conv+BatchNorm fusion, and dead-node elimination.</p>
+<div class="api-group-title">Functions · 1</div>
+<article class="api-item" id="pass-simplify">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">simplify</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> simplify(@proto.<span class="tok-n">ModelProto</span>) -&gt; @proto.<span class="tok-n">ModelProto</span></code>
+<div class="api-doc"><p>Eliminates <code>Identity</code>/<code>Dropout</code> nodes, fuses adjacent <code>Conv + BatchNormalization</code> pairs, and prunes dead nodes unreachable from <code>graph.output</code>.</p></div>
 </article>
 </section>
 <section class="api-pkg" id="pkg-lower">
@@ -510,7 +560,17 @@
 <section class="api-pkg" id="pkg-laws">
 <div class="api-pkg-head"><h2>laws</h2><code>moonbitstack/moononnx/laws</code></div>
 <p class="api-pkg-desc" data-en="Formal invariants proved with `moon prove src/laws` and mirrored by tests." data-zh="由 `moon prove src/laws` 形式化证明、并由测试映照的不变量。">Formal invariants proved with `moon prove src/laws` and mirrored by tests.</p>
-<div class="api-group-title">Functions · 4</div>
+<div class="api-group-title">Functions · 7</div>
+<article class="api-item" id="laws-conv-output-dim-positive">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">conv_output_dim_positive</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> conv_output_dim_positive(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Int32</span></code>
+<div class="api-doc"><p>Dilated convolution/pooling output dimension is strictly positive whenever the padded input covers at least one effective kernel span.</p></div>
+</article>
+<article class="api-item" id="laws-external-data-range-safe">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">external_data_range_safe</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> external_data_range_safe(<span class="tok-n">Int64</span>, <span class="tok-n">Int64</span>, <span class="tok-n">Int64</span>) -&gt; <span class="tok-n">Bool</span></code>
+<div class="api-doc"><p>External tensor slice <code>[offset, offset + length)</code> never overflows 64-bit signed integers or exceeds <code>file_length</code>.</p></div>
+</article>
 <article class="api-item" id="laws-matmul-inner-dim-agree">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">matmul_inner_dim_agree</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> matmul_inner_dim_agree(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Bool</span></code>
@@ -520,6 +580,11 @@
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">opset_range_valid</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> opset_range_valid(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Bool</span></code>
 <div class="api-doc"><p>Validates that an ONNX opset version lies within the inclusive <code>[min_op, max_op]</code> range.</p></div>
+</article>
+<article class="api-item" id="laws-reshape-neg1-divisible">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">reshape_neg1_divisible</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> reshape_neg1_divisible(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Int32</span></code>
+<div class="api-doc"><p>A <code>Reshape(-1)</code> inferred dimension multiplies back to the exact element count when <code>total</code> is divisible by <code>known_prod</code>.</p></div>
 </article>
 <article class="api-item" id="laws-reverse-axis-involution">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">reverse_axis_involution</span></div>

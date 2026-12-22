@@ -8,6 +8,7 @@ import {
 }
 
 // Values
+pub fn simplify(@proto.ModelProto) -> @proto.ModelProto
 
 // Errors
 
