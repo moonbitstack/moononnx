@@ -6,6 +6,7 @@
 import {
   "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
+  "moonbitstack/moonglob",
   "moonbitstack/moonproto/wire",
   "moonbitstack/moonvar/fixed",
   "moonbitstack/moonvar/slice",

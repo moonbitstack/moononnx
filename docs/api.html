@@ -63,7 +63,7 @@
       <div class="overline" data-en="Specification · API reference" data-zh="规格 · API 参考">Specification · API reference</div>
       <h1 data-en="Every switch, <em>named.</em>" data-zh="每一道道岔，<em>皆有名姓。</em>">Every switch, <em>named.</em></h1>
       <p class="lede" data-en="The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item." data-zh="五个功能包的全部公开接口，由各自的 pkg.generated.mbti 与源码中的文档注释自动生成。签名逐字照抄，每个公开项一条。">The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item.</p>
-      <div class="guide-meta"><span><b>6</b> <span data-en="packages" data-zh="个功能包">packages</span></span><span><b>87</b> <span data-en="public items" data-zh="个公开项">public items</span></span><span><b>MoonBit</b></span></div>
+      <div class="guide-meta"><span><b>6</b> <span data-en="packages" data-zh="个功能包">packages</span></span><span><b>88</b> <span data-en="public items" data-zh="个公开项">public items</span></span><span><b>MoonBit</b></span></div>
     </div>
     <aside class="guide-aside">
       <b data-en="Reading this sheet" data-zh="如何读这份规格">Reading this sheet</b>
@@ -75,7 +75,7 @@
     <nav class="api-nav" aria-label="Packages" data-en-aria="Packages" data-zh-aria="功能包">
       <div class="nav-title" data-en="Packages" data-zh="功能包">Packages</div>
       <a class="pkg" href="#pkg-moononnx">moononnx <span style="color:var(--mute);font-weight:400">· 22</span></a>
-      <a class="pkg" href="#pkg-proto">proto <span style="color:var(--mute);font-weight:400">· 49</span></a>
+      <a class="pkg" href="#pkg-proto">proto <span style="color:var(--mute);font-weight:400">· 50</span></a>
       <a class="pkg" href="#pkg-verify">verify <span style="color:var(--mute);font-weight:400">· 4</span></a>
       <a class="pkg" href="#pkg-pass">pass <span style="color:var(--mute);font-weight:400">· 1</span></a>
       <a class="pkg" href="#pkg-lower">lower <span style="color:var(--mute);font-weight:400">· 4</span></a>
@@ -200,7 +200,7 @@
 <section class="api-pkg" id="pkg-proto">
 <div class="api-pkg-head"><h2>proto</h2><code>moonbitstack/moononnx/proto</code></div>
 <p class="api-pkg-desc" data-en="ONNX ModelProto, GraphProto, NodeProto, TensorProto and attribute codec over the protobuf wire format." data-zh="基于 protobuf 线格式的 ONNX ModelProto、GraphProto、NodeProto、TensorProto 与属性编解码。">ONNX ModelProto, GraphProto, NodeProto, TensorProto and attribute codec over the protobuf wire format.</p>
-<div class="api-group-title">Functions · 5</div>
+<div class="api-group-title">Functions · 6</div>
 <article class="api-item" id="proto-decode-model">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">decode_model</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> decode_model(<span class="tok-n">BytesView</span>, max_depth? : <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
@@ -216,10 +216,15 @@
 <code class="api-sig"><span class="tok-k">fn</span> read_external_bytes(ExternalData, &amp;ExternalResolver) -&gt; <span class="tok-n">Bytes</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
 <div class="api-doc"><p>Reads an external tensor payload safely through <code>resolver</code>, enforcing path jail and 64-bit bounds checks.</p></div>
 </article>
+<article class="api-item" id="proto-resolve-external-location">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">resolve_external_location</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> resolve_external_location(StringView, <span class="tok-n">String</span>, flavor? : @path.Flavor) -&gt; <span class="tok-n">String</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Safely resolves <code>location</code> inside <code>root</code> using <code>moonglob.jail_resolve</code>, rejecting empty paths, absolute overrides, null bytes, and escapes.</p></div>
+</article>
 <article class="api-item" id="proto-validate-external-location">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">validate_external_location</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> validate_external_location(<span class="tok-n">String</span>) -&gt; Unit <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
-<div class="api-doc"><p>Validates an external tensor location against path traversal attacks (<code>..</code>, absolute POSIX/Windows paths, drive letters, null bytes).</p></div>
+<div class="api-doc"><p>Validates an external tensor location against path traversal attacks (<code>..</code>, absolute POSIX/Windows paths, drive letters, null bytes, reserved Windows device names) by delegating to <code>moonglob.jail_resolve</code>.</p></div>
 </article>
 <article class="api-item" id="proto-validate-external-range">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">validate_external_range</span></div>

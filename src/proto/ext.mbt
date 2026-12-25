@@ -15,27 +15,32 @@ pub(all) struct ExternalData {
 
 ///|
 /// Validates an external tensor location against path traversal attacks
-/// (`..`, absolute POSIX/Windows paths, drive letters, null bytes).
+/// (`..`, absolute POSIX/Windows paths, drive letters, null bytes, reserved
+/// Windows device names) by delegating to `moonglob.jail_resolve`.
 pub fn validate_external_location(location : String) -> Unit raise Refused {
   if location == "" {
     raise Refused("external_data location must not be empty")
   }
-  if location.contains("\u0000") {
-    raise Refused("external_data location contains null byte")
+  let _ = @moonglob.jail_resolve(
+    ".",
+    location,
+    flavor=@moonglob.Flavor::Windows,
+  ) catch {
+    e => raise Refused("external_data location rejected: \{e}")
   }
-  if location.has_prefix("/") || location.has_prefix("\\") {
-    raise Refused("external_data location must be relative: \"\{location}\"")
-  }
-  // Reject Windows drive letters like `C:`.
-  let chars = location.to_array()
-  if chars.length() >= 2 && chars[1] == ':' {
-    raise Refused("external_data location must not include a drive letter")
-  }
-  let normalized = location.replace_all(old="\\", new="/")
-  for seg in normalized.split("/") {
-    if seg == ".." {
-      raise Refused("external_data path traversal rejected: \"\{location}\"")
-    }
+}
+
+///|
+/// Safely resolves `location` inside `root` using `moonglob.jail_resolve`,
+/// rejecting empty paths, absolute overrides, null bytes, and escapes.
+pub fn resolve_external_location(
+  root : StringView,
+  location : String,
+  flavor~ : @moonglob.Flavor = @moonglob.Flavor::Posix,
+) -> String raise Refused {
+  validate_external_location(location)
+  @moonglob.jail_resolve(root, location, flavor~) catch {
+    e => raise Refused("external_data path rejected: \{e}")
   }
 }
 

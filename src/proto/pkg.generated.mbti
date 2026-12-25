@@ -1,8 +1,9 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moononnx/proto"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonglob/path",
   "moonbitstack/moonvar/slice",
 }
 
@@ -12,6 +13,8 @@ pub fn decode_model(BytesView, max_depth? : Int32) -> ModelProto raise Refused
 pub fn encode_model(ModelProto) -> Bytes
 
 pub fn read_external_bytes(ExternalData, &ExternalResolver) -> Bytes raise Refused
+
+pub fn resolve_external_location(StringView, String, flavor? : @path.Flavor) -> String raise Refused
 
 pub fn validate_external_location(String) -> Unit raise Refused
 

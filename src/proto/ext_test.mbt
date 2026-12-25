@@ -23,4 +23,21 @@ test "external_data location jail rejects traversal and absolute paths" {
     _ => overflow_rej = true
   }
   assert_true(overflow_rej)
+  assert_eq(
+    @proto.resolve_external_location("/models/bert", "weights/layer0.bin"),
+    "/models/bert/weights/layer0.bin",
+  )
+  let mut escape_rej = false
+  let _ = @proto.resolve_external_location("/models/bert", "../secret.bin") catch {
+    _ => {
+      escape_rej = true
+      ""
+    }
+  }
+  assert_true(escape_rej)
+  let mut reserved_rej = false
+  @proto.validate_external_location("weights/CON.bin") catch {
+    _ => reserved_rej = true
+  }
+  assert_true(reserved_rej)
 }
