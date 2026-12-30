@@ -1,8 +1,11 @@
 // Copyright 2026 Leo Cheng
 // SPDX-License-Identifier: Apache-2.0
 
-// Graph normalization and simplification passes (`Identity`/`Dropout` removal,
-// `Conv + BatchNorm` fusion, dead-node elimination).
+// Graph normalization, egglog equality-saturation pattern lifting, and opset
+// upgrade passes (`Identity`/`Dropout` removal, `Conv + BatchNorm` fusion,
+// dead-node elimination, `Gelu`/`RMSNorm`/`RoPE`/`Attention` lifting).
 import {
+  "moonbitstack/moonknob",
   "moonbitstack/moononnx/proto",
+  "moonbitstack/moonstl/egraph",
 }

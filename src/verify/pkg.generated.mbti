@@ -7,7 +7,11 @@ import {
 }
 
 // Values
+pub fn check_runtime_shapes(Map[String, SymShape], Map[String, Array[Int64]]) -> Map[String, Int64] raise @proto.Refused
+
 pub fn infer_shapes(@proto.ModelProto) -> @proto.ModelProto raise @proto.Refused
+
+pub fn infer_symbolic_shapes(@proto.ModelProto) -> Map[String, SymShape] raise @proto.Refused
 
 pub fn verify_model(@proto.ModelProto, min_opset? : Int64, max_opset? : Int64) -> VerifyReport raise @proto.Refused
 
@@ -20,11 +24,31 @@ pub(all) struct ShapeInfo {
   dims : Array[Int64]
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum SymExpr {
+  Lit(Int64)
+  Var(String)
+  Add(SymExpr, SymExpr)
+  Mul(SymExpr, SymExpr)
+  FloorDiv(SymExpr, Int64)
+}
+pub fn SymExpr::eval(Self, Map[String, Int64]) -> Int64 raise @proto.Refused
+pub fn SymExpr::simplify(Self) -> Self
+pub impl Show for SymExpr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SymShape {
+  dtype : @proto.DataType
+  dims : Array[SymExpr]
+}
+
 pub struct VerifyReport {
   opset : Int64
   shapes : Map[String, ShapeInfo]
   node_count : Int32
 }
+#alias("_[_]")
+pub fn VerifyReport::shape(Self, String) -> ShapeInfo?
 
 // Type aliases
 

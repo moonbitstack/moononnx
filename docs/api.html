@@ -63,7 +63,7 @@
       <div class="overline" data-en="Specification · API reference" data-zh="规格 · API 参考">Specification · API reference</div>
       <h1 data-en="Every switch, <em>named.</em>" data-zh="每一道道岔，<em>皆有名姓。</em>">Every switch, <em>named.</em></h1>
       <p class="lede" data-en="The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item." data-zh="五个功能包的全部公开接口，由各自的 pkg.generated.mbti 与源码中的文档注释自动生成。签名逐字照抄，每个公开项一条。">The public surface of all five packages, generated from each pkg.generated.mbti and the documentation comments in its sources. Signatures are copied verbatim; one line per public item.</p>
-      <div class="guide-meta"><span><b>6</b> <span data-en="packages" data-zh="个功能包">packages</span></span><span><b>88</b> <span data-en="public items" data-zh="个公开项">public items</span></span><span><b>MoonBit</b></span></div>
+      <div class="guide-meta"><span><b>8</b> <span data-en="packages" data-zh="个功能包">packages</span></span><span><b>192</b> <span data-en="public items" data-zh="个公开项">public items</span></span><span><b>MoonBit</b></span></div>
     </div>
     <aside class="guide-aside">
       <b data-en="Reading this sheet" data-zh="如何读这份规格">Reading this sheet</b>
@@ -74,23 +74,93 @@
   <div class="api-layout">
     <nav class="api-nav" aria-label="Packages" data-en-aria="Packages" data-zh-aria="功能包">
       <div class="nav-title" data-en="Packages" data-zh="功能包">Packages</div>
-      <a class="pkg" href="#pkg-moononnx">moononnx <span style="color:var(--mute);font-weight:400">· 22</span></a>
-      <a class="pkg" href="#pkg-proto">proto <span style="color:var(--mute);font-weight:400">· 50</span></a>
-      <a class="pkg" href="#pkg-verify">verify <span style="color:var(--mute);font-weight:400">· 4</span></a>
-      <a class="pkg" href="#pkg-pass">pass <span style="color:var(--mute);font-weight:400">· 1</span></a>
+      <a class="pkg" href="#pkg-moononnx">moononnx <span style="color:var(--mute);font-weight:400">· 61</span></a>
+      <a class="pkg" href="#pkg-proto">proto <span style="color:var(--mute);font-weight:400">· 67</span></a>
+      <a class="pkg" href="#pkg-verify">verify <span style="color:var(--mute);font-weight:400">· 11</span></a>
+      <a class="pkg" href="#pkg-pass">pass <span style="color:var(--mute);font-weight:400">· 7</span></a>
       <a class="pkg" href="#pkg-lower">lower <span style="color:var(--mute);font-weight:400">· 4</span></a>
-      <a class="pkg" href="#pkg-laws">laws <span style="color:var(--mute);font-weight:400">· 7</span></a>
+      <a class="pkg" href="#pkg-quant">quant <span style="color:var(--mute);font-weight:400">· 13</span></a>
+      <a class="pkg" href="#pkg-exec">exec <span style="color:var(--mute);font-weight:400">· 18</span></a>
+      <a class="pkg" href="#pkg-laws">laws <span style="color:var(--mute);font-weight:400">· 11</span></a>
     </nav>
     <div class="api-body">
       <section class="api-pkg" id="pkg-moononnx">
 <div class="api-pkg-head"><h2>moononnx</h2><code>moonbitstack/moononnx</code></div>
 <p class="api-pkg-desc" data-en="Facade package re-exporting the public types of proto, verify and lower under one import." data-zh="门面包：一次导入即可使用 proto、verify 与 lower 的公开类型。">Facade package re-exporting the public types of proto, verify and lower under one import.</p>
-<div class="api-group-title">Functions · 1</div>
+<div class="api-group-title">Functions · 18</div>
+<article class="api-item" id="moononnx-check-runtime-shapes">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">check_runtime_shapes</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> check_runtime_shapes(<span class="tok-n">Map</span>[<span class="tok-n">String</span>, @verify.SymShape], <span class="tok-n">Map</span>[<span class="tok-n">String</span>, <span class="tok-n">Array</span>[<span class="tok-n">Int64</span>]]) -&gt; <span class="tok-n">Map</span>[<span class="tok-n">String</span>, <span class="tok-n">Int64</span>] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-compute-qdq-params">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">compute_qdq_params</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> compute_qdq_params(ArrayView[<span class="tok-n">Float</span>], symmetric? : <span class="tok-n">Bool</span>, method_? : @quant.CalibMethod) -&gt; @quant.QuantParams</code>
+</article>
+<article class="api-item" id="moononnx-decode-model">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">decode_model</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> decode_model(<span class="tok-n">BytesView</span>, max_depth? : <span class="tok-n">Int32</span>, limits? : @proto.DecodeLimits) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-decode-model-source">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">decode_model_source</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> decode_model_source(&amp;@slice.ByteSource, limits? : @proto.DecodeLimits, inline_threshold? : <span class="tok-n">Int64</span>) -&gt; @proto.LazyModel <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-encode-model">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">encode_model</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> encode_model(@proto.<span class="tok-n">ModelProto</span>) -&gt; <span class="tok-n">Bytes</span></code>
+</article>
+<article class="api-item" id="moononnx-from-ggml">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">from_ggml</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> from_ggml(@graph.Graph, name? : <span class="tok-n">String</span>, opset? : <span class="tok-n">Int64</span>) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-infer-shapes">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">infer_shapes</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> infer_shapes(@proto.<span class="tok-n">ModelProto</span>) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-infer-symbolic-shapes">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">infer_symbolic_shapes</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> infer_symbolic_shapes(@proto.<span class="tok-n">ModelProto</span>) -&gt; <span class="tok-n">Map</span>[<span class="tok-n">String</span>, @verify.SymShape] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-optimize-egglog">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">optimize_egglog</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> optimize_egglog(@proto.<span class="tok-n">ModelProto</span>, config? : @pass.OptimizeConfig) -&gt; (@proto.<span class="tok-n">ModelProto</span>, @pass.LiftStats)</code>
+</article>
+<article class="api-item" id="moononnx-partition-graph">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">partition_graph</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> partition_graph(@proto.<span class="tok-n">GraphProto</span>, <span class="tok-n">Array</span>[&amp;@exec.ExecutionProvider]) -&gt; <span class="tok-n">Array</span>[@exec.SubGraphPartition] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-qdq-roundtrip-f32">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">qdq_roundtrip_f32</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> qdq_roundtrip_f32(<span class="tok-n">Float</span>, @quant.QuantParams) -&gt; <span class="tok-n">Float</span></code>
+</article>
+<article class="api-item" id="moononnx-quantize-dynamic">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">quantize_dynamic</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> quantize_dynamic(@proto.<span class="tok-n">ModelProto</span>, config? : @quant.QuantConfig) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-quantize-static">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">quantize_static</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> quantize_static(@proto.<span class="tok-n">ModelProto</span>, <span class="tok-n">Map</span>[<span class="tok-n">String</span>, @quant.QuantParams], config? : @quant.QuantConfig) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-read-lazy-tensor">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">read_lazy_tensor</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> read_lazy_tensor(&amp;@slice.ByteSource, @proto.LazyTensorSpan) -&gt; <span class="tok-n">Bytes</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
 <article class="api-item" id="moononnx-simplify">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">simplify</span></div>
-<code class="api-sig"><span class="tok-k">fn</span> simplify(@proto.<span class="tok-n">ModelProto</span>) -&gt; @proto.<span class="tok-n">ModelProto</span></code>
+<code class="api-sig"><span class="tok-k">fn</span> simplify(@proto.<span class="tok-n">ModelProto</span>, config? : @pass.OptimizeConfig) -&gt; @proto.<span class="tok-n">ModelProto</span></code>
 </article>
-<div class="api-group-title">Re-exports · 21</div>
+<article class="api-item" id="moononnx-to-ggml">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">to_ggml</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> to_ggml(@proto.<span class="tok-n">ModelProto</span>, runtime_inputs? : <span class="tok-n">Map</span>[<span class="tok-n">String</span>, @tensor.Tensor], custom? : <span class="tok-n">Array</span>[&amp;@lower.<span class="tok-n">OpLowerer</span>]) -&gt; @lower.<span class="tok-n">LoweredGraph</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-upgrade-opset">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">upgrade_opset</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> upgrade_opset(@proto.<span class="tok-n">ModelProto</span>, target_opset? : <span class="tok-n">Int64</span>) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<article class="api-item" id="moononnx-verify-model">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">verify_model</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> verify_model(@proto.<span class="tok-n">ModelProto</span>, min_opset? : <span class="tok-n">Int64</span>, max_opset? : <span class="tok-n">Int64</span>) -&gt; @verify.<span class="tok-n">VerifyReport</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+</article>
+<div class="api-group-title">Re-exports · 43</div>
 <article class="api-item" id="moononnx-attrtype">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">AttrType</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">AttrType</span>}</code>
@@ -106,9 +176,24 @@
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">Broken</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
 </article>
+<article class="api-item" id="moononnx-calibmethod">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">CalibMethod</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @quant {<span class="tok-k">type</span> CalibMethod}</code>
+<div class="api-doc"><p>Re-exported from <code>quant</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-calibrationcollector">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">CalibrationCollector</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @quant {<span class="tok-k">type</span> CalibrationCollector}</code>
+<div class="api-doc"><p>Re-exported from <code>quant</code> through the facade.</p></div>
+</article>
 <article class="api-item" id="moononnx-datatype">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">DataType</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">DataType</span>}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-decodelimits">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">DecodeLimits</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> DecodeLimits}</code>
 <div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
 </article>
 <article class="api-item" id="moononnx-dim">
@@ -121,15 +206,60 @@
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">Exceeded</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
 </article>
+<article class="api-item" id="moononnx-externaldata">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">ExternalData</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> ExternalData}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-functionproto">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">FunctionProto</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> FunctionProto}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-ggmlprovider">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">GgmlProvider</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @exec {<span class="tok-k">type</span> GgmlProvider}</code>
+<div class="api-doc"><p>Re-exported from <code>exec</code> through the facade.</p></div>
+</article>
 <article class="api-item" id="moononnx-graphproto">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">GraphProto</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">GraphProto</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
 </article>
+<article class="api-item" id="moononnx-inferencesession">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">InferenceSession</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @exec {<span class="tok-k">type</span> InferenceSession}</code>
+<div class="api-doc"><p>Re-exported from <code>exec</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-iobinding">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">IoBinding</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @exec {<span class="tok-k">type</span> IoBinding}</code>
+<div class="api-doc"><p>Re-exported from <code>exec</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-lazymodel">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">LazyModel</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> LazyModel}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-lazytensorspan">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">LazyTensorSpan</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> LazyTensorSpan}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-liftstats">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">LiftStats</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @pass {<span class="tok-k">type</span> LiftStats}</code>
+<div class="api-doc"><p>Re-exported from <code>pass</code> through the facade.</p></div>
+</article>
 <article class="api-item" id="moononnx-loweredgraph">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">LoweredGraph</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @lower {<span class="tok-k">type</span> <span class="tok-n">LoweredGraph</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>lower</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-maptypeproto">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">MapTypeProto</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> MapTypeProto}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
 </article>
 <article class="api-item" id="moononnx-modelproto">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">ModelProto</span></div>
@@ -146,20 +276,60 @@
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">OpsetId</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
 </article>
+<article class="api-item" id="moononnx-optimizeconfig">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">OptimizeConfig</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @pass {<span class="tok-k">type</span> OptimizeConfig}</code>
+<div class="api-doc"><p>Re-exported from <code>pass</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-quantconfig">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">QuantConfig</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @quant {<span class="tok-k">type</span> QuantConfig}</code>
+<div class="api-doc"><p>Re-exported from <code>quant</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-quantparams">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">QuantParams</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @quant {<span class="tok-k">type</span> QuantParams}</code>
+<div class="api-doc"><p>Re-exported from <code>quant</code> through the facade.</p></div>
+</article>
 <article class="api-item" id="moononnx-refused">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">Refused</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">Refused</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-sessionconfig">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">SessionConfig</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @exec {<span class="tok-k">type</span> SessionConfig}</code>
+<div class="api-doc"><p>Re-exported from <code>exec</code> through the facade.</p></div>
 </article>
 <article class="api-item" id="moononnx-shapeinfo">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">ShapeInfo</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @verify {<span class="tok-k">type</span> <span class="tok-n">ShapeInfo</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>verify</code> through the facade.</p></div>
 </article>
+<article class="api-item" id="moononnx-sparsetensorproto">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">SparseTensorProto</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> SparseTensorProto}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
 <article class="api-item" id="moononnx-stringpair">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">StringPair</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">type</span> <span class="tok-n">StringPair</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-subgraphpartition">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">SubGraphPartition</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @exec {<span class="tok-k">type</span> SubGraphPartition}</code>
+<div class="api-doc"><p>Re-exported from <code>exec</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-symexpr">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">SymExpr</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @verify {<span class="tok-k">type</span> SymExpr}</code>
+<div class="api-doc"><p>Re-exported from <code>verify</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-symshape">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">SymShape</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @verify {<span class="tok-k">type</span> SymShape}</code>
+<div class="api-doc"><p>Re-exported from <code>verify</code> through the facade.</p></div>
 </article>
 <article class="api-item" id="moononnx-tensorproto">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">TensorProto</span></div>
@@ -191,6 +361,16 @@
 <code class="api-sig"><span class="tok-k">using</span> @verify {<span class="tok-k">type</span> <span class="tok-n">VerifyReport</span>}</code>
 <div class="api-doc"><p>Re-exported from <code>verify</code> through the facade.</p></div>
 </article>
+<article class="api-item" id="moononnx-pub-using-exec-trait-executionprovider">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">pub using @exec {trait ExecutionProvider}</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @exec {<span class="tok-k">trait</span> ExecutionProvider}</code>
+<div class="api-doc"><p>Re-exported from <code>exec</code> through the facade.</p></div>
+</article>
+<article class="api-item" id="moononnx-pub-using-proto-trait-externalresolver">
+<div class="api-item-head"><span class="api-kind">using</span><span class="api-name">pub using @proto {trait ExternalResolver}</span></div>
+<code class="api-sig"><span class="tok-k">using</span> @proto {<span class="tok-k">trait</span> ExternalResolver}</code>
+<div class="api-doc"><p>Re-exported from <code>proto</code> through the facade.</p></div>
+</article>
 <article class="api-item" id="moononnx-pub-using-lower-trait-oplowerer">
 <div class="api-item-head"><span class="api-kind">using</span><span class="api-name">pub using @lower {trait OpLowerer}</span></div>
 <code class="api-sig"><span class="tok-k">using</span> @lower {<span class="tok-k">trait</span> <span class="tok-n">OpLowerer</span>}</code>
@@ -200,11 +380,16 @@
 <section class="api-pkg" id="pkg-proto">
 <div class="api-pkg-head"><h2>proto</h2><code>moonbitstack/moononnx/proto</code></div>
 <p class="api-pkg-desc" data-en="ONNX ModelProto, GraphProto, NodeProto, TensorProto and attribute codec over the protobuf wire format." data-zh="基于 protobuf 线格式的 ONNX ModelProto、GraphProto、NodeProto、TensorProto 与属性编解码。">ONNX ModelProto, GraphProto, NodeProto, TensorProto and attribute codec over the protobuf wire format.</p>
-<div class="api-group-title">Functions · 6</div>
+<div class="api-group-title">Functions · 8</div>
 <article class="api-item" id="proto-decode-model">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">decode_model</span></div>
-<code class="api-sig"><span class="tok-k">fn</span> decode_model(<span class="tok-n">BytesView</span>, max_depth? : <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
-<div class="api-doc"><p>Decodes standard ONNX protobuf wire bytes into a <code>ModelProto</code>.</p></div>
+<code class="api-sig"><span class="tok-k">fn</span> decode_model(<span class="tok-n">BytesView</span>, max_depth? : <span class="tok-n">Int32</span>, limits? : DecodeLimits) -&gt; <span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Decodes standard ONNX protobuf wire bytes into a <code>ModelProto</code>, enforcing <code>DecodeLimits</code>.</p></div>
+</article>
+<article class="api-item" id="proto-decode-model-source">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">decode_model_source</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> decode_model_source(&amp;@slice.ByteSource, limits? : DecodeLimits, inline_threshold? : <span class="tok-n">Int64</span>) -&gt; LazyModel <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Scans a 64-bit <code>ByteSource</code> for an ONNX <code>ModelProto</code>, keeping any initializer <code>raw_data</code> larger than <code>inline_threshold</code> as a zero-copy <code>LazyTensorSpan</code>.</p></div>
 </article>
 <article class="api-item" id="proto-encode-model">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">encode_model</span></div>
@@ -215,6 +400,11 @@
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">read_external_bytes</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> read_external_bytes(ExternalData, &amp;ExternalResolver) -&gt; <span class="tok-n">Bytes</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
 <div class="api-doc"><p>Reads an external tensor payload safely through <code>resolver</code>, enforcing path jail and 64-bit bounds checks.</p></div>
+</article>
+<article class="api-item" id="proto-read-lazy-tensor">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">read_lazy_tensor</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> read_lazy_tensor(&amp;@slice.ByteSource, LazyTensorSpan) -&gt; <span class="tok-n">Bytes</span> <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Reads a lazy tensor span from <code>source</code> into owned bytes with 64-bit bounds checking.</p></div>
 </article>
 <article class="api-item" id="proto-resolve-external-location">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">resolve_external_location</span></div>
@@ -231,11 +421,16 @@
 <code class="api-sig"><span class="tok-k">fn</span> validate_external_range(<span class="tok-n">Int64</span>, <span class="tok-n">Int64</span>, <span class="tok-n">Int64</span>) -&gt; Unit <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
 <div class="api-doc"><p>Validates that <code>[offset, offset + length)</code> is non-negative and fits inside <code>file_length</code> without 64-bit overflow.</p></div>
 </article>
-<div class="api-group-title">Types · 15</div>
+<div class="api-group-title">Types · 22</div>
+<article class="api-item" id="proto-decode-limits">
+<div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">decode_limits</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">let</span> decode_limits : DecodeLimits</code>
+<div class="api-doc"><p>Default safe decode limits for ONNX protobuf parsing.</p></div>
+</article>
 <article class="api-item" id="proto-attrtype">
 <div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">AttrType</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">enum</span> <span class="tok-n">AttrType</span> {</code>
-<span class="api-derive">Derives Eq, @debug.Debug</span>
+<span class="api-derive">Derives Compare, Eq, Hash, @debug.Debug</span>
 <div class="api-doc"><p>ONNX <code>AttributeProto.AttributeType</code> enum codes.</p></div>
 <div class="api-variant"><span>Undefined</span><span>Float</span><span>Int</span><span>Str</span><span>Tensor</span><span>Graph</span><span>Floats</span><span>Ints</span><span>Strings</span><span>Tensors</span><span>Graphs</span></div>
 </article>
@@ -249,9 +444,16 @@
 <article class="api-item" id="proto-datatype">
 <div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">DataType</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">enum</span> <span class="tok-n">DataType</span> {</code>
+<span class="api-derive">Derives Compare, Eq, Hash, @debug.Debug</span>
+<div class="api-doc"><p>ONNX <code>TensorProto.DataType</code> enum codes (IR v10+).</p></div>
+<div class="api-variant"><span>Undefined</span><span>Float</span><span>Uint8</span><span>Int8</span><span>Uint16</span><span>Int16</span><span>Int32</span><span>Int64</span><span>Str</span><span>Bool</span><span>Float16</span><span>Double</span><span>Uint32</span><span>Uint64</span><span>BFloat16</span><span>Float8E4M3Fn</span><span>Float8E4M3FnUZ</span><span>Float8E5M2</span><span>Float8E5M2FnUZ</span><span>Uint4</span><span>Int4</span><span>Float4E2M1</span></div>
+</article>
+<article class="api-item" id="proto-decodelimits">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">DecodeLimits</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> DecodeLimits {</code>
 <span class="api-derive">Derives Eq, @debug.Debug</span>
-<div class="api-doc"><p>ONNX <code>TensorProto.DataType</code> enum codes.</p></div>
-<div class="api-variant"><span>Undefined</span><span>Float</span><span>Uint8</span><span>Int8</span><span>Uint16</span><span>Int16</span><span>Int32</span><span>Int64</span><span>Str</span><span>Bool</span><span>Float16</span><span>Double</span><span>Uint32</span><span>Uint64</span><span>BFloat16</span><span>Float8E4M3Fn</span><span>Float8E5M2</span></div>
+<div class="api-doc"><p>Structural decode limits merged via <code>@moonknob.Merge</code> (<code>Preset &lt; Config &lt; Flat</code>).</p></div>
+<div class="api-fields"><div class="api-field"><b>max_depth : Int32</b><span></span></div><div class="api-field"><b>max_nodes : Int32</b><span></span></div><div class="api-field"><b>max_initializers : Int32</b><span></span></div><div class="api-field"><b>max_string_bytes : Int32</b><span></span></div></div>
 </article>
 <article class="api-item" id="proto-dim">
 <div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">Dim</span></div>
@@ -267,6 +469,13 @@
 <div class="api-doc"><p>Reference to an ONNX tensor payload stored in an external file (<code>TensorProto.external_data</code> keys <code>location</code>, <code>offset</code>, <code>length</code>).</p></div>
 <div class="api-fields"><div class="api-field"><b>location : String</b><span></span></div><div class="api-field"><b>offset : Int64</b><span></span></div><div class="api-field"><b>length : Int64</b><span></span></div></div>
 </article>
+<article class="api-item" id="proto-functionproto">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">FunctionProto</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> FunctionProto {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Model-local ONNX function definition (<code>FunctionProto</code>, IR v8+).</p></div>
+<div class="api-fields"><div class="api-field"><b>name : String</b><span></span></div><div class="api-field"><b>input : Array[String]</b><span></span></div><div class="api-field"><b>output : Array[String]</b><span></span></div><div class="api-field"><b>attribute : Array[String]</b><span></span></div><div class="api-field"><b>node : Array[NodeProto]</b><span></span></div><div class="api-field"><b>opset_import : Array[OpsetId]</b><span></span></div><div class="api-field"><b>domain : String</b><span></span></div><div class="api-field"><b>doc_string : String</b><span></span></div></div>
+</article>
 <article class="api-item" id="proto-graphproto">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">GraphProto</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> <span class="tok-n">GraphProto</span> {</code>
@@ -274,12 +483,32 @@
 <div class="api-doc"><p>An ONNX graph: its nodes, initializers, inputs, outputs, value info and name.</p></div>
 <div class="api-fields"><div class="api-field"><b>node : Array[NodeProto]</b><span></span></div><div class="api-field"><b>name : String</b><span></span></div><div class="api-field"><b>initializer : Array[TensorProto]</b><span></span></div><div class="api-field"><b>input : Array[ValueInfoProto]</b><span></span></div><div class="api-field"><b>output : Array[ValueInfoProto]</b><span></span></div><div class="api-field"><b>value_info : Array[ValueInfoProto]</b><span></span></div><div class="api-field"><b>doc_string : String</b><span></span></div></div>
 </article>
+<article class="api-item" id="proto-lazymodel">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">LazyModel</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> LazyModel {</code>
+<div class="api-doc"><p>Result of <code>decode_model_source</code>: metadata and graph topology in memory with large <code>raw_data</code> payloads recorded as 64-bit source spans.</p></div>
+<div class="api-fields"><div class="api-field"><b>model : ModelProto</b><span></span></div><div class="api-field"><b>spans : Map[String, LazyTensorSpan]</b><span></span></div></div>
+</article>
+<article class="api-item" id="proto-lazytensorspan">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">LazyTensorSpan</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> LazyTensorSpan {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Descriptor for a tensor initializer payload kept lazily inside a 64-bit <code>ByteSource</code>.</p></div>
+<div class="api-fields"><div class="api-field"><b>name : String</b><span></span></div><div class="api-field"><b>dims : Array[Int64]</b><span></span></div><div class="api-field"><b>data_type : DataType</b><span></span></div><div class="api-field"><b>offset : Int64</b><span></span></div><div class="api-field"><b>length : Int64</b><span></span></div></div>
+</article>
+<article class="api-item" id="proto-maptypeproto">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">MapTypeProto</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> MapTypeProto {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Map value type (<code>TypeProto.Map</code>).</p></div>
+<div class="api-fields"><div class="api-field"><b>key_type : DataType</b><span></span></div><div class="api-field"><b>value_type : TypeProto?</b><span></span></div></div>
+</article>
 <article class="api-item" id="proto-modelproto">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">ModelProto</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> <span class="tok-n">ModelProto</span> {</code>
 <span class="api-derive">Derives Eq, @debug.Debug</span>
-<div class="api-doc"><p>A complete ONNX model: IR version, imported opsets, producer metadata, the graph and metadata properties.</p></div>
-<div class="api-fields"><div class="api-field"><b>ir_version : Int64</b><span></span></div><div class="api-field"><b>opset_import : Array[OpsetId]</b><span></span></div><div class="api-field"><b>producer_name : String</b><span></span></div><div class="api-field"><b>producer_version : String</b><span></span></div><div class="api-field"><b>domain : String</b><span></span></div><div class="api-field"><b>model_version : Int64</b><span></span></div><div class="api-field"><b>doc_string : String</b><span></span></div><div class="api-field"><b>graph : GraphProto?</b><span></span></div><div class="api-field"><b>metadata_props : Array[StringPair]</b><span></span></div></div>
+<div class="api-doc"><p>A complete ONNX model: IR version, imported opsets, producer metadata, graph, metadata properties and functions.</p></div>
+<div class="api-fields"><div class="api-field"><b>ir_version : Int64</b><span></span></div><div class="api-field"><b>opset_import : Array[OpsetId]</b><span></span></div><div class="api-field"><b>producer_name : String</b><span></span></div><div class="api-field"><b>producer_version : String</b><span></span></div><div class="api-field"><b>domain : String</b><span></span></div><div class="api-field"><b>model_version : Int64</b><span></span></div><div class="api-field"><b>doc_string : String</b><span></span></div><div class="api-field"><b>graph : GraphProto?</b><span></span></div><div class="api-field"><b>metadata_props : Array[StringPair]</b><span></span></div><div class="api-field"><b>functions : Array[FunctionProto]</b><span></span></div></div>
 </article>
 <article class="api-item" id="proto-nodeproto">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">NodeProto</span></div>
@@ -295,6 +524,13 @@
 <div class="api-doc"><p>Domain and version of one imported ONNX opset.</p></div>
 <div class="api-fields"><div class="api-field"><b>domain : String</b><span></span></div><div class="api-field"><b>version : Int64</b><span></span></div></div>
 </article>
+<article class="api-item" id="proto-sparsetensorproto">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">SparseTensorProto</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> SparseTensorProto {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>ONNX sparse tensor (<code>SparseTensorProto</code>).</p></div>
+<div class="api-fields"><div class="api-field"><b>values : TensorProto?</b><span></span></div><div class="api-field"><b>indices : TensorProto?</b><span></span></div><div class="api-field"><b>dims : Array[Int64]</b><span></span></div></div>
+</article>
 <article class="api-item" id="proto-stringpair">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">StringPair</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> <span class="tok-n">StringPair</span> {</code>
@@ -306,8 +542,8 @@
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">TensorProto</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> <span class="tok-n">TensorProto</span> {</code>
 <span class="api-derive">Derives Eq, @debug.Debug</span>
-<div class="api-doc"><p>An ONNX tensor initializer or constant: dimensions, element type, and float, integer or raw payloads.</p></div>
-<div class="api-fields"><div class="api-field"><b>dims : Array[Int64]</b><span></span></div><div class="api-field"><b>data_type : DataType</b><span></span></div><div class="api-field"><b>float_data : Array[Float]</b><span></span></div><div class="api-field"><b>int32_data : Array[Int32]</b><span></span></div><div class="api-field"><b>int64_data : Array[Int64]</b><span></span></div><div class="api-field"><b>double_data : Array[Double]</b><span></span></div><div class="api-field"><b>raw_data : Bytes</b><span></span></div><div class="api-field"><b>name : String</b><span></span></div><div class="api-field"><b>doc_string : String</b><span></span></div></div>
+<div class="api-doc"><p>An ONNX tensor initializer or constant: dimensions, element type, inline or external payloads.</p></div>
+<div class="api-fields"><div class="api-field"><b>dims : Array[Int64]</b><span></span></div><div class="api-field"><b>data_type : DataType</b><span></span></div><div class="api-field"><b>float_data : Array[Float]</b><span></span></div><div class="api-field"><b>int32_data : Array[Int32]</b><span></span></div><div class="api-field"><b>int64_data : Array[Int64]</b><span></span></div><div class="api-field"><b>double_data : Array[Double]</b><span></span></div><div class="api-field"><b>raw_data : Bytes</b><span></span></div><div class="api-field"><b>name : String</b><span></span></div><div class="api-field"><b>doc_string : String</b><span></span></div><div class="api-field"><b>data_location : Int32</b><span></span></div><div class="api-field"><b>external_data : Array[StringPair]</b><span></span></div></div>
 </article>
 <article class="api-item" id="proto-tensorshapeproto">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">TensorShapeProto</span></div>
@@ -327,8 +563,8 @@
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">TypeProto</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> TypeProto {</code>
 <span class="api-derive">Derives Eq, @debug.Debug</span>
-<div class="api-doc"><p>Wrapper for ONNX value types; only <code>tensor_type</code> is represented.</p></div>
-<div class="api-fields"><div class="api-field"><b>tensor_type : TensorTypeProto?</b><span></span></div></div>
+<div class="api-doc"><p>Wrapper for ONNX value types (<code>tensor_type</code>, <code>sequence_type</code>, <code>map_type</code>, <code>optional_type</code>).</p></div>
+<div class="api-fields"><div class="api-field"><b>tensor_type : TensorTypeProto?</b><span></span></div><div class="api-field"><b>sequence_type : TypeProto?</b><span></span></div><div class="api-field"><b>map_type : MapTypeProto?</b><span></span></div><div class="api-field"><b>optional_type : TypeProto?</b><span></span></div></div>
 </article>
 <article class="api-item" id="proto-valueinfoproto">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">ValueInfoProto</span></div>
@@ -337,7 +573,7 @@
 <div class="api-doc"><p>Name, type and documentation of a graph input, output or intermediate value (<code>ValueInfoProto</code>).</p></div>
 <div class="api-fields"><div class="api-field"><b>name : String</b><span></span></div><div class="api-field"><b>type_ : TypeProto?</b><span></span></div><div class="api-field"><b>doc_string : String</b><span></span></div></div>
 </article>
-<div class="api-group-title">Methods · 25</div>
+<div class="api-group-title">Methods · 33</div>
 <article class="api-item" id="proto-attrtype-code">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">AttrType::code</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">AttrType</span>::code(<span class="tok-n">Self</span>) -&gt; <span class="tok-n">Int32</span></code>
@@ -362,6 +598,11 @@
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">AttributeProto::floats</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">AttributeProto</span>::floats(<span class="tok-n">String</span>, <span class="tok-n">Array</span>[<span class="tok-n">Float</span>]) -&gt; <span class="tok-n">Self</span></code>
 <div class="api-doc"><p>Creates a <code>FLOATS</code> attribute.</p></div>
+</article>
+<article class="api-item" id="proto-attributeproto-graph">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">AttributeProto::graph</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">AttributeProto</span>::graph(<span class="tok-n">String</span>, <span class="tok-n">GraphProto</span>) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Creates a <code>GRAPH</code> attribute holding a subgraph <code>GraphProto</code>.</p></div>
 </article>
 <article class="api-item" id="proto-attributeproto-int">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">AttributeProto::int</span></div>
@@ -391,7 +632,7 @@
 <article class="api-item" id="proto-datatype-elem-bytes">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">DataType::elem_bytes</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">DataType</span>::elem_bytes(<span class="tok-n">Self</span>) -&gt; <span class="tok-n">Int32</span></code>
-<div class="api-doc"><p>Returns the storage width of one element in bytes; <code>Undefined</code> and <code>Str</code> report 0.</p></div>
+<div class="api-doc"><p>Returns the storage width of one element in bytes; sub-byte types report 1, <code>Undefined</code> and <code>Str</code> report 0.</p></div>
 </article>
 <article class="api-item" id="proto-datatype-of">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">DataType::of</span></div>
@@ -399,10 +640,30 @@
 <span class="api-derive">Implements Show</span>
 <div class="api-doc"><p>Maps a <code>TensorProto.DataType</code> code to <code>DataType</code>; unknown codes are refused.</p></div>
 </article>
+<article class="api-item" id="proto-decodelimits-resolve">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">DecodeLimits::resolve</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> DecodeLimits::resolve(config? : <span class="tok-n">Self</span>, max_depth? : <span class="tok-n">Int32</span>, max_nodes? : <span class="tok-n">Int32</span>, max_initializers? : <span class="tok-n">Int32</span>, max_string_bytes? : <span class="tok-n">Int32</span>, wins? : @moonknob.Wins) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Resolves <code>DecodeLimits</code> using <code>@moonknob.Merge</code> precedence.</p></div>
+</article>
+<article class="api-item" id="proto-functionproto-empty">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">FunctionProto::empty</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> FunctionProto::empty(name? : <span class="tok-n">String</span>) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Creates an empty <code>FunctionProto</code>.</p></div>
+</article>
 <article class="api-item" id="proto-graphproto-empty">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">GraphProto::empty</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">GraphProto</span>::empty(name? : <span class="tok-n">String</span>) -&gt; <span class="tok-n">Self</span></code>
 <div class="api-doc"><p>Creates an empty graph with an optional <code>name</code>.</p></div>
+</article>
+<article class="api-item" id="proto-graphproto-initializer-by-name">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">GraphProto::initializer_by_name</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">GraphProto</span>::initializer_by_name(<span class="tok-n">Self</span>, <span class="tok-n">String</span>) -&gt; <span class="tok-n">TensorProto</span>?</code>
+<div class="api-doc"><p>Looks up an initializer tensor by name.</p></div>
+</article>
+<article class="api-item" id="proto-graphproto-iter">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">GraphProto::iter</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">GraphProto</span>::iter(<span class="tok-n">Self</span>) -&gt; Iter[<span class="tok-n">NodeProto</span>]</code>
+<div class="api-doc"><p>Iterates over graph nodes in topological order.</p></div>
 </article>
 <article class="api-item" id="proto-modelproto-new">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">ModelProto::new</span></div>
@@ -423,6 +684,11 @@
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">TensorProto::empty</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">TensorProto</span>::empty() -&gt; <span class="tok-n">Self</span></code>
 <div class="api-doc"><p>Creates a tensor with no dimensions and <code>Undefined</code> element type.</p></div>
+</article>
+<article class="api-item" id="proto-tensorproto-external-descriptor">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">TensorProto::external_descriptor</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">TensorProto</span>::external_descriptor(<span class="tok-n">Self</span>) -&gt; ExternalData? <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Extracts an <code>ExternalData</code> descriptor when <code>data_location == 1</code>.</p></div>
 </article>
 <article class="api-item" id="proto-tensorproto-from-f32">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">TensorProto::from_f32</span></div>
@@ -457,7 +723,17 @@
 <article class="api-item" id="proto-tensorproto-to-i64-array">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">TensorProto::to_i64_array</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">TensorProto</span>::to_i64_array(<span class="tok-n">Self</span>) -&gt; <span class="tok-n">Array</span>[<span class="tok-n">Int64</span>] <span class="tok-k">raise</span> <span class="tok-n">Refused</span></code>
-<div class="api-doc"><p>Reads the payload as 64-bit integers from <code>int64_data</code>, <code>int32_data</code> or <code>raw_data</code>; refuses other element types.</p></div>
+<div class="api-doc"><p>Reads the payload as 64-bit integers from <code>int64_data</code> or <code>raw_data</code>; refuses other element types.</p></div>
+</article>
+<article class="api-item" id="proto-typeproto-tensor">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">TypeProto::tensor</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> TypeProto::tensor(TensorTypeProto) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Builds a tensor <code>TypeProto</code>.</p></div>
+</article>
+<article class="api-item" id="proto-valueinfoproto-symbolic">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">ValueInfoProto::symbolic</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">ValueInfoProto</span>::symbolic(<span class="tok-n">String</span>, <span class="tok-n">DataType</span>, <span class="tok-n">Array</span>[<span class="tok-n">Dim</span>]) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Builds a tensor-typed value with symbolic or static dimensions.</p></div>
 </article>
 <article class="api-item" id="proto-valueinfoproto-tensor">
 <div class="api-item-head"><span class="api-kind">method</span><span class="api-name">ValueInfoProto::tensor</span></div>
@@ -468,21 +744,21 @@
 <article class="api-item" id="proto-broken">
 <div class="api-item-head"><span class="api-kind">error</span><span class="api-name">Broken</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">suberror</span> <span class="tok-n">Broken</span> {</code>
-<span class="api-derive">Derives @debug.Debug · Implements Show</span>
+<span class="api-derive">Derives @debug.Debug · Implements Show · Implements @moonward.ErrorClassified</span>
 <div class="api-doc"><p>Structural corruption in the input, such as a truncated message or an invalid field encoding.</p></div>
 <div class="api-variant"><span>Broken(String)</span></div>
 </article>
 <article class="api-item" id="proto-exceeded">
 <div class="api-item-head"><span class="api-kind">error</span><span class="api-name">Exceeded</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">suberror</span> <span class="tok-n">Exceeded</span> {</code>
-<span class="api-derive">Derives @debug.Debug · Implements Show</span>
+<span class="api-derive">Derives @debug.Debug · Implements Show · Implements @moonward.ErrorClassified</span>
 <div class="api-doc"><p>A configured limit was exceeded while reading or lowering. Carries the <code>limit</code>, the observed <code>got</code> value and <code>what</code> was being measured.</p></div>
 <div class="api-variant"><span>Exceeded(limit~ : Int32, got~ : Int32, what~ : String)</span></div>
 </article>
 <article class="api-item" id="proto-refused">
 <div class="api-item-head"><span class="api-kind">error</span><span class="api-name">Refused</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">suberror</span> <span class="tok-n">Refused</span> {</code>
-<span class="api-derive">Derives @debug.Debug · Implements Show</span>
+<span class="api-derive">Derives @debug.Debug · Implements Show · Implements @moonward.ErrorClassified</span>
 <div class="api-doc"><p>A refusal carrying a human-readable reason: malformed wire bytes, an unsupported operator, or a model that fails verification.</p></div>
 <div class="api-variant"><span>Refused(String)</span></div>
 </article>
@@ -497,18 +773,28 @@
 <section class="api-pkg" id="pkg-verify">
 <div class="api-pkg-head"><h2>verify</h2><code>moonbitstack/moononnx/verify</code></div>
 <p class="api-pkg-desc" data-en="Opset range checks, SSA order and static dtype and shape inference for a decoded model." data-zh="对解码后的模型做 opset 范围检查、SSA 顺序检查与静态数据类型/形状推断。">Opset range checks, SSA order and static dtype and shape inference for a decoded model.</p>
-<div class="api-group-title">Functions · 2</div>
+<div class="api-group-title">Functions · 4</div>
+<article class="api-item" id="verify-check-runtime-shapes">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">check_runtime_shapes</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> check_runtime_shapes(<span class="tok-n">Map</span>[<span class="tok-n">String</span>, SymShape], <span class="tok-n">Map</span>[<span class="tok-n">String</span>, <span class="tok-n">Array</span>[<span class="tok-n">Int64</span>]]) -&gt; <span class="tok-n">Map</span>[<span class="tok-n">String</span>, <span class="tok-n">Int64</span>] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Validates concrete runtime input shapes against the inferred symbolic shapes and returns the unified dimension variable bindings.</p></div>
+</article>
 <article class="api-item" id="verify-infer-shapes">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">infer_shapes</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> infer_shapes(@proto.<span class="tok-n">ModelProto</span>) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
 <div class="api-doc"><p>Runs <code>verify_model</code> and returns a copy of <code>model</code> with inferred tensor shapes/dtypes populated in <code>graph.value_info</code>.</p></div>
 </article>
+<article class="api-item" id="verify-infer-symbolic-shapes">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">infer_symbolic_shapes</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> infer_symbolic_shapes(@proto.<span class="tok-n">ModelProto</span>) -&gt; <span class="tok-n">Map</span>[<span class="tok-n">String</span>, SymShape] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Propagates symbolic affine dimensions through the ONNX graph and checks equality constraints at <code>MatMul</code>, <code>Gemm</code>, and elementwise boundaries.</p></div>
+</article>
 <article class="api-item" id="verify-verify-model">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">verify_model</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> verify_model(@proto.<span class="tok-n">ModelProto</span>, min_opset? : <span class="tok-n">Int64</span>, max_opset? : <span class="tok-n">Int64</span>) -&gt; <span class="tok-n">VerifyReport</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
-<div class="api-doc"><p>Verifies ONNX IR version, opset bounds, topological SSA order, and tensor shapes/dtypes across the graph.</p></div>
+<div class="api-doc"><p>Verifies ONNX IR version, opset bounds, local functions, topological SSA order, and tensor shapes/dtypes across the graph.</p></div>
 </article>
-<div class="api-group-title">Types · 2</div>
+<div class="api-group-title">Types · 4</div>
 <article class="api-item" id="verify-shapeinfo">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">ShapeInfo</span></div>
 <code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> <span class="tok-n">ShapeInfo</span> {</code>
@@ -516,21 +802,88 @@
 <div class="api-doc"><p>Inferred element type and dimensions of one graph value; dynamic dimensions appear as <code>-1</code>.</p></div>
 <div class="api-fields"><div class="api-field"><b>dtype : @proto.DataType</b><span></span></div><div class="api-field"><b>dims : Array[Int64]</b><span></span></div></div>
 </article>
+<article class="api-item" id="verify-symexpr">
+<div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">SymExpr</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">enum</span> SymExpr {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Symbolic affine expression for dynamic tensor dimensions (<code>B</code>, <code>S1 + S2</code>, <code>B * H</code>, <code>H // 2</code>).</p></div>
+<div class="api-variant"><span>Lit(Int64)</span><span>Var(String)</span><span>Add(SymExpr, SymExpr)</span><span>Mul(SymExpr, SymExpr)</span><span>FloorDiv(SymExpr, Int64)</span></div>
+</article>
+<article class="api-item" id="verify-symshape">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">SymShape</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> SymShape {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Symbolic tensor shape pairing element type with symbolic dimension expressions.</p></div>
+<div class="api-fields"><div class="api-field"><b>dtype : @proto.DataType</b><span></span></div><div class="api-field"><b>dims : Array[SymExpr]</b><span></span></div></div>
+</article>
 <article class="api-item" id="verify-verifyreport">
 <div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">VerifyReport</span></div>
 <code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> <span class="tok-n">VerifyReport</span> {</code>
 <div class="api-doc"><p>Result of <code>verify_model</code>: effective ONNX opset, inferred shapes by value name, and node count.</p></div>
 <div class="api-fields"><div class="api-field"><b>opset : Int64</b><span></span></div><div class="api-field"><b>shapes : Map[String, ShapeInfo]</b><span></span></div><div class="api-field"><b>node_count : Int32</b><span></span></div></div>
 </article>
+<div class="api-group-title">Methods · 3</div>
+<article class="api-item" id="verify-symexpr-eval">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">SymExpr::eval</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> SymExpr::eval(<span class="tok-n">Self</span>, <span class="tok-n">Map</span>[<span class="tok-n">String</span>, <span class="tok-n">Int64</span>]) -&gt; <span class="tok-n">Int64</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Evaluates a symbolic dimension expression under concrete <code>bindings</code>.</p></div>
+</article>
+<article class="api-item" id="verify-symexpr-simplify">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">SymExpr::simplify</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> SymExpr::simplify(<span class="tok-n">Self</span>) -&gt; <span class="tok-n">Self</span></code>
+<span class="api-derive">Implements Show</span>
+<div class="api-doc"><p>Simplifies a symbolic dimension expression algebraically.</p></div>
+</article>
+<article class="api-item" id="verify-verifyreport-shape">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">VerifyReport::shape</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> <span class="tok-n">VerifyReport</span>::shape(<span class="tok-n">Self</span>, <span class="tok-n">String</span>) -&gt; <span class="tok-n">ShapeInfo</span>?</code>
+<div class="api-doc"><p>Looks up the inferred <code>ShapeInfo</code> for a tensor value name.</p></div>
+</article>
 </section>
 <section class="api-pkg" id="pkg-pass">
 <div class="api-pkg-head"><h2>pass</h2><code>moonbitstack/moononnx/pass</code></div>
 <p class="api-pkg-desc" data-en="Inference graph simplification: Identity/Dropout removal, Conv+BatchNorm fusion, and dead-node elimination." data-zh="推理图简化遍：移除 Identity/Dropout、融合 Conv+BatchNorm 与死节点消除。">Inference graph simplification: Identity/Dropout removal, Conv+BatchNorm fusion, and dead-node elimination.</p>
-<div class="api-group-title">Functions · 1</div>
+<div class="api-group-title">Functions · 3</div>
+<article class="api-item" id="pass-optimize-egglog">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">optimize_egglog</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> optimize_egglog(@proto.<span class="tok-n">ModelProto</span>, config? : OptimizeConfig) -&gt; (@proto.<span class="tok-n">ModelProto</span>, LiftStats)</code>
+<div class="api-doc"><p>Builds an <code>@egraph.Egglog</code> relational database over the graph nodes and lifts fragmented operator chains (<code>Div+Erf+Add+Mul</code> -&gt; <code>Gelu</code>, <code>Pow+ReduceMean+Add+Sqrt+Div+Mul</code> -&gt; <code>RmsNormalization</code>, <code>MatMul+Scale+Softmax+MatMul</code> -&gt; <code>Attention</code>).</p></div>
+</article>
 <article class="api-item" id="pass-simplify">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">simplify</span></div>
-<code class="api-sig"><span class="tok-k">fn</span> simplify(@proto.<span class="tok-n">ModelProto</span>) -&gt; @proto.<span class="tok-n">ModelProto</span></code>
+<code class="api-sig"><span class="tok-k">fn</span> simplify(@proto.<span class="tok-n">ModelProto</span>, config? : OptimizeConfig) -&gt; @proto.<span class="tok-n">ModelProto</span></code>
 <div class="api-doc"><p>Eliminates <code>Identity</code>/<code>Dropout</code> nodes, fuses adjacent <code>Conv + BatchNormalization</code> pairs, and prunes dead nodes unreachable from <code>graph.output</code>.</p></div>
+</article>
+<article class="api-item" id="pass-upgrade-opset">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">upgrade_opset</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> upgrade_opset(@proto.<span class="tok-n">ModelProto</span>, target_opset? : <span class="tok-n">Int64</span>) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Upgrades legacy ONNX opset 11–17 graphs toward opset 18–22 by migrating attribute-encoded parameters (<code>axes</code>, <code>split</code>, <code>pads</code>, <code>min</code>, <code>max</code>) into constant input <code>TensorProto</code> initializers.</p></div>
+</article>
+<div class="api-group-title">Types · 3</div>
+<article class="api-item" id="pass-optimize-config">
+<div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">optimize_config</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">let</span> optimize_config : OptimizeConfig</code>
+<div class="api-doc"><p>Default optimization settings for inference graph simplification.</p></div>
+</article>
+<article class="api-item" id="pass-liftstats">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">LiftStats</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> LiftStats {</code>
+<span class="api-derive">Derives Eq</span>
+<div class="api-doc"><p>Summary of an equality-saturation pattern-lifting run.</p></div>
+<div class="api-fields"><div class="api-field"><b>gelu_lifted : Int32</b><span></span></div><div class="api-field"><b>rmsnorm_lifted : Int32</b><span></span></div><div class="api-field"><b>layernorm_lifted : Int32</b><span></span></div><div class="api-field"><b>attention_lifted : Int32</b><span></span></div><div class="api-field"><b>egraph_classes : Int32</b><span></span></div></div>
+</article>
+<article class="api-item" id="pass-optimizeconfig">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">OptimizeConfig</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> OptimizeConfig {</code>
+<span class="api-derive">Derives Eq</span>
+<div class="api-doc"><p>Graph optimization configuration merged via <code>@moonknob.Merge</code>.</p></div>
+<div class="api-fields"><div class="api-field"><b>fuse_conv_bn : Bool</b><span></span></div><div class="api-field"><b>drop_identity : Bool</b><span></span></div><div class="api-field"><b>eliminate_dead : Bool</b><span></span></div><div class="api-field"><b>fold_shapes : Bool</b><span></span></div><div class="api-field"><b>egraph_iters : Int32</b><span></span></div></div>
+</article>
+<div class="api-group-title">Methods · 1</div>
+<article class="api-item" id="pass-optimizeconfig-resolve">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">OptimizeConfig::resolve</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> OptimizeConfig::resolve(config? : <span class="tok-n">Self</span>, fuse_conv_bn? : <span class="tok-n">Bool</span>, drop_identity? : <span class="tok-n">Bool</span>, eliminate_dead? : <span class="tok-n">Bool</span>, fold_shapes? : <span class="tok-n">Bool</span>, egraph_iters? : <span class="tok-n">Int32</span>, wins? : @moonknob.Wins) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Resolves <code>OptimizeConfig</code> using <code>@moonknob.Merge</code> precedence.</p></div>
 </article>
 </section>
 <section class="api-pkg" id="pkg-lower">
@@ -562,10 +915,200 @@
 <div class="api-fields"><div class="api-field"><b><code class="api-sig" style="margin:0;display:inline"><span class="tok-k">fn</span> supports(<span class="tok-n">Self</span>, <span class="tok-n">String</span>, <span class="tok-n">String</span>) -&gt; <span class="tok-n">Bool</span></code></b><span></span></div><div class="api-field"><b><code class="api-sig" style="margin:0;display:inline"><span class="tok-k">fn</span> lower(<span class="tok-n">Self</span>, @proto.<span class="tok-n">NodeProto</span>, <span class="tok-n">Array</span>[@tensor.Tensor], @graph.Ctx) -&gt; <span class="tok-n">Array</span>[@tensor.Tensor] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code></b><span></span></div></div>
 </article>
 </section>
+<section class="api-pkg" id="pkg-quant">
+<div class="api-pkg-head"><h2>quant</h2><code>moonbitstack/moononnx/quant</code></div>
+<p class="api-pkg-desc" data-en="Model-level INT8 QDQ dynamic and static calibration quantization." data-zh="模型级 INT8 QDQ 动态与静态校准量化。">Model-level INT8 QDQ dynamic and static calibration quantization.</p>
+<div class="api-group-title">Functions · 4</div>
+<article class="api-item" id="quant-compute-qdq-params">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">compute_qdq_params</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> compute_qdq_params(ArrayView[<span class="tok-n">Float</span>], symmetric? : <span class="tok-n">Bool</span>, method_? : CalibMethod) -&gt; QuantParams</code>
+<div class="api-doc"><p>Computes affine quantization parameters for a slice of floating-point values.</p></div>
+</article>
+<article class="api-item" id="quant-qdq-roundtrip-f32">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">qdq_roundtrip_f32</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> qdq_roundtrip_f32(<span class="tok-n">Float</span>, QuantParams) -&gt; <span class="tok-n">Float</span></code>
+<div class="api-doc"><p>Quantizes a single floating-point value using <code>QuantParams</code> and dequantizes it back.</p></div>
+</article>
+<article class="api-item" id="quant-quantize-dynamic">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">quantize_dynamic</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> quantize_dynamic(@proto.<span class="tok-n">ModelProto</span>, config? : QuantConfig) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Applies dynamic weight-only INT8 quantization to <code>MatMul</code>/<code>Gemm</code> nodes, inserting <code>DynamicQuantizeLinear</code> and <code>MatMulInteger</code> nodes.</p></div>
+</article>
+<article class="api-item" id="quant-quantize-static">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">quantize_static</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> quantize_static(@proto.<span class="tok-n">ModelProto</span>, <span class="tok-n">Map</span>[<span class="tok-n">String</span>, QuantParams], config? : QuantConfig) -&gt; @proto.<span class="tok-n">ModelProto</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Applies static QDQ (QuantizeLinear–DequantizeLinear) rewriting using calibrated activation <code>QuantParams</code>.</p></div>
+</article>
+<div class="api-group-title">Types · 5</div>
+<article class="api-item" id="quant-quant-config">
+<div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">quant_config</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">let</span> quant_config : QuantConfig</code>
+<div class="api-doc"><p>Default symmetric MinMax quantization configuration.</p></div>
+</article>
+<article class="api-item" id="quant-calibmethod">
+<div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">CalibMethod</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">enum</span> CalibMethod {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Activation calibration algorithm for static QDQ quantization.</p></div>
+<div class="api-variant"><span>MinMax</span><span>Entropy</span><span>Percentile(Double)</span></div>
+</article>
+<article class="api-item" id="quant-calibrationcollector">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">CalibrationCollector</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> CalibrationCollector {</code>
+<div class="api-doc"><p>Accumulates activation observations per tensor name during static calibration.</p></div>
+<div class="api-fields"><div class="api-field"><b>samples : Map[String, Array[Float]]</b><span></span></div><div class="api-field"><b>method_ : CalibMethod</b><span></span></div><div class="api-field"><b>symmetric : Bool</b><span></span></div></div>
+</article>
+<article class="api-item" id="quant-quantconfig">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">QuantConfig</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> QuantConfig {</code>
+<span class="api-derive">Derives Eq</span>
+<div class="api-doc"><p>Configuration for model-level INT8 QDQ quantization merged via <code>@moonknob.Merge</code>.</p></div>
+<div class="api-fields"><div class="api-field"><b>symmetric : Bool</b><span></span></div><div class="api-field"><b>smooth_alpha : Double</b><span></span></div><div class="api-field"><b>per_channel : Bool</b><span></span></div><div class="api-field"><b>method_ : CalibMethod</b><span></span></div></div>
+</article>
+<article class="api-item" id="quant-quantparams">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">QuantParams</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> QuantParams {</code>
+<span class="api-derive">Derives Eq, @debug.Debug</span>
+<div class="api-doc"><p>Symmetric or asymmetric affine quantization parameters <code>(scale, zero_point)</code>.</p></div>
+<div class="api-fields"><div class="api-field"><b>scale : Float</b><span></span></div><div class="api-field"><b>zero_point : Int32</b><span></span></div><div class="api-field"><b>qmin : Int32</b><span></span></div><div class="api-field"><b>qmax : Int32</b><span></span></div></div>
+</article>
+<div class="api-group-title">Methods · 4</div>
+<article class="api-item" id="quant-calibrationcollector-finalize">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">CalibrationCollector::finalize</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> CalibrationCollector::finalize(<span class="tok-n">Self</span>) -&gt; <span class="tok-n">Map</span>[<span class="tok-n">String</span>, QuantParams]</code>
+<div class="api-doc"><p>Finalizes collected activation histograms into per-tensor <code>QuantParams</code>.</p></div>
+</article>
+<article class="api-item" id="quant-calibrationcollector-new">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">CalibrationCollector::new</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> CalibrationCollector::new(method_? : CalibMethod, symmetric? : <span class="tok-n">Bool</span>) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Creates a new <code>CalibrationCollector</code>.</p></div>
+</article>
+<article class="api-item" id="quant-calibrationcollector-observe">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">CalibrationCollector::observe</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> CalibrationCollector::observe(<span class="tok-n">Self</span>, <span class="tok-n">String</span>, ArrayView[<span class="tok-n">Float</span>]) -&gt; Unit</code>
+<div class="api-doc"><p>Records a batch of floating-point activation samples for <code>name</code>.</p></div>
+</article>
+<article class="api-item" id="quant-quantconfig-resolve">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">QuantConfig::resolve</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> QuantConfig::resolve(config? : <span class="tok-n">Self</span>, symmetric? : <span class="tok-n">Bool</span>, smooth_alpha? : <span class="tok-n">Double</span>, per_channel? : <span class="tok-n">Bool</span>, method_? : CalibMethod, wins? : @moonknob.Wins) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Resolves <code>QuantConfig</code> using <code>@moonknob.Merge</code> precedence.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-exec">
+<div class="api-pkg-head"><h2>exec</h2><code>moonbitstack/moononnx/exec</code></div>
+<p class="api-pkg-desc" data-en="Multi-provider InferenceSession, acyclic graph partitioner, and IoBinding." data-zh="多执行提供者推理会话、无环子图切分器与 IoBinding。">Multi-provider InferenceSession, acyclic graph partitioner, and IoBinding.</p>
+<div class="api-group-title">Functions · 1</div>
+<article class="api-item" id="exec-partition-graph">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">partition_graph</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> partition_graph(@proto.<span class="tok-n">GraphProto</span>, <span class="tok-n">Array</span>[&amp;ExecutionProvider]) -&gt; <span class="tok-n">Array</span>[SubGraphPartition] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Partitions a graph's nodes across <code>providers</code> in priority order, returning contiguous non-overlapping segments covering <code>[0, nodes.length())</code>.</p></div>
+</article>
+<div class="api-group-title">Types · 6</div>
+<article class="api-item" id="exec-session-config">
+<div class="api-item-head"><span class="api-kind">enum</span><span class="api-name">session_config</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">let</span> session_config : SessionConfig</code>
+<div class="api-doc"><p>Default inference session settings.</p></div>
+</article>
+<article class="api-item" id="exec-ggmlprovider">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">GgmlProvider</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> GgmlProvider {</code>
+<div class="api-doc"><p>Wraps any <code>&amp;@backend.Backend</code> (e.g. <code>moonggml/cpu</code>, <code>moonggml/wgpu</code>, or <code>moonwnpu</code>) as an <code>ExecutionProvider</code> with zero circular dependencies.</p></div>
+<div class="api-fields"><div class="api-field"><b>provider_name : String</b><span></span></div><div class="api-field"><b>inner : &amp;@backend.Backend</b><span></span></div><div class="api-field"><b>supported_ops : Array[String]?</b><span></span></div></div>
+</article>
+<article class="api-item" id="exec-inferencesession">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">InferenceSession</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> InferenceSession {</code>
+<div class="api-doc"><p>High-level multi-provider ONNX inference session.</p></div>
+<div class="api-fields"><div class="api-field"><b>model : @proto.ModelProto</b><span></span></div><div class="api-field"><b>providers : Array[&amp;ExecutionProvider]</b><span></span></div><div class="api-field"><b>partitions : Array[SubGraphPartition]</b><span></span></div><div class="api-field"><b>config : SessionConfig</b><span></span></div><div class="api-field"><b>custom : Array[&amp;@lower.OpLowerer]</b><span></span></div></div>
+</article>
+<article class="api-item" id="exec-iobinding">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">IoBinding</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> IoBinding {</code>
+<div class="api-doc"><p>Named input/output tensor binding container for <code>InferenceSession</code>.</p></div>
+<div class="api-fields"><div class="api-field"><b>inputs : Map[String, @tensor.Tensor]</b><span></span></div><div class="api-field"><b>outputs : Map[String, @tensor.Tensor]</b><span></span></div></div>
+</article>
+<article class="api-item" id="exec-sessionconfig">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">SessionConfig</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(all) <span class="tok-k">struct</span> SessionConfig {</code>
+<span class="api-derive">Derives Eq</span>
+<div class="api-doc"><p>Configuration for <code>InferenceSession</code> merged via <code>@moonknob.Merge</code>.</p></div>
+<div class="api-fields"><div class="api-field"><b>optimize : Bool</b><span></span></div><div class="api-field"><b>verify : Bool</b><span></span></div><div class="api-field"><b>arena : Bool</b><span></span></div></div>
+</article>
+<article class="api-item" id="exec-subgraphpartition">
+<div class="api-item-head"><span class="api-kind">struct</span><span class="api-name">SubGraphPartition</span></div>
+<code class="api-sig"><span class="tok-k">pub</span> <span class="tok-k">struct</span> SubGraphPartition {</code>
+<div class="api-doc"><p>Contiguous acyclic segment of graph nodes assigned to one <code>ExecutionProvider</code>.</p></div>
+<div class="api-fields"><div class="api-field"><b>provider_index : Int32</b><span></span></div><div class="api-field"><b>provider_name : String</b><span></span></div><div class="api-field"><b>start_node : Int32</b><span></span></div><div class="api-field"><b>end_node : Int32</b><span></span></div></div>
+</article>
+<div class="api-group-title">Methods · 10</div>
+<article class="api-item" id="exec-ggmlprovider-cpu-simd">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">GgmlProvider::cpu_simd</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> GgmlProvider::cpu_simd(vector? : <span class="tok-n">Bool</span>) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Creates the default CPU SIMD <code>ExecutionProvider</code>.</p></div>
+</article>
+<article class="api-item" id="exec-ggmlprovider-new">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">GgmlProvider::new</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> GgmlProvider::new(<span class="tok-n">String</span>, &amp;@backend.Backend, supported_ops? : <span class="tok-n">Array</span>[<span class="tok-n">String</span>]) -&gt; <span class="tok-n">Self</span></code>
+<span class="api-derive">Implements ExecutionProvider</span>
+<div class="api-doc"><p>Creates a <code>GgmlProvider</code> wrapping a <code>moonggml</code> backend.</p></div>
+</article>
+<article class="api-item" id="exec-inferencesession-from-model">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">InferenceSession::from_model</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> InferenceSession::from_model(@proto.<span class="tok-n">ModelProto</span>, providers? : <span class="tok-n">Array</span>[&amp;ExecutionProvider], config? : SessionConfig, custom? : <span class="tok-n">Array</span>[&amp;@lower.<span class="tok-n">OpLowerer</span>]) -&gt; <span class="tok-n">Self</span> <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Builds an <code>InferenceSession</code> from a <code>ModelProto</code>, optionally verifying, simplifying, and partitioning across <code>providers</code>.</p></div>
+</article>
+<article class="api-item" id="exec-inferencesession-partitions">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">InferenceSession::partitions</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> InferenceSession::partitions(<span class="tok-n">Self</span>) -&gt; <span class="tok-n">Array</span>[SubGraphPartition]</code>
+<div class="api-doc"><p>Returns the provider partitions computed for this session's graph.</p></div>
+</article>
+<article class="api-item" id="exec-inferencesession-run">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">InferenceSession::run</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> InferenceSession::run(<span class="tok-n">Self</span>, <span class="tok-n">Map</span>[<span class="tok-n">String</span>, @tensor.Tensor]) -&gt; <span class="tok-n">Map</span>[<span class="tok-n">String</span>, @tensor.Tensor] <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Runs inference on the provided named input tensors and returns named output tensors.</p></div>
+</article>
+<article class="api-item" id="exec-inferencesession-run-bound">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">InferenceSession::run_bound</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> InferenceSession::run_bound(<span class="tok-n">Self</span>, IoBinding) -&gt; Unit <span class="tok-k">raise</span> @proto.<span class="tok-n">Refused</span></code>
+<div class="api-doc"><p>Executes inference using an <code>IoBinding</code> container, populating <code>binding.outputs</code>.</p></div>
+</article>
+<article class="api-item" id="exec-iobinding-bind-input">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">IoBinding::bind_input</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> IoBinding::bind_input(<span class="tok-n">Self</span>, <span class="tok-n">String</span>, @tensor.Tensor) -&gt; Unit</code>
+<div class="api-doc"><p>Binds an input tensor by graph input name.</p></div>
+</article>
+<article class="api-item" id="exec-iobinding-get-output">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">IoBinding::get_output</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> IoBinding::get_output(<span class="tok-n">Self</span>, <span class="tok-n">String</span>) -&gt; @tensor.Tensor?</code>
+<div class="api-doc"><p>Reads a bound output tensor by graph output name.</p></div>
+</article>
+<article class="api-item" id="exec-iobinding-new">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">IoBinding::new</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> IoBinding::new() -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Creates an empty <code>IoBinding</code>.</p></div>
+</article>
+<article class="api-item" id="exec-sessionconfig-resolve">
+<div class="api-item-head"><span class="api-kind">method</span><span class="api-name">SessionConfig::resolve</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> SessionConfig::resolve(config? : <span class="tok-n">Self</span>, optimize? : <span class="tok-n">Bool</span>, verify? : <span class="tok-n">Bool</span>, arena? : <span class="tok-n">Bool</span>, wins? : @moonknob.Wins) -&gt; <span class="tok-n">Self</span></code>
+<div class="api-doc"><p>Resolves <code>SessionConfig</code> using <code>@moonknob.Merge</code> precedence.</p></div>
+</article>
+<div class="api-group-title">Traits · 1</div>
+<article class="api-item" id="exec-executionprovider">
+<div class="api-item-head"><span class="api-kind">trait</span><span class="api-name">ExecutionProvider</span></div>
+<code class="api-sig"><span class="tok-k">pub</span>(open) <span class="tok-k">trait</span> ExecutionProvider {</code>
+<div class="api-doc"><p>Open seam for pluggable execution providers (<code>CpuSimd</code>, <code>WebGpu</code>, <code>WebNn</code>, or custom NPU backends).</p></div>
+<div class="api-fields"><div class="api-field"><b><code class="api-sig" style="margin:0;display:inline"><span class="tok-k">fn</span> name(<span class="tok-n">Self</span>) -&gt; <span class="tok-n">String</span></code></b><span></span></div><div class="api-field"><b><code class="api-sig" style="margin:0;display:inline"><span class="tok-k">fn</span> supports(<span class="tok-n">Self</span>, <span class="tok-n">String</span>, <span class="tok-n">String</span>) -&gt; <span class="tok-n">Bool</span></code></b><span></span></div><div class="api-field"><b><code class="api-sig" style="margin:0;display:inline"><span class="tok-k">fn</span> backend(<span class="tok-n">Self</span>) -&gt; &amp;@backend.Backend</code></b><span></span></div></div>
+</article>
+</section>
 <section class="api-pkg" id="pkg-laws">
 <div class="api-pkg-head"><h2>laws</h2><code>moonbitstack/moononnx/laws</code></div>
 <p class="api-pkg-desc" data-en="Formal invariants proved with `moon prove src/laws` and mirrored by tests." data-zh="由 `moon prove src/laws` 形式化证明、并由测试映照的不变量。">Formal invariants proved with `moon prove src/laws` and mirrored by tests.</p>
-<div class="api-group-title">Functions · 7</div>
+<div class="api-group-title">Functions · 11</div>
+<article class="api-item" id="laws-block-quant-divisible">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">block_quant_divisible</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> block_quant_divisible(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Int32</span></code>
+<div class="api-doc"><p>Opset 21 block quantization preserves exact block count when <code>axis_dim</code> is divisible by <code>block_size</code>.</p></div>
+</article>
 <article class="api-item" id="laws-conv-output-dim-positive">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">conv_output_dim_positive</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> conv_output_dim_positive(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Int32</span></code>
@@ -586,6 +1129,16 @@
 <code class="api-sig"><span class="tok-k">fn</span> opset_range_valid(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Bool</span></code>
 <div class="api-doc"><p>Validates that an ONNX opset version lies within the inclusive <code>[min_op, max_op]</code> range.</p></div>
 </article>
+<article class="api-item" id="laws-partition-acyclic-ordered">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">partition_acyclic_ordered</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> partition_acyclic_ordered(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Bool</span></code>
+<div class="api-doc"><p>Contiguous provider partition segments <code>[s1, e1)</code> followed by <code>[e1, e2)</code> are strictly ordered and acyclic.</p></div>
+</article>
+<article class="api-item" id="laws-qdq-clamp-idempotent">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">qdq_clamp_idempotent</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> qdq_clamp_idempotent(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Int32</span></code>
+<div class="api-doc"><p>Clamping a quantized integer into <code>[qmin, qmax]</code> is idempotent.</p></div>
+</article>
 <article class="api-item" id="laws-reshape-neg1-divisible">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">reshape_neg1_divisible</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> reshape_neg1_divisible(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Int32</span></code>
@@ -595,6 +1148,11 @@
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">reverse_axis_involution</span></div>
 <code class="api-sig"><span class="tok-k">fn</span> reverse_axis_involution(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Int32</span></code>
 <div class="api-doc"><p>Reversing an axis index twice (<code>rank - 1 - (rank - 1 - axis)</code>) returns <code>axis</code>.</p></div>
+</article>
+<article class="api-item" id="laws-sym-affine-monotone">
+<div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">sym_affine_monotone</span></div>
+<code class="api-sig"><span class="tok-k">fn</span> sym_affine_monotone(<span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>, <span class="tok-n">Int32</span>) -&gt; <span class="tok-n">Bool</span></code>
+<div class="api-doc"><p>Affine symbolic dimension <code>a * x + b</code> is strictly monotone for <code>a &gt;= 1</code>.</p></div>
 </article>
 <article class="api-item" id="laws-tensor-byte-len-exact">
 <div class="api-item-head"><span class="api-kind">fn</span><span class="api-name">tensor_byte_len_exact</span></div>

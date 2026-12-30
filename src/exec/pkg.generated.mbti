@@ -1,0 +1,72 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moononnx/exec"
+
+import {
+  "moonbitstack/moonggml/backend",
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/moonknob",
+  "moonbitstack/moononnx/lower",
+  "moonbitstack/moononnx/proto",
+}
+
+// Values
+pub fn partition_graph(@proto.GraphProto, Array[&ExecutionProvider]) -> Array[SubGraphPartition] raise @proto.Refused
+
+pub let session_config : SessionConfig
+
+// Errors
+
+// Types and methods
+pub struct GgmlProvider {
+  provider_name : String
+  inner : &@backend.Backend
+  supported_ops : Array[String]?
+}
+pub fn GgmlProvider::cpu_simd(vector? : Bool) -> Self
+pub fn GgmlProvider::new(String, &@backend.Backend, supported_ops? : Array[String]) -> Self
+pub impl ExecutionProvider for GgmlProvider
+
+pub struct InferenceSession {
+  model : @proto.ModelProto
+  providers : Array[&ExecutionProvider]
+  partitions : Array[SubGraphPartition]
+  config : SessionConfig
+  custom : Array[&@lower.OpLowerer]
+}
+pub fn InferenceSession::from_model(@proto.ModelProto, providers? : Array[&ExecutionProvider], config? : SessionConfig, custom? : Array[&@lower.OpLowerer]) -> Self raise @proto.Refused
+pub fn InferenceSession::partitions(Self) -> Array[SubGraphPartition]
+pub fn InferenceSession::run(Self, Map[String, @tensor.Tensor]) -> Map[String, @tensor.Tensor] raise @proto.Refused
+pub fn InferenceSession::run_bound(Self, IoBinding) -> Unit raise @proto.Refused
+
+pub struct IoBinding {
+  inputs : Map[String, @tensor.Tensor]
+  outputs : Map[String, @tensor.Tensor]
+}
+pub fn IoBinding::bind_input(Self, String, @tensor.Tensor) -> Unit
+#alias("_[_]")
+pub fn IoBinding::get_output(Self, String) -> @tensor.Tensor?
+pub fn IoBinding::new() -> Self
+
+#derive(Eq)
+pub(all) struct SessionConfig {
+  optimize : Bool
+  verify : Bool
+  arena : Bool
+}
+pub fn SessionConfig::resolve(config? : Self, optimize? : Bool, verify? : Bool, arena? : Bool, wins? : @moonknob.Wins) -> Self
+
+pub struct SubGraphPartition {
+  provider_index : Int32
+  provider_name : String
+  start_node : Int32
+  end_node : Int32
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait ExecutionProvider {
+  fn name(Self) -> String
+  fn supports(Self, String, String) -> Bool
+  fn backend(Self) -> &@backend.Backend
+}

@@ -1,9 +1,55 @@
 // Copyright 2026 Leo Cheng
 // SPDX-License-Identifier: Apache-2.0
 
-// Inference-time ONNX graph simplification: removes `Identity`/`Dropout`,
-// folds `Conv + BatchNormalization` into a single biased `Conv`, and performs
-// dead-node elimination backwards from graph outputs.
+///|
+/// Graph optimization configuration merged via `@moonknob.Merge`.
+#derive(Eq)
+pub(all) struct OptimizeConfig {
+  fuse_conv_bn : Bool
+  drop_identity : Bool
+  eliminate_dead : Bool
+  fold_shapes : Bool
+  egraph_iters : Int32
+}
+
+///|
+/// Default optimization settings for inference graph simplification.
+pub let optimize_config : OptimizeConfig = {
+  fuse_conv_bn: true,
+  drop_identity: true,
+  eliminate_dead: true,
+  fold_shapes: true,
+  egraph_iters: 8,
+}
+
+///|
+/// Resolves `OptimizeConfig` using `@moonknob.Merge` precedence.
+pub fn OptimizeConfig::resolve(
+  config? : OptimizeConfig,
+  fuse_conv_bn? : Bool,
+  drop_identity? : Bool,
+  eliminate_dead? : Bool,
+  fold_shapes? : Bool,
+  egraph_iters? : Int32,
+  wins~ : @moonknob.Wins = @moonknob.Extra,
+) -> OptimizeConfig {
+  let m = @moonknob.Merge::new(wins)
+  let base = match config {
+    Some(c) => c
+    None => optimize_config
+  }
+  {
+    fuse_conv_bn: m.pick("fuse_conv_bn", base.fuse_conv_bn, fuse_conv_bn),
+    drop_identity: m.pick("drop_identity", base.drop_identity, drop_identity),
+    eliminate_dead: m.pick(
+      "eliminate_dead",
+      base.eliminate_dead,
+      eliminate_dead,
+    ),
+    fold_shapes: m.pick("fold_shapes", base.fold_shapes, fold_shapes),
+    egraph_iters: m.pick("egraph_iters", base.egraph_iters, egraph_iters),
+  }
+}
 
 ///|
 fn find_init(
@@ -117,7 +163,10 @@ fn fuse_conv_bn(
 ///|
 /// Eliminates `Identity`/`Dropout` nodes, fuses adjacent `Conv + BatchNormalization`
 /// pairs, and prunes dead nodes unreachable from `graph.output`.
-pub fn simplify(model : @proto.ModelProto) -> @proto.ModelProto {
+pub fn simplify(
+  model : @proto.ModelProto,
+  config~ : OptimizeConfig = optimize_config,
+) -> @proto.ModelProto {
   let graph = match model.graph {
     Some(g) => g
     None => return model
@@ -147,21 +196,40 @@ pub fn simplify(model : @proto.ModelProto) -> @proto.ModelProto {
       }
     })
     let cur : @proto.NodeProto = { ..node, input: mapped_in, }
-    if (cur.op_type == "Identity" || cur.op_type == "Dropout") &&
+    if config.drop_identity &&
+      (cur.op_type == "Identity" || cur.op_type == "Dropout") &&
       !cur.input.is_empty() &&
       !cur.output.is_empty() {
       aliases[cur.output[0]] = cur.input[0]
       continue
     }
-    // Check Conv + BatchNormalization fusion.
-    if cur.op_type == "BatchNormalization" &&
+    // Fold constant `Shape` of an initializer tensor into an INT64 initializer.
+    if config.fold_shapes &&
+      cur.op_type == "Shape" &&
+      cur.input.length() == 1 &&
+      cur.output.length() == 1 {
+      match find_init(inits, cur.input[0]) {
+        Some(src_t) => {
+          inits.push(
+            @proto.TensorProto::from_i64(
+              name=cur.output[0],
+              dims=[src_t.dims.length().to_int64()],
+              data=src_t.dims.copy(),
+            ),
+          )
+          continue
+        }
+        None => ()
+      }
+    }
+    if config.fuse_conv_bn &&
+      cur.op_type == "BatchNormalization" &&
       !kept.is_empty() &&
       !cur.input.is_empty() {
       let prev = kept[kept.length() - 1]
       if prev.op_type == "Conv" &&
         !prev.output.is_empty() &&
         prev.output[0] == cur.input[0] {
-        // Ensure prev's output is only consumed by this BN node.
         let mut uses = 0
         for other in graph.node {
           for inp in other.input {
@@ -188,7 +256,6 @@ pub fn simplify(model : @proto.ModelProto) -> @proto.ModelProto {
     kept.push(cur)
   }
 
-  // Rewire graph outputs through aliases.
   let new_outputs : Array[@proto.ValueInfoProto] = Array::makei(
     graph.output.length(),
     fn(i) {
@@ -197,7 +264,18 @@ pub fn simplify(model : @proto.ModelProto) -> @proto.ModelProto {
     },
   )
 
-  // Dead-node elimination backwards from outputs.
+  if !config.eliminate_dead {
+    return {
+      ..model,
+      graph: Some({
+        ..graph,
+        node: kept,
+        initializer: inits,
+        output: new_outputs,
+      }),
+    }
+  }
+
   let live : Map[String, Bool] = Map([])
   for o in new_outputs {
     live[o.name] = true
@@ -228,7 +306,6 @@ pub fn simplify(model : @proto.ModelProto) -> @proto.ModelProto {
     final_nodes.push(final_rev[j])
     j = j - 1
   }
-  // Keep only initializers still referenced by live nodes or outputs.
   let final_inits : Array[@proto.TensorProto] = []
   for init in inits {
     if live.contains(init.name) {

@@ -2,13 +2,53 @@
 package "moonbitstack/moononnx"
 
 import {
+  "moonbitstack/moonggml/graph",
+  "moonbitstack/moonggml/tensor",
+  "moonbitstack/moononnx/exec",
   "moonbitstack/moononnx/lower",
+  "moonbitstack/moononnx/pass",
   "moonbitstack/moononnx/proto",
+  "moonbitstack/moononnx/quant",
   "moonbitstack/moononnx/verify",
+  "moonbitstack/moonvar/slice",
 }
 
 // Values
-pub fn simplify(@proto.ModelProto) -> @proto.ModelProto
+pub fn check_runtime_shapes(Map[String, @verify.SymShape], Map[String, Array[Int64]]) -> Map[String, Int64] raise @proto.Refused
+
+pub fn compute_qdq_params(ArrayView[Float], symmetric? : Bool, method_? : @quant.CalibMethod) -> @quant.QuantParams
+
+pub fn decode_model(BytesView, max_depth? : Int32, limits? : @proto.DecodeLimits) -> @proto.ModelProto raise @proto.Refused
+
+pub fn decode_model_source(&@slice.ByteSource, limits? : @proto.DecodeLimits, inline_threshold? : Int64) -> @proto.LazyModel raise @proto.Refused
+
+pub fn encode_model(@proto.ModelProto) -> Bytes
+
+pub fn from_ggml(@graph.Graph, name? : String, opset? : Int64) -> @proto.ModelProto raise @proto.Refused
+
+pub fn infer_shapes(@proto.ModelProto) -> @proto.ModelProto raise @proto.Refused
+
+pub fn infer_symbolic_shapes(@proto.ModelProto) -> Map[String, @verify.SymShape] raise @proto.Refused
+
+pub fn optimize_egglog(@proto.ModelProto, config? : @pass.OptimizeConfig) -> (@proto.ModelProto, @pass.LiftStats)
+
+pub fn partition_graph(@proto.GraphProto, Array[&@exec.ExecutionProvider]) -> Array[@exec.SubGraphPartition] raise @proto.Refused
+
+pub fn qdq_roundtrip_f32(Float, @quant.QuantParams) -> Float
+
+pub fn quantize_dynamic(@proto.ModelProto, config? : @quant.QuantConfig) -> @proto.ModelProto raise @proto.Refused
+
+pub fn quantize_static(@proto.ModelProto, Map[String, @quant.QuantParams], config? : @quant.QuantConfig) -> @proto.ModelProto raise @proto.Refused
+
+pub fn read_lazy_tensor(&@slice.ByteSource, @proto.LazyTensorSpan) -> Bytes raise @proto.Refused
+
+pub fn simplify(@proto.ModelProto, config? : @pass.OptimizeConfig) -> @proto.ModelProto
+
+pub fn to_ggml(@proto.ModelProto, runtime_inputs? : Map[String, @tensor.Tensor], custom? : Array[&@lower.OpLowerer]) -> @lower.LoweredGraph raise @proto.Refused
+
+pub fn upgrade_opset(@proto.ModelProto, target_opset? : Int64) -> @proto.ModelProto raise @proto.Refused
+
+pub fn verify_model(@proto.ModelProto, min_opset? : Int64, max_opset? : Int64) -> @verify.VerifyReport raise @proto.Refused
 
 // Errors
 
@@ -21,15 +61,39 @@ pub using @proto {type AttributeProto}
 
 pub using @proto {type Broken}
 
+pub using @quant {type CalibMethod}
+
+pub using @quant {type CalibrationCollector}
+
 pub using @proto {type DataType}
+
+pub using @proto {type DecodeLimits}
 
 pub using @proto {type Dim}
 
 pub using @proto {type Exceeded}
 
+pub using @proto {type ExternalData}
+
+pub using @proto {type FunctionProto}
+
+pub using @exec {type GgmlProvider}
+
 pub using @proto {type GraphProto}
 
+pub using @exec {type InferenceSession}
+
+pub using @exec {type IoBinding}
+
+pub using @proto {type LazyModel}
+
+pub using @proto {type LazyTensorSpan}
+
+pub using @pass {type LiftStats}
+
 pub using @lower {type LoweredGraph}
+
+pub using @proto {type MapTypeProto}
 
 pub using @proto {type ModelProto}
 
@@ -37,11 +101,27 @@ pub using @proto {type NodeProto}
 
 pub using @proto {type OpsetId}
 
+pub using @pass {type OptimizeConfig}
+
+pub using @quant {type QuantConfig}
+
+pub using @quant {type QuantParams}
+
 pub using @proto {type Refused}
+
+pub using @exec {type SessionConfig}
 
 pub using @verify {type ShapeInfo}
 
+pub using @proto {type SparseTensorProto}
+
 pub using @proto {type StringPair}
+
+pub using @exec {type SubGraphPartition}
+
+pub using @verify {type SymExpr}
+
+pub using @verify {type SymShape}
 
 pub using @proto {type TensorProto}
 
@@ -54,6 +134,10 @@ pub using @proto {type TypeProto}
 pub using @proto {type ValueInfoProto}
 
 pub using @verify {type VerifyReport}
+
+pub using @exec {trait ExecutionProvider}
+
+pub using @proto {trait ExternalResolver}
 
 pub using @lower {trait OpLowerer}
 

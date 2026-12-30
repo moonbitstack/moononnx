@@ -110,3 +110,77 @@ pub fn external_data_range_safe(
 } {
   offset <= file_length && length <= file_length - offset
 }
+
+///|
+/// Opset 21 block quantization preserves exact block count when `axis_dim` is
+/// divisible by `block_size`.
+pub fn block_quant_divisible(
+  axis_dim : Int32,
+  block_size : Int32,
+) -> Int32 where {
+  proof_require: axis_dim >= 1 &&
+  axis_dim <= 1048576 &&
+  block_size >= 1 &&
+  block_size <= 1024 &&
+  axis_dim % block_size == 0,
+  proof_ensure: res => res >= 1 && res * block_size == axis_dim,
+} {
+  axis_dim / block_size
+}
+
+///|
+/// Affine symbolic dimension `a * x + b` is strictly monotone for `a >= 1`.
+pub fn sym_affine_monotone(
+  a : Int32,
+  x1 : Int32,
+  x2 : Int32,
+  b : Int32,
+) -> Bool where {
+  proof_require: a >= 1 &&
+  a <= 64 &&
+  x1 >= 0 &&
+  x1 < x2 &&
+  x2 <= 1024 &&
+  b >= 0 &&
+  b <= 1024,
+  proof_ensure: res => res == true,
+} {
+  a * x1 + b < a * x2 + b
+}
+
+///|
+/// Clamping a quantized integer into `[qmin, qmax]` is idempotent.
+pub fn qdq_clamp_idempotent(
+  q : Int32,
+  qmin : Int32,
+  qmax : Int32,
+) -> Int32 where {
+  proof_require: qmin <= qmax,
+  proof_ensure: res => {
+    res >= qmin &&
+    res <= qmax &&
+    (q < qmin) == (res == qmin && q < qmin) &&
+    (if res < qmin { qmin } else if res > qmax { qmax } else { res }) == res
+  },
+} {
+  if q < qmin {
+    qmin
+  } else if q > qmax {
+    qmax
+  } else {
+    q
+  }
+}
+
+///|
+/// Contiguous provider partition segments `[s1, e1)` followed by `[e1, e2)` are strictly ordered and acyclic.
+pub fn partition_acyclic_ordered(
+  s1 : Int32,
+  e1 : Int32,
+  e2 : Int32,
+) -> Bool where {
+  proof_require: s1 >= 0 && s1 < e1 && e1 < e2,
+  proof_ensure: res => res == true,
+} {
+  s1 < e1 && e1 < e2
+}

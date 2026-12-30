@@ -16,6 +16,11 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+pub impl @moonward.ErrorClassified for Refused with fn error_class(_self) {
+  @moonward.Refused
+}
+
+///|
 /// A configured limit was exceeded while reading or lowering.
 /// Carries the `limit`, the observed `got` value and `what` was being measured.
 #derive(@debug.Debug)
@@ -32,6 +37,11 @@ pub impl Show for Exceeded with fn output(self, logger) {
 }
 
 ///|
+pub impl @moonward.ErrorClassified for Exceeded with fn error_class(_self) {
+  @moonward.Exceeded
+}
+
+///|
 /// Structural corruption in the input, such as a truncated message or an invalid field encoding.
 #derive(@debug.Debug)
 pub(all) suberror Broken {
@@ -43,4 +53,9 @@ pub impl Show for Broken with fn output(self, logger) {
   match self {
     Broken(msg) => logger.write_string(msg)
   }
+}
+
+///|
+pub impl @moonward.ErrorClassified for Broken with fn error_class(_self) {
+  @moonward.Broken
 }

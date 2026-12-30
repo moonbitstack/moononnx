@@ -2,15 +2,40 @@
 package "moonbitstack/moononnx/pass"
 
 import {
+  "moonbitstack/moonknob",
   "moonbitstack/moononnx/proto",
 }
 
 // Values
-pub fn simplify(@proto.ModelProto) -> @proto.ModelProto
+pub let optimize_config : OptimizeConfig
+
+pub fn optimize_egglog(@proto.ModelProto, config? : OptimizeConfig) -> (@proto.ModelProto, LiftStats)
+
+pub fn simplify(@proto.ModelProto, config? : OptimizeConfig) -> @proto.ModelProto
+
+pub fn upgrade_opset(@proto.ModelProto, target_opset? : Int64) -> @proto.ModelProto raise @proto.Refused
 
 // Errors
 
 // Types and methods
+#derive(Eq)
+pub(all) struct LiftStats {
+  gelu_lifted : Int32
+  rmsnorm_lifted : Int32
+  layernorm_lifted : Int32
+  attention_lifted : Int32
+  egraph_classes : Int32
+}
+
+#derive(Eq)
+pub(all) struct OptimizeConfig {
+  fuse_conv_bn : Bool
+  drop_identity : Bool
+  eliminate_dead : Bool
+  fold_shapes : Bool
+  egraph_iters : Int32
+}
+pub fn OptimizeConfig::resolve(config? : Self, fuse_conv_bn? : Bool, drop_identity? : Bool, eliminate_dead? : Bool, fold_shapes? : Bool, egraph_iters? : Int32, wins? : @moonknob.Wins) -> Self
 
 // Type aliases
 

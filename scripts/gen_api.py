@@ -49,6 +49,20 @@ PACKAGES = [
         "desc_zh": "在已校验的 ONNX 计算图与 moonggml 计算图之间双向转换。",
     },
     {
+        "name": "quant",
+        "dir": "src/quant",
+        "path": "moonbitstack/moononnx/quant",
+        "desc": "Model-level INT8 QDQ dynamic and static calibration quantization.",
+        "desc_zh": "模型级 INT8 QDQ 动态与静态校准量化。",
+    },
+    {
+        "name": "exec",
+        "dir": "src/exec",
+        "path": "moonbitstack/moononnx/exec",
+        "desc": "Multi-provider InferenceSession, acyclic graph partitioner, and IoBinding.",
+        "desc_zh": "多执行提供者推理会话、无环子图切分器与 IoBinding。",
+    },
+    {
         "name": "laws",
         "dir": "src/laws",
         "path": "moonbitstack/moononnx/laws",

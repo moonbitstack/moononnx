@@ -6,4 +6,6 @@ import {
   "moonbitstack/moononnx/verify",
   "moonbitstack/moononnx/pass",
   "moonbitstack/moononnx/lower",
+  "moonbitstack/moononnx/quant",
+  "moonbitstack/moononnx/exec",
 }

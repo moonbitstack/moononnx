@@ -1,0 +1,59 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moononnx/quant"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+  "moonbitstack/moononnx/proto",
+}
+
+// Values
+pub fn compute_qdq_params(ArrayView[Float], symmetric? : Bool, method_? : CalibMethod) -> QuantParams
+
+pub fn qdq_roundtrip_f32(Float, QuantParams) -> Float
+
+pub let quant_config : QuantConfig
+
+pub fn quantize_dynamic(@proto.ModelProto, config? : QuantConfig) -> @proto.ModelProto raise @proto.Refused
+
+pub fn quantize_static(@proto.ModelProto, Map[String, QuantParams], config? : QuantConfig) -> @proto.ModelProto raise @proto.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CalibMethod {
+  MinMax
+  Entropy
+  Percentile(Double)
+}
+
+pub struct CalibrationCollector {
+  samples : Map[String, Array[Float]]
+  method_ : CalibMethod
+  symmetric : Bool
+}
+pub fn CalibrationCollector::finalize(Self) -> Map[String, QuantParams]
+pub fn CalibrationCollector::new(method_? : CalibMethod, symmetric? : Bool) -> Self
+pub fn CalibrationCollector::observe(Self, String, ArrayView[Float]) -> Unit
+
+#derive(Eq)
+pub(all) struct QuantConfig {
+  symmetric : Bool
+  smooth_alpha : Double
+  per_channel : Bool
+  method_ : CalibMethod
+}
+pub fn QuantConfig::resolve(config? : Self, symmetric? : Bool, smooth_alpha? : Double, per_channel? : Bool, method_? : CalibMethod, wins? : @moonknob.Wins) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QuantParams {
+  scale : Float
+  zero_point : Int32
+  qmin : Int32
+  qmax : Int32
+}
+
+// Type aliases
+
+// Traits
